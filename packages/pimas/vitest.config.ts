@@ -22,5 +22,7 @@ export default defineConfig({
   },
   test: {
     environment: "happy-dom",
+    // browser-test/ runs in a REAL browser via Vite + WebBridge, not vitest.
+    exclude: ["**/node_modules/**", "**/dist/**", "browser-test/**"],
   },
 });
