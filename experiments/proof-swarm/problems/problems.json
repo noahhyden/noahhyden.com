@@ -40,5 +40,25 @@
     "definitions": "Proof by induction: prove it for n = 1, then assume it for n = k and prove it for n = k + 1.",
     "answer": "n 1 2",
     "note": "Induction. Genuinely tests whether the model can carry structure, not just recall."
+  },
+  "lambda_ratio": {
+    "statement": "The information delay across a hop divided by the travel time across the same hop equals the probe's speed as a fraction of the speed of light, v/c, and does not depend on the hop length.",
+    "definitions": "A hop has length d. Information travels at the speed of light c, so the light-speed delay across the hop is d/c. The probe travels at speed v, so its travel time across the hop is d/v.",
+    "answer": "v/c",
+    "note": "Eq. 2 of the light-delay swarm paper (Hyden). One-step derivation: (d/c) / (d/v) = v/c; the hop length d cancels, so the ratio is a pure speed."
+  },
+  "coordination_tax": {
+    "statement": "Under a finite light-speed gate, the ratio of a probe's wasted trips to the perfect-information baseline is 1 + v/c, so the coordination tax - the extra wasted trips as a fraction of the baseline - is v/c.",
+    "definitions": "Under perfect (instantaneous) information a probe is exposed to an unseen rival claim only during its travel time d/v. A finite light-speed gate adds an extra window d/c before launch, during which a rival's claim has been made but its beacon has not yet arrived, so the total exposure is d/v + d/c. The probability of a wasted trip is proportional to the exposure window. The coordination tax is defined as (p_lag / p_perfect) - 1, where p_lag and p_perfect are the wasted-trip rates with and without the gate.",
+    "answer": "v/c",
+    "note": "Eq. 3. p_lag/p_perfect = (d/v + d/c)/(d/v) = 1 + v/c; subtract the baseline of 1 to get the tax v/c. This is the paper's headline law, a leading-order ceiling.",
+    "flawed_proof": "Under perfect information a probe is exposed only during its travel time d/v. The light-speed gate adds a pre-launch window d/c, so total exposure is d/v + d/c. The ratio of wasted trips is (d/v + d/c)/(d/v) = 1 + (d/c)/(d/v) = 1 + v/c. This ratio counts wasted trips relative to the perfect-information case, so it is exactly the coordination tax. ANSWER: The coordination tax is 1 + v/c.",
+    "bug": "Confuses the wasted-trip ratio with the tax. p_lag/p_perfect = 1 + v/c is the ratio; the tax is that ratio minus the perfect-information baseline of 1, i.e. v/c. Forgetting to subtract the 1 overstates the tax by the entire baseline - a factor that completely dominates at the low v/c of a powered cruise."
+  },
+  "tax_scale_free": {
+    "statement": "The coordination tax v/c is independent of the hop length d and of the stellar density.",
+    "definitions": "The tax equals the ratio (d/v + d/c)/(d/v) minus 1, where d is the hop length, v the probe speed, and c the speed of light. Changing the uniform stellar density rescales every inter-star distance, including d, by one common factor.",
+    "answer": "independent",
+    "note": "Section 2.5 corollary: d cancels in the ratio, so the tax is d-independent; and since density only rescales d by a common factor, that cancellation also makes it density-independent. Scorer note: answer token is 'independent'; a correct model that phrases the conclusion as 'does not depend on' will false-negative and needs a transcript check."
   }
 }
