@@ -1,0 +1,41 @@
+\section{Conclusion}
+
+Adding a finite speed of information to the self-replicating slingshot model costs redundant
+travel, not fill time. Once the dynamics are resolved so that each probe decides at its true
+arrival time, the tens-of-percent fill-time penalty seen in a fixed-timestep model collapses: it
+was a discretization artifact. The slingshot speed-up survives intact, reproducing Nicholson and
+Forgan to the same order of magnitude.
+
+What the delay costs instead is wasted travel. Every star is still settled, with a negligible
+change in the number of probes built, but stale views send probes to stars others have already
+claimed. The delay multiplies the wasted journeys by at most $1 + v/c$, a bound we both derive and
+measure, so the tax scales with the probe's speed in units of light, $\Lambda = v/c$. Its
+coefficient reaches one on small fields and shrinks with system size: about $1.0$ on a few-thousand-star field,
+where the tax runs from negligible at the powered cruise through about a percent at slingshot
+speeds to a fifth at directed-energy speeds, and about $0.56$ on our quarter-million-star
+headline field, where the directed-energy fuel tax is about $11.2\%$. The baseline is itself
+wasteful, about nineteen in twenty journeys even with a perfect map, so this is a $v/c$ surcharge on an
+already-saturated process.
+
+The law survives the variations we tested. It holds under a clumpy field, where if anything it
+softens, and it grows with the replication branching factor without saturating up to sixteen
+offspring. Whether it also costs energy is mission-dependent: only a rendezvous that must brake
+pays for a wasted trip's kinetic energy, which for the fast policies was largely gravitationally
+sourced rather than fuelled. Scale decides which cost dominates. On the small fields of earlier
+work the tax is mostly fuel and effort, with a smaller fill-time penalty alongside it; at galactic
+scale the two converge, the fuel tax falling to about eleven percent while the fill-time lag, set by the
+front crossing an ever-larger field, grows to equal it.
+
+The tax is not a hard floor. A probe that listens in flight, one of the two extensions the model
+invites, recovers essentially all of the wasted-arrival tax at a cost in fill time that depends on speed, while a
+full probe-to-probe relay of the settled map remains open. How much either buys back is itself
+bounded by the finite speed of light.
+
+\section*{Data Availability}
+The model is a deterministic, seeded, event-driven fold; every figure, table, and reported
+statistic regenerates from source by running the swarm module's experiment and figure scripts,
+and every quantitative claim traces to a cited source in the project's shared bibliography. The
+code and its citation metadata are archived with the concept DOI \texttt{10.5281/zenodo.21249296}.
+
+\section*{Acknowledgment}
+This work used no external funding.

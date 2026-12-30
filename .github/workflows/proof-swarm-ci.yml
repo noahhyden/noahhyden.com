@@ -1,0 +1,38 @@
+name: proof-swarm CI
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/proof-swarm/**'
+      - '.github/workflows/proof-swarm-ci.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: experiments/proof-swarm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Sync dependencies
+        run: uv sync --dev
+
+      # The Lean oracle is a manual gate (`make oracle-verify`): no toolchain here.
+      - name: Run offline tests with 100% coverage gate
+        run: uv run pytest --cov

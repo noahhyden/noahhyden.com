@@ -24,7 +24,9 @@ Written records and repository standards.
 It keeps repository-wide records in one place, apart from any single project.
 
 <!-- BEGIN GENERATED:provenance -->
-Not recorded here. Provenance is filled in from git history once this directory is on `main`.
+`docs/` first appears **at this path** on **2026-12-30**, authored by **noahhyden**, in commit `c9ef80d9c776`.
+
+Derived from git history. This is the first time the path appeared, so a rename reads as new.
 <!-- END GENERATED:provenance -->
 
 ## 3. Decisions
