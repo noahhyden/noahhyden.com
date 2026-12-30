@@ -1,0 +1,37 @@
+id: diskonaut
+kind: cli-tool
+title: "diskonaut — terminal disk space navigator"
+description: >
+  diskonaut is a terminal disk-space navigator that maps a folder as a
+  treemap you can walk through to find and delete what is taking up space.
+  https://github.com/imsnif/diskonaut
+
+detect:
+  command: "diskonaut --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install diskonaut"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install diskonaut"
+
+verify:
+  - command: "diskonaut --version"
+
+version:
+  current: "diskonaut --version"
+  latest: { github: imsnif/diskonaut }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade diskonaut"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install diskonaut"
+
+category: terminal

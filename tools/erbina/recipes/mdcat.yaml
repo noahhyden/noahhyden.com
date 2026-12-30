@@ -1,0 +1,37 @@
+id: mdcat
+kind: cli-tool
+title: "mdcat — cat for markdown"
+description: >
+  mdcat renders markdown files in the terminal with syntax highlighting,
+  inline links and (in supported terminals) inline images, a cat for
+  markdown. https://github.com/swsnr/mdcat
+
+detect:
+  command: "mdcat --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install mdcat"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install mdcat"
+
+verify:
+  - command: "mdcat --version"
+
+version:
+  current: "mdcat --version"
+  latest: { github: swsnr/mdcat }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade mdcat"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install mdcat"
+
+category: docs

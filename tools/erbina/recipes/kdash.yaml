@@ -1,0 +1,37 @@
+id: kdash
+kind: cli-tool
+title: "kdash — a simple and fast dashboard for Kubernetes"
+description: >
+  KDash is a simple and fast terminal dashboard for Kubernetes that gives
+  an at-a-glance, real-time view of the resources in your cluster.
+  https://github.com/kdash-rs/kdash
+
+detect:
+  command: "kdash --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install kdash"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install kdash"
+
+verify:
+  - command: "kdash --version"
+
+version:
+  current: "kdash --version"
+  latest: { github: kdash-rs/kdash }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade kdash"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install kdash"
+
+category: kubernetes

@@ -1,0 +1,27 @@
+id: mosh
+kind: cli-tool
+title: "mosh — the mobile shell, a remote terminal application that supports roaming"
+description: >
+  Mosh (mobile shell) is a remote terminal application that supports
+  intermittent connectivity, roaming and intelligent local echo over a UDP
+  protocol. https://mosh.org/
+
+detect:
+  command: "mosh --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install mosh"
+
+verify:
+  - command: "mosh --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade mosh"
+
+category: network

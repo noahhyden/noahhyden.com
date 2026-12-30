@@ -1,0 +1,31 @@
+id: pyenv
+kind: cli-tool
+title: "pyenv — simple Python version management"
+description: >
+  pyenv lets you easily switch between multiple versions of Python per
+  user, shell or project, building versions from source and shimming the
+  python command. https://github.com/pyenv/pyenv
+
+detect:
+  command: "pyenv --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install pyenv"
+
+verify:
+  - command: "pyenv --version"
+
+version:
+  current: "pyenv --version"
+  latest: { github: pyenv/pyenv }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade pyenv"
+
+category: languages

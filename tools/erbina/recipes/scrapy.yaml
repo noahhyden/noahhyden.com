@@ -1,0 +1,31 @@
+id: scrapy
+kind: cli-tool
+title: "scrapy — a fast high-level web crawling and web scraping framework for Python"
+description: >
+  Scrapy is a fast, high-level web crawling and scraping framework for
+  Python used to crawl websites and extract structured data from their
+  pages. https://github.com/scrapy/scrapy
+
+detect:
+  command: "scrapy version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install scrapy"
+
+verify:
+  - command: "scrapy version"
+
+version:
+  current: "scrapy version"
+  latest: { github: scrapy/scrapy }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade scrapy"
+
+category: data

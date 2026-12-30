@@ -1,0 +1,31 @@
+id: webpack
+kind: cli-tool
+title: "webpack — a static module bundler for modern JavaScript applications"
+description: >
+  webpack is a static module bundler for modern JavaScript applications,
+  building a dependency graph and emitting bundles from your modules and
+  assets. https://github.com/webpack/webpack
+
+detect:
+  command: "webpack --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g webpack"
+
+verify:
+  - command: "webpack --version"
+
+version:
+  current: "webpack --version"
+  latest: { github: webpack/webpack }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g webpack"
+
+category: build

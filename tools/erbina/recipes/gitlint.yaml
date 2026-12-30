@@ -1,0 +1,31 @@
+id: gitlint
+kind: cli-tool
+title: "gitlint — a git commit message linter written in Python"
+description: >
+  gitlint is a git commit message linter written in Python that checks
+  messages against configurable rules, commonly used in a commit-msg hook.
+  https://github.com/jorisroovers/gitlint
+
+detect:
+  command: "gitlint --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install gitlint"
+
+verify:
+  - command: "gitlint --version"
+
+version:
+  current: "gitlint --version"
+  latest: { github: jorisroovers/gitlint }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade gitlint"
+
+category: git

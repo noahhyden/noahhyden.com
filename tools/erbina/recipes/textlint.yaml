@@ -1,0 +1,31 @@
+id: textlint
+kind: cli-tool
+title: "textlint — the pluggable natural language linter for text and markdown"
+description: >
+  textlint is a pluggable natural-language linter for text and markdown,
+  checking writing style and grammar through a large ecosystem of rules.
+  https://github.com/textlint/textlint
+
+detect:
+  command: "textlint --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g textlint"
+
+verify:
+  - command: "textlint --version"
+
+version:
+  current: "textlint --version"
+  latest: { github: textlint/textlint }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g textlint"
+
+category: docs

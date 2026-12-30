@@ -1,0 +1,31 @@
+id: artillery
+kind: cli-tool
+title: "artillery — a modern load testing and smoke testing toolkit"
+description: >
+  Artillery is a modern, powerful and easy-to-use load testing and smoke
+  testing toolkit that lets you test HTTP, WebSocket and other services
+  with YAML scenarios. https://github.com/artilleryio/artillery
+
+detect:
+  command: "artillery --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g artillery"
+
+verify:
+  - command: "artillery --version"
+
+version:
+  current: "artillery --version"
+  latest: { github: artilleryio/artillery }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g artillery"
+
+category: benchmarking

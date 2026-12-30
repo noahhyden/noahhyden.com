@@ -1,0 +1,27 @@
+id: speedtest
+kind: cli-tool
+title: "speedtest — command-line internet bandwidth tester (speedtest.net)"
+description: >
+  speedtest-cli measures your internet bandwidth (download, upload, ping)
+  from the command line using speedtest.net's servers.
+  https://github.com/sivel/speedtest-cli
+
+detect:
+  command: "speedtest --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install speedtest-cli"
+
+verify:
+  - command: "speedtest --version"
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade speedtest-cli"
+
+category: network

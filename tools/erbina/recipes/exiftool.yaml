@@ -1,0 +1,27 @@
+id: exiftool
+kind: cli-tool
+title: "exiftool — read, write and edit meta information in a wide variety of files"
+description: >
+  ExifTool is a platform-independent command-line application for reading,
+  writing and editing meta information (EXIF, IPTC, XMP) in a wide variety
+  of files. https://exiftool.org/
+
+detect:
+  command: "exiftool -ver"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install exiftool"
+
+verify:
+  - command: "exiftool -ver"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade exiftool"
+
+category: media

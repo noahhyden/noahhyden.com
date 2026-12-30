@@ -1,0 +1,31 @@
+id: shellspec
+kind: cli-tool
+title: "shellspec — a full-featured BDD unit testing framework for POSIX shells"
+description: >
+  ShellSpec is a full-featured BDD unit testing framework for dash, bash,
+  ksh, zsh and other POSIX shells, with mocking and coverage support.
+  https://github.com/shellspec/shellspec
+
+detect:
+  command: "shellspec --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install shellspec"
+
+verify:
+  - command: "shellspec --version"
+
+version:
+  current: "shellspec --version"
+  latest: { github: shellspec/shellspec }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade shellspec"
+
+category: shells

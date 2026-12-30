@@ -1,0 +1,31 @@
+id: kubeseal
+kind: cli-tool
+title: "kubeseal — a CLI to encrypt secrets into SealedSecrets for Kubernetes"
+description: >
+  kubeseal encrypts Kubernetes Secrets into SealedSecrets that are safe to
+  store in git; only the controller in the target cluster can decrypt
+  them. https://github.com/bitnami-labs/sealed-secrets
+
+detect:
+  command: "kubeseal --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install kubeseal"
+
+verify:
+  - command: "kubeseal --version"
+
+version:
+  current: "kubeseal --version"
+  latest: { github: bitnami-labs/sealed-secrets }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade kubeseal"
+
+category: kubernetes

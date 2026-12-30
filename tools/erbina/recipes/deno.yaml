@@ -1,0 +1,37 @@
+id: deno
+kind: cli-tool
+title: "deno — a modern runtime for JavaScript and TypeScript"
+description: >
+  Deno is a modern, secure runtime for JavaScript and TypeScript with
+  built-in tooling (formatter, linter, test runner) and first-class
+  TypeScript support. https://github.com/denoland/deno
+
+detect:
+  command: "deno --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install deno"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id DenoLand.Deno --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "deno --version"
+
+version:
+  current: "deno --version"
+  latest: { github: denoland/deno }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade deno"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id DenoLand.Deno --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: languages

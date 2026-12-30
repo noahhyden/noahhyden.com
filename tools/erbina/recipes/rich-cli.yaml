@@ -1,0 +1,31 @@
+id: rich-cli
+kind: cli-tool
+title: "rich-cli — a command-line toolbox for fancy output (`rich`)"
+description: >
+  rich-cli is a command-line toolbox built on the Rich library for
+  rendering syntax-highlighted code, markdown, tables, JSON and more with
+  beautiful output. https://github.com/Textualize/rich-cli
+
+detect:
+  command: "rich --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install rich-cli"
+
+verify:
+  - command: "rich --version"
+
+version:
+  current: "rich --version"
+  latest: { github: Textualize/rich-cli }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade rich-cli"
+
+category: data

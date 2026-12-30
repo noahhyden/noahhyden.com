@@ -1,0 +1,31 @@
+id: subfinder
+kind: cli-tool
+title: "subfinder — fast passive subdomain enumeration tool"
+description: >
+  subfinder is a fast passive subdomain discovery tool that enumerates
+  valid subdomains for websites using many public sources, built for
+  bug-bounty and recon. https://github.com/projectdiscovery/subfinder
+
+detect:
+  command: "subfinder -version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install subfinder"
+
+verify:
+  - command: "subfinder -version"
+
+version:
+  current: "subfinder -version"
+  latest: { github: projectdiscovery/subfinder }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade subfinder"
+
+category: security

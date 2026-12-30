@@ -1,0 +1,37 @@
+id: watchexec
+kind: cli-tool
+title: "watchexec — run commands when files change"
+description: >
+  watchexec watches a path and runs a command whenever files change, with
+  sensible gitignore handling and process-restart semantics.
+  https://github.com/watchexec/watchexec
+
+detect:
+  command: "watchexec --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install watchexec"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install watchexec-cli"
+
+verify:
+  - command: "watchexec --version"
+
+version:
+  current: "watchexec --version"
+  latest: { github: watchexec/watchexec }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade watchexec"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install watchexec-cli"
+
+category: files

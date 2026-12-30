@@ -1,0 +1,31 @@
+id: conftest
+kind: cli-tool
+title: "conftest — write tests against structured configuration data using OPA/Rego"
+description: >
+  conftest helps you write tests against structured configuration data
+  (Kubernetes, Terraform, JSON, YAML) using the Rego policy language from
+  Open Policy Agent. https://github.com/open-policy-agent/conftest
+
+detect:
+  command: "conftest --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install conftest"
+
+verify:
+  - command: "conftest --version"
+
+version:
+  current: "conftest --version"
+  latest: { github: open-policy-agent/conftest }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade conftest"
+
+category: security

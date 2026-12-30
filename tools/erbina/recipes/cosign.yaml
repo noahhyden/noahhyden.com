@@ -1,0 +1,37 @@
+id: cosign
+kind: cli-tool
+title: "cosign — container signing, verification and storage in an OCI registry"
+description: >
+  cosign (part of Sigstore) handles container signing, verification and
+  storage of signatures in an OCI registry, a key building block for
+  supply-chain security. https://github.com/sigstore/cosign
+
+detect:
+  command: "cosign version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install cosign"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Sigstore.Cosign --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "cosign version"
+
+version:
+  current: "cosign version"
+  latest: { github: sigstore/cosign }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade cosign"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Sigstore.Cosign --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: containers

@@ -1,0 +1,31 @@
+id: helmfile
+kind: cli-tool
+title: "helmfile — deploy Kubernetes Helm charts declaratively"
+description: >
+  helmfile lets you declaratively manage a collection of Helm chart
+  releases as code, templating values and orchestrating installs/upgrades
+  across environments. https://github.com/helmfile/helmfile
+
+detect:
+  command: "helmfile --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install helmfile"
+
+verify:
+  - command: "helmfile --version"
+
+version:
+  current: "helmfile --version"
+  latest: { github: helmfile/helmfile }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade helmfile"
+
+category: kubernetes

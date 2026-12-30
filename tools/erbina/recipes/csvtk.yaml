@@ -1,0 +1,31 @@
+id: csvtk
+kind: cli-tool
+title: "csvtk — a cross-platform, efficient and practical CSV/TSV toolkit"
+description: >
+  csvtk is a cross-platform, efficient and practical CSV/TSV toolkit with
+  many subcommands for filtering, joining, statistics and reshaping
+  tabular data. https://github.com/shenwei356/csvtk
+
+detect:
+  command: "csvtk version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install csvtk"
+
+verify:
+  - command: "csvtk version"
+
+version:
+  current: "csvtk version"
+  latest: { github: shenwei356/csvtk }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade csvtk"
+
+category: data

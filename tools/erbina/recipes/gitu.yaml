@@ -1,0 +1,31 @@
+id: gitu
+kind: cli-tool
+title: "gitu — a TUI git client inspired by Magit"
+description: >
+  gitu is a terminal UI git client inspired by Emacs Magit, offering fast
+  keyboard-driven staging, committing, branching and history browsing.
+  https://github.com/altsem/gitu
+
+detect:
+  command: "gitu --version"
+
+install:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install gitu"
+
+verify:
+  - command: "gitu --version"
+
+version:
+  current: "gitu --version"
+  latest: { github: altsem/gitu }
+
+update:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install gitu"
+
+category: git

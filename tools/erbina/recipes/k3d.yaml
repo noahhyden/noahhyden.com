@@ -1,0 +1,37 @@
+id: k3d
+kind: cli-tool
+title: "k3d — little helper to run k3s in Docker"
+description: >
+  k3d is a lightweight wrapper to run k3s (a minimal Kubernetes
+  distribution) in Docker, making it trivial to create local multi-node
+  clusters. https://github.com/k3d-io/k3d
+
+detect:
+  command: "k3d version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install k3d"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id k3d.k3d --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "k3d version"
+
+version:
+  current: "k3d version"
+  latest: { github: k3d-io/k3d }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade k3d"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id k3d.k3d --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: kubernetes

@@ -1,0 +1,43 @@
+id: nushell
+kind: cli-tool
+title: "nushell — a new type of shell"
+description: >
+  Nushell is a new kind of shell that treats data as structured tables
+  flowing through a pipeline, with commands that understand JSON, CSV, and
+  more. https://github.com/nushell/nushell
+
+detect:
+  command: "nu --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install nushell"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Nushell.Nushell --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install nu"
+
+verify:
+  - command: "nu --version"
+
+version:
+  current: "nu --version"
+  latest: { github: nushell/nushell }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade nushell"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Nushell.Nushell --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install nu"
+
+category: data

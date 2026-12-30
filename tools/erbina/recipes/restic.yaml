@@ -1,0 +1,37 @@
+id: restic
+kind: cli-tool
+title: "restic — fast, secure, efficient backup program"
+description: >
+  restic is a fast, secure and efficient backup program that stores
+  encrypted, deduplicated snapshots to many backends, local or cloud.
+  https://github.com/restic/restic
+
+detect:
+  command: "restic version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install restic"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id restic.restic --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "restic version"
+
+version:
+  current: "restic version"
+  latest: { github: restic/restic }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade restic"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id restic.restic --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: cloud

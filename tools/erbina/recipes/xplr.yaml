@@ -1,0 +1,37 @@
+id: xplr
+kind: cli-tool
+title: "xplr — a hackable, minimal, fast TUI file explorer"
+description: >
+  xplr is a hackable, minimal and fast TUI file explorer that is highly
+  customizable through Lua and integrates cleanly into shell workflows.
+  https://github.com/sayanarijit/xplr
+
+detect:
+  command: "xplr --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install xplr"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install xplr"
+
+verify:
+  - command: "xplr --version"
+
+version:
+  current: "xplr --version"
+  latest: { github: sayanarijit/xplr }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade xplr"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install xplr"
+
+category: shells

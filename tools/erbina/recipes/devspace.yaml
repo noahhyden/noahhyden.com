@@ -1,0 +1,31 @@
+id: devspace
+kind: cli-tool
+title: "devspace — a client-only developer tool for fast Kubernetes development"
+description: >
+  DevSpace is a client-only developer tool for Kubernetes that lets you
+  build, test and debug applications directly inside a cluster with fast
+  hot reloading. https://github.com/devspace-sh/devspace
+
+detect:
+  command: "devspace --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install devspace"
+
+verify:
+  - command: "devspace --version"
+
+version:
+  current: "devspace --version"
+  latest: { github: devspace-sh/devspace }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade devspace"
+
+category: kubernetes

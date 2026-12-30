@@ -1,0 +1,37 @@
+id: mc
+kind: cli-tool
+title: "minio-client — a modern replacement for ls, cp, mirror and more for object storage (`mc`)"
+description: >
+  The MinIO Client (mc) provides a modern alternative to UNIX commands
+  like ls, cat, cp, mirror and diff for filesystems and S3-compatible
+  object storage. https://github.com/minio/mc
+
+detect:
+  command: "mc --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install minio-mc"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id MinIO.Client --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "mc --version"
+
+version:
+  current: "mc --version"
+  latest: { github: minio/mc }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade minio-mc"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id MinIO.Client --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: cloud

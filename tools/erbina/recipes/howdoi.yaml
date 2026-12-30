@@ -1,0 +1,31 @@
+id: howdoi
+kind: cli-tool
+title: "howdoi — instant coding answers via the command line"
+description: >
+  howdoi is a command-line tool that fetches instant coding answers from
+  Stack Overflow and other sources, so you can look up snippets without
+  leaving the terminal. https://github.com/gleitz/howdoi
+
+detect:
+  command: "howdoi --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install howdoi"
+
+verify:
+  - command: "howdoi --version"
+
+version:
+  current: "howdoi --version"
+  latest: { github: gleitz/howdoi }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade howdoi"
+
+category: terminal

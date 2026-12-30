@@ -1,0 +1,33 @@
+id: lnav
+kind: cli-tool
+title: "lnav — the logfile navigator"
+description: >
+  lnav (the Log File Navigator) is an advanced log-file viewer that
+  merges, tails, syntax-highlights and lets you SQL-query logs from a
+  single terminal UI. https://github.com/tstack/lnav
+
+detect:
+  command: "lnav -V"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install lnav"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id tstack.lnav --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "lnav -V"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade lnav"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id tstack.lnav --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: database

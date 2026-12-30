@@ -1,0 +1,31 @@
+id: htmlhint
+kind: cli-tool
+title: "htmlhint — the static code analysis tool you need for your HTML"
+description: >
+  HTMLHint is a static code analysis tool for HTML that checks markup
+  against a configurable set of rules to catch mistakes and enforce
+  conventions. https://github.com/htmlhint/HTMLHint
+
+detect:
+  command: "htmlhint --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g htmlhint"
+
+verify:
+  - command: "htmlhint --version"
+
+version:
+  current: "htmlhint --version"
+  latest: { github: htmlhint/HTMLHint }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g htmlhint"
+
+category: data

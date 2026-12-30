@@ -1,0 +1,27 @@
+id: thrift
+kind: cli-tool
+title: "thrift — the Apache Thrift compiler for scalable cross-language services"
+description: >
+  Apache Thrift is a framework for scalable cross-language services
+  development; the thrift compiler generates client and server code from
+  an IDL definition. https://thrift.apache.org/
+
+detect:
+  command: "thrift --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install thrift"
+
+verify:
+  - command: "thrift --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade thrift"
+
+category: data

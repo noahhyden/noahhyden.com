@@ -1,0 +1,31 @@
+id: eslint
+kind: cli-tool
+title: "eslint — find and fix problems in your JavaScript code"
+description: >
+  ESLint statically analyzes your JavaScript and TypeScript code to
+  quickly find and fix problems, with a large ecosystem of configurable
+  rules. https://github.com/eslint/eslint
+
+detect:
+  command: "eslint --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g eslint"
+
+verify:
+  - command: "eslint --version"
+
+version:
+  current: "eslint --version"
+  latest: { github: eslint/eslint }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g eslint"
+
+category: text

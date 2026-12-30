@@ -1,0 +1,27 @@
+id: sox
+kind: cli-tool
+title: "sox — the Swiss Army knife of sound processing programs"
+description: >
+  SoX (Sound eXchange) is the Swiss Army knife of sound processing
+  programs, converting audio formats and applying a wide range of effects
+  from the command line. https://sox.sourceforge.net/
+
+detect:
+  command: "sox --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install sox"
+
+verify:
+  - command: "sox --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade sox"
+
+category: media

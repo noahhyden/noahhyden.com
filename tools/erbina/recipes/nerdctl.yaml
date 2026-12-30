@@ -1,0 +1,31 @@
+id: nerdctl
+kind: cli-tool
+title: "nerdctl — contaiNERD CTL, a Docker-compatible CLI for containerd"
+description: >
+  nerdctl is a Docker-compatible command-line interface for containerd,
+  supporting compose, rootless mode and modern features like lazy-pulling
+  and encryption. https://github.com/containerd/nerdctl
+
+detect:
+  command: "nerdctl --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install nerdctl"
+
+verify:
+  - command: "nerdctl --version"
+
+version:
+  current: "nerdctl --version"
+  latest: { github: containerd/nerdctl }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade nerdctl"
+
+category: containers

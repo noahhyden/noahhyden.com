@@ -1,0 +1,31 @@
+id: pyinstaller
+kind: cli-tool
+title: "pyinstaller — bundles a Python application and all its dependencies into a single package"
+description: >
+  PyInstaller bundles a Python application and all its dependencies into a
+  single package so users can run the app without installing a Python
+  interpreter. https://github.com/pyinstaller/pyinstaller
+
+detect:
+  command: "pyinstaller --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install pyinstaller"
+
+verify:
+  - command: "pyinstaller --version"
+
+version:
+  current: "pyinstaller --version"
+  latest: { github: pyinstaller/pyinstaller }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade pyinstaller"
+
+category: build

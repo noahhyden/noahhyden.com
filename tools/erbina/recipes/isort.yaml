@@ -1,0 +1,31 @@
+id: isort
+kind: cli-tool
+title: "isort — a Python utility to sort imports alphabetically and automatically"
+description: >
+  isort is a Python utility that sorts imports alphabetically and
+  automatically separates them into sections and by type, keeping import
+  blocks tidy. https://github.com/PyCQA/isort
+
+detect:
+  command: "isort --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install isort"
+
+verify:
+  - command: "isort --version"
+
+version:
+  current: "isort --version"
+  latest: { github: PyCQA/isort }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade isort"
+
+category: text

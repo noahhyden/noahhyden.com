@@ -1,0 +1,31 @@
+id: localstack
+kind: cli-tool
+title: "localstack — a fully functional local cloud stack emulating AWS"
+description: >
+  LocalStack is a cloud service emulator that runs in a single container,
+  providing a fully functional local AWS cloud stack for development and
+  testing. https://github.com/localstack/localstack
+
+detect:
+  command: "localstack --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install localstack"
+
+verify:
+  - command: "localstack --version"
+
+version:
+  current: "localstack --version"
+  latest: { github: localstack/localstack }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade localstack"
+
+category: containers

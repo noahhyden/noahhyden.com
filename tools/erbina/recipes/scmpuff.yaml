@@ -1,0 +1,31 @@
+id: scmpuff
+kind: cli-tool
+title: "scmpuff — numeric shortcuts for common git commands"
+description: >
+  scmpuff adds numeric shortcuts for git: it numbers the files in git
+  status so you can reference them by number in subsequent git commands.
+  https://github.com/mroth/scmpuff
+
+detect:
+  command: "scmpuff --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install scmpuff"
+
+verify:
+  - command: "scmpuff --version"
+
+version:
+  current: "scmpuff --version"
+  latest: { github: mroth/scmpuff }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade scmpuff"
+
+category: git

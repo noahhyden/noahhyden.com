@@ -1,0 +1,27 @@
+id: stow
+kind: cli-tool
+title: "stow — GNU Stow, a symlink farm manager"
+description: >
+  GNU Stow is a symlink farm manager that takes distinct packages of files
+  in separate directories and makes them appear installed in a single
+  tree, popular for dotfiles. https://www.gnu.org/software/stow/
+
+detect:
+  command: "stow --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install stow"
+
+verify:
+  - command: "stow --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade stow"
+
+category: files

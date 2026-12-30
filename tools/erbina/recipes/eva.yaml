@@ -1,0 +1,37 @@
+id: eva
+kind: cli-tool
+title: "eva — a simple calculator REPL, similar to bc"
+description: >
+  eva is a simple calculator REPL similar to bc, supporting standard math
+  functions, previous-answer references and a friendly one-line evaluation
+  mode. https://github.com/nerdypepper/eva
+
+detect:
+  command: "eva --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install eva"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install eva"
+
+verify:
+  - command: "eva --version"
+
+version:
+  current: "eva --version"
+  latest: { github: nerdypepper/eva }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade eva"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install eva"
+
+category: misc

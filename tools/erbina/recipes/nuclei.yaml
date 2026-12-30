@@ -1,0 +1,31 @@
+id: nuclei
+kind: cli-tool
+title: "nuclei — fast and customizable vulnerability scanner based on simple YAML templates"
+description: >
+  Nuclei is a fast, customizable vulnerability scanner that uses a large
+  community-driven library of YAML templates to detect issues across hosts
+  and web apps. https://github.com/projectdiscovery/nuclei
+
+detect:
+  command: "nuclei -version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install nuclei"
+
+verify:
+  - command: "nuclei -version"
+
+version:
+  current: "nuclei -version"
+  latest: { github: projectdiscovery/nuclei }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade nuclei"
+
+category: security

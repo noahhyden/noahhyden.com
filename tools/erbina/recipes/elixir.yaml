@@ -1,0 +1,27 @@
+id: elixir
+kind: cli-tool
+title: "elixir — a dynamic, functional language for building scalable and maintainable applications"
+description: >
+  Elixir is a dynamic, functional language for building scalable and
+  maintainable applications, running on the battle-tested Erlang VM with
+  great concurrency. https://elixir-lang.org/
+
+detect:
+  command: "elixir --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install elixir"
+
+verify:
+  - command: "elixir --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade elixir"
+
+category: languages

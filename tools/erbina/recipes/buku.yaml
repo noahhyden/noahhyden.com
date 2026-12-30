@@ -1,0 +1,31 @@
+id: buku
+kind: cli-tool
+title: "buku — a powerful bookmark manager and mini web-tagger"
+description: >
+  buku is a private, flexible command-line bookmark manager that stores
+  bookmarks with tags in a local database and works like a text-based
+  mini-web. https://github.com/jarun/buku
+
+detect:
+  command: "buku --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install buku"
+
+verify:
+  - command: "buku --version"
+
+version:
+  current: "buku --version"
+  latest: { github: jarun/buku }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade buku"
+
+category: database

@@ -1,0 +1,37 @@
+id: tree-sitter
+kind: cli-tool
+title: "tree-sitter — an incremental parsing system for programming tools"
+description: >
+  Tree-sitter is a parser generator tool and incremental parsing library
+  that builds concrete syntax trees for source files and updates them
+  efficiently on edits. https://github.com/tree-sitter/tree-sitter
+
+detect:
+  command: "tree-sitter --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install tree-sitter"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install tree-sitter-cli"
+
+verify:
+  - command: "tree-sitter --version"
+
+version:
+  current: "tree-sitter --version"
+  latest: { github: tree-sitter/tree-sitter }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade tree-sitter"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install tree-sitter-cli"
+
+category: devtools

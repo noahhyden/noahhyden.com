@@ -1,0 +1,43 @@
+id: just
+kind: cli-tool
+title: "just — a handy command runner"
+description: >
+  just is a command runner that saves and runs project-specific commands
+  (recipes) from a justfile, a modern, ergonomic take on make for task
+  running. https://github.com/casey/just
+
+detect:
+  command: "just --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install just"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Casey.Just --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install just"
+
+verify:
+  - command: "just --version"
+
+version:
+  current: "just --version"
+  latest: { github: casey/just }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade just"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Casey.Just --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install just"
+
+category: build

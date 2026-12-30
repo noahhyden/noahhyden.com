@@ -1,0 +1,43 @@
+id: pastel
+kind: cli-tool
+title: "pastel — a tool to generate, analyze, convert and manipulate colors"
+description: >
+  pastel is a command-line tool to generate, analyze, convert and
+  manipulate colors, supporting many color spaces and a set of composable
+  subcommands. https://github.com/sharkdp/pastel
+
+detect:
+  command: "pastel --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install pastel"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id sharkdp.pastel --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install pastel"
+
+verify:
+  - command: "pastel --version"
+
+version:
+  current: "pastel --version"
+  latest: { github: sharkdp/pastel }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade pastel"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id sharkdp.pastel --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install pastel"
+
+category: media

@@ -1,0 +1,31 @@
+id: autopep8
+kind: cli-tool
+title: "autopep8 — automatically formats Python code to conform to the PEP 8 style guide"
+description: >
+  autopep8 automatically formats Python code to conform to the PEP 8 style
+  guide, fixing whitespace, indentation and other style issues in place.
+  https://github.com/hhatto/autopep8
+
+detect:
+  command: "autopep8 --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install autopep8"
+
+verify:
+  - command: "autopep8 --version"
+
+version:
+  current: "autopep8 --version"
+  latest: { github: hhatto/autopep8 }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade autopep8"
+
+category: text

@@ -1,0 +1,31 @@
+id: mypy
+kind: cli-tool
+title: "mypy — optional static typing for Python"
+description: >
+  mypy is an optional static type checker for Python that combines dynamic
+  typing with type annotations to catch errors before you run your code.
+  https://github.com/python/mypy
+
+detect:
+  command: "mypy --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install mypy"
+
+verify:
+  - command: "mypy --version"
+
+version:
+  current: "mypy --version"
+  latest: { github: python/mypy }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade mypy"
+
+category: languages

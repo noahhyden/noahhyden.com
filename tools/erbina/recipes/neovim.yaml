@@ -1,0 +1,37 @@
+id: neovim
+kind: cli-tool
+title: "neovim — hyperextensible Vim-based text editor (`nvim`)"
+description: >
+  Neovim is a hyperextensible Vim-based text editor with a built-in LSP
+  client, Lua scripting and an async plugin architecture, focused on
+  extensibility and usability. https://github.com/neovim/neovim
+
+detect:
+  command: "nvim --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install neovim"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Neovim.Neovim --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "nvim --version"
+
+version:
+  current: "nvim --version"
+  latest: { github: neovim/neovim }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade neovim"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Neovim.Neovim --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: editors

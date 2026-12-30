@@ -1,0 +1,27 @@
+id: xz
+kind: cli-tool
+title: "xz — a general-purpose data compression tool with high compression ratio"
+description: >
+  xz is a general-purpose data compression tool using the LZMA2 algorithm
+  for a high compression ratio, common for source tarballs and packages.
+  https://tukaani.org/xz/
+
+detect:
+  command: "xz --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install xz"
+
+verify:
+  - command: "xz --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade xz"
+
+category: compression

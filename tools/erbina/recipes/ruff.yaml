@@ -1,0 +1,43 @@
+id: ruff
+kind: cli-tool
+title: "ruff — an extremely fast Python linter and formatter"
+description: >
+  Ruff is an extremely fast Python linter and code formatter written in
+  Rust, replacing Flake8, isort, and many plugins with a single tool.
+  https://github.com/astral-sh/ruff
+
+detect:
+  command: "ruff --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ruff"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id astral-sh.ruff --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install ruff"
+
+verify:
+  - command: "ruff --version"
+
+version:
+  current: "ruff --version"
+  latest: { github: astral-sh/ruff }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ruff"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id astral-sh.ruff --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade ruff"
+
+category: text

@@ -1,0 +1,31 @@
+id: radon
+kind: cli-tool
+title: "radon — various code metrics for Python code"
+description: >
+  Radon is a Python tool that computes various code metrics, including
+  cyclomatic complexity, raw metrics and maintainability index, for whole
+  codebases. https://github.com/rubik/radon
+
+detect:
+  command: "radon --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install radon"
+
+verify:
+  - command: "radon --version"
+
+version:
+  current: "radon --version"
+  latest: { github: rubik/radon }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade radon"
+
+category: monitoring

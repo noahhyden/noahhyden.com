@@ -1,0 +1,37 @@
+id: jnv
+kind: cli-tool
+title: "jnv — an interactive JSON filter using jq"
+description: >
+  jnv is an interactive JSON filter built on jq that provides a live
+  preview of jq expressions against your data, making complex filters easy
+  to build. https://github.com/ynqa/jnv
+
+detect:
+  command: "jnv --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install jnv"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install jnv"
+
+verify:
+  - command: "jnv --version"
+
+version:
+  current: "jnv --version"
+  latest: { github: ynqa/jnv }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade jnv"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install jnv"
+
+category: data

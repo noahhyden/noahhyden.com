@@ -1,0 +1,37 @@
+id: grype
+kind: cli-tool
+title: "grype — a vulnerability scanner for container images and filesystems"
+description: >
+  Grype is a vulnerability scanner for container images and filesystems,
+  integrating with syft-generated SBOMs to report known CVEs in your
+  dependencies. https://github.com/anchore/grype
+
+detect:
+  command: "grype --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install grype"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Anchore.Grype --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "grype --version"
+
+version:
+  current: "grype --version"
+  latest: { github: anchore/grype }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade grype"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Anchore.Grype --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: containers

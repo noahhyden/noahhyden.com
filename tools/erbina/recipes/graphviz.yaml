@@ -1,0 +1,33 @@
+id: graphviz
+kind: cli-tool
+title: "graphviz — graph visualization software (`dot`)"
+description: >
+  Graphviz is open-source graph visualization software; the dot command
+  lays out and renders directed graphs described in the DOT language.
+  https://graphviz.org/
+
+detect:
+  command: "dot -V"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install graphviz"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Graphviz.Graphviz --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "dot -V"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade graphviz"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Graphviz.Graphviz --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: media

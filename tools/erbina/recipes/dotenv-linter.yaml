@@ -1,0 +1,37 @@
+id: dotenv-linter
+kind: cli-tool
+title: "dotenv-linter — a lightning-fast linter for .env files"
+description: >
+  dotenv-linter is a lightning-fast linter for .env files written in Rust
+  that checks for duplicated keys, incorrect ordering and other common
+  mistakes. https://github.com/dotenv-linter/dotenv-linter
+
+detect:
+  command: "dotenv-linter --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install dotenv-linter"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install dotenv-linter"
+
+verify:
+  - command: "dotenv-linter --version"
+
+version:
+  current: "dotenv-linter --version"
+  latest: { github: dotenv-linter/dotenv-linter }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade dotenv-linter"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install dotenv-linter"
+
+category: files

@@ -1,0 +1,37 @@
+id: rustic
+kind: cli-tool
+title: "rustic — fast, encrypted and deduplicated backups powered by Rust"
+description: >
+  rustic is a fast, encrypted and deduplicated backup tool written in Rust
+  that is compatible with the restic repository format and its many
+  storage backends. https://github.com/rustic-rs/rustic
+
+detect:
+  command: "rustic --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install rustic"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install rustic-rs"
+
+verify:
+  - command: "rustic --version"
+
+version:
+  current: "rustic --version"
+  latest: { github: rustic-rs/rustic }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade rustic"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install rustic-rs"
+
+category: files

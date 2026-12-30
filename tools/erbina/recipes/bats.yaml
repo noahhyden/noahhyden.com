@@ -1,0 +1,31 @@
+id: bats
+kind: cli-tool
+title: "bats-core — Bash Automated Testing System"
+description: >
+  Bats (Bash Automated Testing System) is a TAP-compliant testing
+  framework for Bash that lets you write tests to verify the behavior of
+  shell programs. https://github.com/bats-core/bats-core
+
+detect:
+  command: "bats --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install bats-core"
+
+verify:
+  - command: "bats --version"
+
+version:
+  current: "bats --version"
+  latest: { github: bats-core/bats-core }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade bats-core"
+
+category: shells

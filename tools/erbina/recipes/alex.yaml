@@ -1,0 +1,31 @@
+id: alex
+kind: cli-tool
+title: "alex — catch insensitive, inconsiderate writing"
+description: >
+  alex helps you catch insensitive, inconsiderate writing in markdown and
+  text, suggesting more inclusive alternatives as a prose linter.
+  https://github.com/get-alex/alex
+
+detect:
+  command: "alex --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g alex"
+
+verify:
+  - command: "alex --version"
+
+version:
+  current: "alex --version"
+  latest: { github: get-alex/alex }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g alex"
+
+category: docs

@@ -1,0 +1,37 @@
+id: lolcat
+kind: cli-tool
+title: "lolcat — rainbows and unicorns in your terminal"
+description: >
+  lolcat concatenates like cat but adds rainbow coloring to the output, a
+  fun way to brighten up terminal text and ASCII art.
+  https://github.com/busyloop/lolcat
+
+detect:
+  command: "lolcat --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install lolcat"
+    - id: gem
+      when: "command -v gem"
+      run: "gem install lolcat"
+
+verify:
+  - command: "lolcat --version"
+
+version:
+  current: "lolcat --version"
+  latest: { github: busyloop/lolcat }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade lolcat"
+    - id: gem
+      when: "command -v gem"
+      run: "gem update lolcat"
+
+category: terminal

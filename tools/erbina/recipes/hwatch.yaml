@@ -1,0 +1,37 @@
+id: hwatch
+kind: cli-tool
+title: "hwatch — a modern alternative to the watch command that records execution results"
+description: >
+  hwatch is a modern alternative to the watch command that records command
+  execution results over time and lets you view the diff of historical
+  output. https://github.com/blacknon/hwatch
+
+detect:
+  command: "hwatch --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install hwatch"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install hwatch"
+
+verify:
+  - command: "hwatch --version"
+
+version:
+  current: "hwatch --version"
+  latest: { github: blacknon/hwatch }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade hwatch"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install hwatch"
+
+category: monitoring

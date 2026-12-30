@@ -1,0 +1,31 @@
+id: ptpython
+kind: cli-tool
+title: "ptpython — a better Python REPL"
+description: >
+  ptpython is an advanced Python REPL built on prompt_toolkit, with syntax
+  highlighting, multiline editing, autocompletion and configurable key
+  bindings. https://github.com/prompt-toolkit/ptpython
+
+detect:
+  command: "ptpython --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install ptpython"
+
+verify:
+  - command: "ptpython --version"
+
+version:
+  current: "ptpython --version"
+  latest: { github: prompt-toolkit/ptpython }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade ptpython"
+
+category: shells

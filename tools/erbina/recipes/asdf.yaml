@@ -1,0 +1,31 @@
+id: asdf
+kind: cli-tool
+title: "asdf — manage multiple runtime versions with a single CLI tool"
+description: >
+  asdf is an extendable version manager that handles many language
+  runtimes (node, python, ruby, and more) through plugins, with a single
+  .tool-versions file. https://github.com/asdf-vm/asdf
+
+detect:
+  command: "asdf --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install asdf"
+
+verify:
+  - command: "asdf --version"
+
+version:
+  current: "asdf --version"
+  latest: { github: asdf-vm/asdf }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade asdf"
+
+category: languages

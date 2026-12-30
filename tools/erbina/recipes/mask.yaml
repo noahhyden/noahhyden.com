@@ -1,0 +1,37 @@
+id: mask
+kind: cli-tool
+title: "mask — a CLI task runner defined by a simple markdown file"
+description: >
+  mask is a CLI task runner defined by a simple markdown file, letting you
+  document and run project commands from a readable maskfile.md.
+  https://github.com/jacobdeichert/mask
+
+detect:
+  command: "mask --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install mask"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install mask"
+
+verify:
+  - command: "mask --version"
+
+version:
+  current: "mask --version"
+  latest: { github: jacobdeichert/mask }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade mask"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install mask"
+
+category: docs

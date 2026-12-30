@@ -1,0 +1,31 @@
+id: seqkit
+kind: cli-tool
+title: "seqkit — a cross-platform and ultrafast toolkit for FASTA/Q file manipulation"
+description: >
+  SeqKit is a cross-platform, ultrafast and practical toolkit for
+  manipulating FASTA/FASTQ sequence files, widely used in bioinformatics
+  pipelines. https://github.com/shenwei356/seqkit
+
+detect:
+  command: "seqkit version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install seqkit"
+
+verify:
+  - command: "seqkit version"
+
+version:
+  current: "seqkit version"
+  latest: { github: shenwei356/seqkit }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade seqkit"
+
+category: files

@@ -1,0 +1,31 @@
+id: mob
+kind: cli-tool
+title: "mob — a fast way to switch between roles when doing remote mob programming"
+description: >
+  mob is a command-line tool that makes it fast and smooth to hand over
+  control between people during remote pair and mob programming sessions
+  via git. https://github.com/remotemobprogramming/mob
+
+detect:
+  command: "mob version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install mob"
+
+verify:
+  - command: "mob version"
+
+version:
+  current: "mob version"
+  latest: { github: remotemobprogramming/mob }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade mob"
+
+category: git

@@ -1,0 +1,56 @@
+# erbina recipe — difftastic, a cli-tool.
+id: difftastic
+kind: cli-tool
+title: "difftastic — a structural (syntax-aware) diff tool"
+description: >
+  difftastic compares files by their syntax tree, so diffs track code structure
+  rather than lines. Installs the `difft` binary. https://github.com/Wilfred/difftastic
+
+# 1. DETECT — already installed? `difft --version` exits 0 when present.
+detect:
+  command: "difft --version"
+
+# 2. INSTALL — first guard to pass wins. Prefer brew; fall back to cargo.
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install difftastic"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install difftastic"
+
+# 3. VERIFY — prove it actually runs.
+verify:
+  - command: "difft --version"
+
+# 4. VERSION — powers check_updates (installed `--version` vs the GitHub release tag).
+version:
+  current: "difft --version"
+  latest: { github: Wilfred/difftastic }
+
+# 5. UPDATE — how `update` upgrades it (brew, else re-run the cargo install).
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade difftastic"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install difftastic"
+
+# cargo uninstall must precede rm: rm leaves cargo's install record, so a reinstall no-ops.
+uninstall:
+  methods:
+    - id: homebrew
+      when: "brew list difftastic"
+      run: "brew uninstall difftastic"
+    - id: cargo
+      when: "cargo install --list 2>/dev/null | grep -q '^difftastic '"
+      run: "cargo uninstall difftastic"
+    - id: rm
+      when: "command -v difft"
+      run: "rm -f \"$(command -v difft)\""
+
+# a structural diff tool; git-adjacent but primarily a text differ.
+category: text

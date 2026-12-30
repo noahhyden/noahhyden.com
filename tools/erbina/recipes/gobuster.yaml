@@ -1,0 +1,31 @@
+id: gobuster
+kind: cli-tool
+title: "gobuster — directory/file, DNS and vhost busting tool"
+description: >
+  Gobuster is a tool used to brute-force URIs (directories and files), DNS
+  subdomains and virtual host names on target web servers, common in
+  security assessments. https://github.com/OJ/gobuster
+
+detect:
+  command: "gobuster version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install gobuster"
+
+verify:
+  - command: "gobuster version"
+
+version:
+  current: "gobuster version"
+  latest: { github: OJ/gobuster }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade gobuster"
+
+category: security

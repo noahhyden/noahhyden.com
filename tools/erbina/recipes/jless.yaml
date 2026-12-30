@@ -1,0 +1,37 @@
+id: jless
+kind: cli-tool
+title: "jless — a command-line JSON viewer"
+description: >
+  jless is a command-line JSON viewer designed for reading, exploring and
+  searching through JSON data in a paged, collapsible, syntax-highlighted
+  interface. https://github.com/PaulJuliusMartinez/jless
+
+detect:
+  command: "jless --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install jless"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install jless"
+
+verify:
+  - command: "jless --version"
+
+version:
+  current: "jless --version"
+  latest: { github: PaulJuliusMartinez/jless }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade jless"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install jless"
+
+category: data

@@ -1,0 +1,37 @@
+id: silicon
+kind: cli-tool
+title: "silicon — create beautiful images of your source code"
+description: >
+  silicon renders your source code into beautiful images (like carbon, but
+  offline), useful for sharing snippets on social media or in slides.
+  https://github.com/Aloxaf/silicon
+
+detect:
+  command: "silicon --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install silicon"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install silicon"
+
+verify:
+  - command: "silicon --version"
+
+version:
+  current: "silicon --version"
+  latest: { github: Aloxaf/silicon }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade silicon"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install silicon"
+
+category: media

@@ -1,0 +1,31 @@
+id: protobuf
+kind: cli-tool
+title: "protobuf — Protocol Buffers, Google's data interchange format (`protoc`)"
+description: >
+  Protocol Buffers is Google's language-neutral, extensible mechanism for
+  serializing structured data; protoc compiles .proto files into code.
+  https://github.com/protocolbuffers/protobuf
+
+detect:
+  command: "protoc --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install protobuf"
+
+verify:
+  - command: "protoc --version"
+
+version:
+  current: "protoc --version"
+  latest: { github: protocolbuffers/protobuf }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade protobuf"
+
+category: data

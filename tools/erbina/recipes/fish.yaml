@@ -1,0 +1,31 @@
+id: fish
+kind: cli-tool
+title: "fish — the friendly interactive shell"
+description: >
+  fish is a smart and user-friendly command-line shell with
+  autosuggestions, syntax highlighting and sane defaults, working great
+  out of the box. https://github.com/fish-shell/fish-shell
+
+detect:
+  command: "fish --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install fish"
+
+verify:
+  - command: "fish --version"
+
+version:
+  current: "fish --version"
+  latest: { github: fish-shell/fish-shell }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade fish"
+
+category: shells

@@ -1,0 +1,37 @@
+id: redis
+kind: cli-tool
+title: "redis — an in-memory data store; ships the `redis-cli` client"
+description: >
+  Redis is an in-memory data structure store used as a database, cache and
+  message broker; the package ships the redis-cli client for talking to a
+  server. https://github.com/redis/redis
+
+detect:
+  command: "redis-cli --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install redis"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Redis.Redis --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "redis-cli --version"
+
+version:
+  current: "redis-cli --version"
+  latest: { github: redis/redis }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade redis"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Redis.Redis --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: database

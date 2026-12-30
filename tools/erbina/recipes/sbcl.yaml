@@ -1,0 +1,33 @@
+id: sbcl
+kind: cli-tool
+title: "sbcl — Steel Bank Common Lisp, a high-performance Common Lisp compiler"
+description: >
+  SBCL (Steel Bank Common Lisp) is a high-performance Common Lisp compiler
+  and runtime that produces fast native code and includes an interactive
+  REPL. https://www.sbcl.org/
+
+detect:
+  command: "sbcl --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install sbcl"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id SBCL.SBCL --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "sbcl --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade sbcl"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id SBCL.SBCL --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: languages

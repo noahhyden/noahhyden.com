@@ -1,0 +1,37 @@
+id: fswatch
+kind: cli-tool
+title: "fswatch — a cross-platform file change monitor with multiple backends"
+description: >
+  fswatch is a cross-platform file-change monitor that receives
+  notifications when the contents of a directory tree are modified, with
+  multiple OS backends. https://github.com/emcrisostomo/fswatch
+
+detect:
+  command: "fswatch --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install fswatch"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id emcrisostomo.fswatch --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "fswatch --version"
+
+version:
+  current: "fswatch --version"
+  latest: { github: emcrisostomo/fswatch }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade fswatch"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id emcrisostomo.fswatch --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: monitoring

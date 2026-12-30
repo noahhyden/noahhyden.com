@@ -1,0 +1,37 @@
+id: helm
+kind: cli-tool
+title: "helm — the Kubernetes package manager"
+description: >
+  Helm helps you manage Kubernetes applications through charts: define,
+  install, and upgrade even the most complex Kubernetes applications.
+  https://github.com/helm/helm
+
+detect:
+  command: "helm version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install helm"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Helm.Helm --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "helm version"
+
+version:
+  current: "helm version"
+  latest: { github: helm/helm }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade helm"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Helm.Helm --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: kubernetes

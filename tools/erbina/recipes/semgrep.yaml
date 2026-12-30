@@ -1,0 +1,31 @@
+id: semgrep
+kind: cli-tool
+title: "semgrep — lightweight static analysis for many languages"
+description: >
+  Semgrep is a fast, open-source static analysis tool for finding bugs and
+  enforcing code standards across many languages using simple, code-like
+  patterns. https://github.com/semgrep/semgrep
+
+detect:
+  command: "semgrep --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install semgrep"
+
+verify:
+  - command: "semgrep --version"
+
+version:
+  current: "semgrep --version"
+  latest: { github: semgrep/semgrep }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade semgrep"
+
+category: security

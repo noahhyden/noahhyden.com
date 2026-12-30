@@ -1,0 +1,31 @@
+id: bandit
+kind: cli-tool
+title: "bandit — a tool designed to find common security issues in Python code"
+description: >
+  Bandit is a tool designed to find common security issues in Python code
+  by building an AST and running security-focused plugins against it.
+  https://github.com/PyCQA/bandit
+
+detect:
+  command: "bandit --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install bandit"
+
+verify:
+  - command: "bandit --version"
+
+version:
+  current: "bandit --version"
+  latest: { github: PyCQA/bandit }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade bandit"
+
+category: security

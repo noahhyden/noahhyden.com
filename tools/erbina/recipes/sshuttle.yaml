@@ -1,0 +1,37 @@
+id: sshuttle
+kind: cli-tool
+title: "sshuttle — a transparent proxy server that works as a poor man's VPN over ssh"
+description: >
+  sshuttle is a transparent proxy server that works as a poor man's VPN,
+  forwarding traffic over an existing SSH connection with no admin on the
+  remote side. https://github.com/sshuttle/sshuttle
+
+detect:
+  command: "sshuttle --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install sshuttle"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install sshuttle"
+
+verify:
+  - command: "sshuttle --version"
+
+version:
+  current: "sshuttle --version"
+  latest: { github: sshuttle/sshuttle }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade sshuttle"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade sshuttle"
+
+category: network

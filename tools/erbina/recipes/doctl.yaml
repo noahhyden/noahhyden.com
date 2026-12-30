@@ -1,0 +1,37 @@
+id: doctl
+kind: cli-tool
+title: "doctl — the official command-line interface for the DigitalOcean API"
+description: >
+  doctl is the official CLI for the DigitalOcean API, managing droplets,
+  Kubernetes, databases, networking and more from your terminal.
+  https://github.com/digitalocean/doctl
+
+detect:
+  command: "doctl version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install doctl"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id DigitalOcean.Doctl --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "doctl version"
+
+version:
+  current: "doctl version"
+  latest: { github: digitalocean/doctl }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade doctl"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id DigitalOcean.Doctl --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: cloud

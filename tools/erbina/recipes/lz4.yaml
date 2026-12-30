@@ -1,0 +1,31 @@
+id: lz4
+kind: cli-tool
+title: "lz4 — extremely fast lossless compression algorithm"
+description: >
+  LZ4 is an extremely fast lossless compression algorithm providing
+  compression speed over 500 MB/s per core, with very fast decoding.
+  https://github.com/lz4/lz4
+
+detect:
+  command: "lz4 --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install lz4"
+
+verify:
+  - command: "lz4 --version"
+
+version:
+  current: "lz4 --version"
+  latest: { github: lz4/lz4 }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade lz4"
+
+category: compression

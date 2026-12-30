@@ -1,0 +1,31 @@
+id: lighthouse
+kind: cli-tool
+title: "lighthouse — automated auditing, performance metrics and best practices for the web"
+description: >
+  Lighthouse is an automated tool for improving the quality of web pages,
+  auditing performance, accessibility, SEO and best practices from the
+  command line. https://github.com/GoogleChrome/lighthouse
+
+detect:
+  command: "lighthouse --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g lighthouse"
+
+verify:
+  - command: "lighthouse --version"
+
+version:
+  current: "lighthouse --version"
+  latest: { github: GoogleChrome/lighthouse }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g lighthouse"
+
+category: monitoring

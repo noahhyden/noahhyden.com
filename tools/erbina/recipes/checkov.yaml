@@ -1,0 +1,31 @@
+id: checkov
+kind: cli-tool
+title: "checkov — prevent cloud misconfigurations by scanning infrastructure as code"
+description: >
+  Checkov scans infrastructure-as-code (Terraform, CloudFormation,
+  Kubernetes, and more) to find misconfigurations before they are deployed
+  to the cloud. https://github.com/bridgecrewio/checkov
+
+detect:
+  command: "checkov --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install checkov"
+
+verify:
+  - command: "checkov --version"
+
+version:
+  current: "checkov --version"
+  latest: { github: bridgecrewio/checkov }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade checkov"
+
+category: security

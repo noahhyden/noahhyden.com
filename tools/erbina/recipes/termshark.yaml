@@ -1,0 +1,31 @@
+id: termshark
+kind: cli-tool
+title: "termshark — a terminal UI for tshark, inspired by Wireshark"
+description: >
+  termshark is a terminal user interface for tshark, inspired by
+  Wireshark, letting you inspect packet captures and live traffic without
+  a GUI. https://github.com/gcla/termshark
+
+detect:
+  command: "termshark --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install termshark"
+
+verify:
+  - command: "termshark --version"
+
+version:
+  current: "termshark --version"
+  latest: { github: gcla/termshark }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade termshark"
+
+category: terminal

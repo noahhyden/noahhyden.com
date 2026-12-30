@@ -1,0 +1,31 @@
+id: vector
+kind: cli-tool
+title: "vector — a high-performance observability data pipeline"
+description: >
+  Vector is a high-performance, end-to-end observability data pipeline
+  that collects, transforms and routes logs, metrics and traces to many
+  destinations. https://github.com/vectordotdev/vector
+
+detect:
+  command: "vector --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install vector"
+
+verify:
+  - command: "vector --version"
+
+version:
+  current: "vector --version"
+  latest: { github: vectordotdev/vector }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade vector"
+
+category: monitoring

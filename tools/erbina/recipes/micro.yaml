@@ -1,0 +1,37 @@
+id: micro
+kind: cli-tool
+title: "micro — a modern and intuitive terminal-based text editor"
+description: >
+  micro is a modern and intuitive terminal-based text editor that aims to
+  be easy to use with mouse support, sensible keybindings and a plugin
+  system. https://github.com/zyedidia/micro
+
+detect:
+  command: "micro -version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install micro"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id zyedidia.micro --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "micro -version"
+
+version:
+  current: "micro -version"
+  latest: { github: zyedidia/micro }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade micro"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id zyedidia.micro --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: editors

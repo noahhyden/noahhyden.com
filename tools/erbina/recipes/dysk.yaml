@@ -1,0 +1,37 @@
+id: dysk
+kind: cli-tool
+title: "dysk — a linux utility to get information on filesystems, like df but better"
+description: >
+  dysk is a utility to get information on mounted filesystems, like df but
+  with a cleaner table, sorting, filtering and more readable output.
+  https://github.com/Canop/dysk
+
+detect:
+  command: "dysk --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install dysk"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install dysk"
+
+verify:
+  - command: "dysk --version"
+
+version:
+  current: "dysk --version"
+  latest: { github: Canop/dysk }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade dysk"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install dysk"
+
+category: files

@@ -1,0 +1,31 @@
+id: sass
+kind: cli-tool
+title: "sass — the reference implementation of Sass, written in Dart"
+description: >
+  Dart Sass is the primary implementation of Sass, compiling .scss and
+  .sass stylesheets to CSS quickly from the command line.
+  https://github.com/sass/dart-sass
+
+detect:
+  command: "sass --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g sass"
+
+verify:
+  - command: "sass --version"
+
+version:
+  current: "sass --version"
+  latest: { github: sass/dart-sass }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g sass"
+
+category: build

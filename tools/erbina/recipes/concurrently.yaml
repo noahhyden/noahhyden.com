@@ -1,0 +1,31 @@
+id: concurrently
+kind: cli-tool
+title: "concurrently — run multiple commands concurrently"
+description: >
+  concurrently runs multiple commands concurrently with prefixed,
+  color-coded output and unified kill behavior, handy for running a server
+  and watcher together. https://github.com/open-cli-tools/concurrently
+
+detect:
+  command: "concurrently --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g concurrently"
+
+verify:
+  - command: "concurrently --version"
+
+version:
+  current: "concurrently --version"
+  latest: { github: open-cli-tools/concurrently }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g concurrently"
+
+category: devtools

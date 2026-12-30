@@ -1,0 +1,37 @@
+id: scc
+kind: cli-tool
+title: "scc — a fast and accurate code counter with complexity calculations"
+description: >
+  scc (Sloc, Cloc and Code) is a very fast and accurate code counter that
+  also computes cyclomatic complexity and COCOMO cost estimates across
+  many languages. https://github.com/boyter/scc
+
+detect:
+  command: "scc --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install scc"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id BenBoyter.scc --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "scc --version"
+
+version:
+  current: "scc --version"
+  latest: { github: boyter/scc }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade scc"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id BenBoyter.scc --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: devtools

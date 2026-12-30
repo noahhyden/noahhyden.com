@@ -1,0 +1,31 @@
+id: twine
+kind: cli-tool
+title: "twine — a utility for publishing Python packages on PyPI"
+description: >
+  Twine is a utility for securely publishing Python packages to PyPI,
+  uploading built distributions over HTTPS with verified metadata.
+  https://github.com/pypa/twine
+
+detect:
+  command: "twine --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install twine"
+
+verify:
+  - command: "twine --version"
+
+version:
+  current: "twine --version"
+  latest: { github: pypa/twine }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade twine"
+
+category: http

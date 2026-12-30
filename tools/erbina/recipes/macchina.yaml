@@ -1,0 +1,37 @@
+id: macchina
+kind: cli-tool
+title: "macchina — a fast, minimal and customizable system information tool"
+description: >
+  macchina is a fast, minimal and customizable system information fetch
+  tool written in Rust, a lightweight alternative to neofetch for terminal
+  system info. https://github.com/Macchina-CLI/macchina
+
+detect:
+  command: "macchina --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install macchina"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install macchina"
+
+verify:
+  - command: "macchina --version"
+
+version:
+  current: "macchina --version"
+  latest: { github: Macchina-CLI/macchina }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade macchina"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install macchina"
+
+category: terminal

@@ -1,0 +1,37 @@
+id: hcloud
+kind: cli-tool
+title: "hcloud — a command-line interface for Hetzner Cloud"
+description: >
+  hcloud is the official command-line interface for Hetzner Cloud,
+  managing servers, volumes, networks, firewalls and other resources.
+  https://github.com/hetznercloud/cli
+
+detect:
+  command: "hcloud version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install hcloud"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id HetznerCloud.CLI --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "hcloud version"
+
+version:
+  current: "hcloud version"
+  latest: { github: hetznercloud/cli }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade hcloud"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id HetznerCloud.CLI --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: cloud

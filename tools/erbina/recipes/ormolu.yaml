@@ -1,0 +1,31 @@
+id: ormolu
+kind: cli-tool
+title: "ormolu — a formatter for Haskell source code"
+description: >
+  Ormolu is a formatter for Haskell source code that enforces one
+  consistent style, with the goal of minimizing diffs and eliminating
+  formatting debates. https://github.com/tweag/ormolu
+
+detect:
+  command: "ormolu --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ormolu"
+
+verify:
+  - command: "ormolu --version"
+
+version:
+  current: "ormolu --version"
+  latest: { github: tweag/ormolu }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ormolu"
+
+category: text

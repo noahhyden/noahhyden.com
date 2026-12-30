@@ -1,0 +1,43 @@
+id: streamlink
+kind: cli-tool
+title: "streamlink — a CLI utility that pipes video streams into a video player"
+description: >
+  Streamlink is a command-line utility that extracts video streams from
+  various services and pipes them into a video player of your choice.
+  https://github.com/streamlink/streamlink
+
+detect:
+  command: "streamlink --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install streamlink"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Streamlink.Streamlink --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install streamlink"
+
+verify:
+  - command: "streamlink --version"
+
+version:
+  current: "streamlink --version"
+  latest: { github: streamlink/streamlink }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade streamlink"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Streamlink.Streamlink --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade streamlink"
+
+category: media

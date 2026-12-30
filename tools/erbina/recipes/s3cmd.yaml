@@ -1,0 +1,31 @@
+id: s3cmd
+kind: cli-tool
+title: "s3cmd — command-line tool for managing Amazon S3 and compatible object stores"
+description: >
+  s3cmd is a command-line tool for managing Amazon S3 and S3-compatible
+  object storage, uploading, downloading and syncing data and setting
+  bucket policies. https://github.com/s3tools/s3cmd
+
+detect:
+  command: "s3cmd --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install s3cmd"
+
+verify:
+  - command: "s3cmd --version"
+
+version:
+  current: "s3cmd --version"
+  latest: { github: s3tools/s3cmd }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade s3cmd"
+
+category: cloud

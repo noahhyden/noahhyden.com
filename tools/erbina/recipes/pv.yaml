@@ -1,0 +1,27 @@
+id: pv
+kind: cli-tool
+title: "pv — pipe viewer, monitor the progress of data through a pipe"
+description: >
+  pv (Pipe Viewer) lets you monitor the progress of data through a
+  pipeline, showing throughput, elapsed time, an ETA and a progress bar.
+  https://www.ivarch.com/programs/pv.shtml
+
+detect:
+  command: "pv --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install pv"
+
+verify:
+  - command: "pv --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade pv"
+
+category: monitoring

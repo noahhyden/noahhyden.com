@@ -1,0 +1,43 @@
+id: kalker
+kind: cli-tool
+title: "kalker — a scientific calculator that supports math-like syntax"
+description: >
+  kalker is a scientific calculator with support for math-like syntax,
+  user-defined variables and functions, complex numbers, and unit
+  conversions. https://github.com/PaddiM8/kalker
+
+detect:
+  command: "kalker --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install kalker"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id PaddiM8.kalker --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install kalker"
+
+verify:
+  - command: "kalker --version"
+
+version:
+  current: "kalker --version"
+  latest: { github: PaddiM8/kalker }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade kalker"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id PaddiM8.kalker --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install kalker"
+
+category: misc

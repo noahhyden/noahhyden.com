@@ -1,0 +1,37 @@
+id: tesseract
+kind: cli-tool
+title: "tesseract — an optical character recognition (OCR) engine"
+description: >
+  Tesseract is an open-source OCR engine that recognizes text in images
+  across many languages, callable from the command line to extract text.
+  https://github.com/tesseract-ocr/tesseract
+
+detect:
+  command: "tesseract --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install tesseract"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id tesseract-ocr.tesseract --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "tesseract --version"
+
+version:
+  current: "tesseract --version"
+  latest: { github: tesseract-ocr/tesseract }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade tesseract"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id tesseract-ocr.tesseract --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: media

@@ -1,0 +1,32 @@
+id: semantic-release
+kind: cli-tool
+title: "semantic-release — fully automated version management and package publishing"
+description: >
+  semantic-release fully automates version management and package
+  publishing, determining the next version from commit messages and
+  publishing to registries.
+  https://github.com/semantic-release/semantic-release
+
+detect:
+  command: "semantic-release --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g semantic-release"
+
+verify:
+  - command: "semantic-release --version"
+
+version:
+  current: "semantic-release --version"
+  latest: { github: semantic-release/semantic-release }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g semantic-release"
+
+category: git

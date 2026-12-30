@@ -1,0 +1,31 @@
+id: serve
+kind: cli-tool
+title: "serve — static file serving and directory listing"
+description: >
+  serve is a simple command-line tool for static file serving and
+  directory listing, handy for previewing a build or a folder of files
+  locally. https://github.com/vercel/serve
+
+detect:
+  command: "serve --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g serve"
+
+verify:
+  - command: "serve --version"
+
+version:
+  current: "serve --version"
+  latest: { github: vercel/serve }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g serve"
+
+category: files

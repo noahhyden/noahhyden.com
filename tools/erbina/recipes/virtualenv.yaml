@@ -1,0 +1,31 @@
+id: virtualenv
+kind: cli-tool
+title: "virtualenv — a tool to create isolated Python environments"
+description: >
+  virtualenv is a tool to create isolated Python environments, the widely
+  used predecessor and superset of the standard library venv module.
+  https://github.com/pypa/virtualenv
+
+detect:
+  command: "virtualenv --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install virtualenv"
+
+verify:
+  - command: "virtualenv --version"
+
+version:
+  current: "virtualenv --version"
+  latest: { github: pypa/virtualenv }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade virtualenv"
+
+category: packaging

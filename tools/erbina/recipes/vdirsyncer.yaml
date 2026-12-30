@@ -1,0 +1,31 @@
+id: vdirsyncer
+kind: cli-tool
+title: "vdirsyncer — synchronize calendars and addressbooks between servers and the local filesystem"
+description: >
+  vdirsyncer synchronizes calendars and address books between
+  CalDAV/CardDAV servers and the local filesystem, complementing tools
+  like khal. https://github.com/pimutils/vdirsyncer
+
+detect:
+  command: "vdirsyncer --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install vdirsyncer"
+
+verify:
+  - command: "vdirsyncer --version"
+
+version:
+  current: "vdirsyncer --version"
+  latest: { github: pimutils/vdirsyncer }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade vdirsyncer"
+
+category: misc

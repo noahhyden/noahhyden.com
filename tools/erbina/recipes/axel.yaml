@@ -1,0 +1,27 @@
+id: axel
+kind: cli-tool
+title: "axel — a light command-line download accelerator"
+description: >
+  axel is a light command-line download accelerator that speeds up
+  downloads by opening multiple connections and fetching different parts
+  of a file in parallel. https://github.com/axel-download-accelerator/axel
+
+detect:
+  command: "axel --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install axel"
+
+verify:
+  - command: "axel --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade axel"
+
+category: network

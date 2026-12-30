@@ -1,0 +1,27 @@
+id: vercel
+kind: cli-tool
+title: "vercel — the command-line interface for Vercel"
+description: >
+  The Vercel CLI lets you deploy and manage projects on the Vercel
+  platform from your terminal, including preview deployments and
+  environment management. https://github.com/vercel/vercel
+
+detect:
+  command: "vercel --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g vercel"
+
+verify:
+  - command: "vercel --version"
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g vercel"
+
+category: cloud

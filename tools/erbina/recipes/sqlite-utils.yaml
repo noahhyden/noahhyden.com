@@ -1,0 +1,31 @@
+id: sqlite-utils
+kind: cli-tool
+title: "sqlite-utils — CLI tool and Python library for manipulating SQLite databases"
+description: >
+  sqlite-utils is a CLI tool and Python library for creating and
+  manipulating SQLite databases, importing CSV/JSON and running queries
+  with minimal ceremony. https://github.com/simonw/sqlite-utils
+
+detect:
+  command: "sqlite-utils --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install sqlite-utils"
+
+verify:
+  - command: "sqlite-utils --version"
+
+version:
+  current: "sqlite-utils --version"
+  latest: { github: simonw/sqlite-utils }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade sqlite-utils"
+
+category: database

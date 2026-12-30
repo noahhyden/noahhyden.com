@@ -1,0 +1,37 @@
+id: ouch
+kind: cli-tool
+title: "ouch — painless compression and decompression on the command line"
+description: >
+  ouch (Obvious Unified Compression Helper) compresses and decompresses
+  many archive formats through one simple interface, guessing the format
+  from the extension. https://github.com/ouch-org/ouch
+
+detect:
+  command: "ouch --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ouch"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install ouch"
+
+verify:
+  - command: "ouch --version"
+
+version:
+  current: "ouch --version"
+  latest: { github: ouch-org/ouch }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ouch"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install ouch"
+
+category: compression

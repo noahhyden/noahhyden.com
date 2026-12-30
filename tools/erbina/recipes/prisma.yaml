@@ -1,0 +1,31 @@
+id: prisma
+kind: cli-tool
+title: "prisma — next-generation Node.js and TypeScript ORM"
+description: >
+  Prisma is a next-generation ORM for Node.js and TypeScript that provides
+  a type-safe query builder, migrations and a schema-first workflow.
+  https://github.com/prisma/prisma
+
+detect:
+  command: "prisma --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g prisma"
+
+verify:
+  - command: "prisma --version"
+
+version:
+  current: "prisma --version"
+  latest: { github: prisma/prisma }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g prisma"
+
+category: database

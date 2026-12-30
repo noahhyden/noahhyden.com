@@ -1,0 +1,31 @@
+id: netlify
+kind: cli-tool
+title: "netlify-cli — the command-line interface for Netlify"
+description: >
+  The Netlify CLI (netlify) lets you configure continuous deployment, run
+  a local dev server, and deploy sites and functions to Netlify from the
+  terminal. https://github.com/netlify/cli
+
+detect:
+  command: "netlify --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g netlify-cli"
+
+verify:
+  - command: "netlify --version"
+
+version:
+  current: "netlify --version"
+  latest: { github: netlify/cli }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g netlify-cli"
+
+category: cloud

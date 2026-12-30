@@ -1,0 +1,31 @@
+id: datasette
+kind: cli-tool
+title: "datasette — an open source multi-tool for exploring and publishing data"
+description: >
+  Datasette is an open-source multi-tool for exploring and publishing
+  data: point it at SQLite databases and it serves a browsable web UI and
+  JSON API. https://github.com/simonw/datasette
+
+detect:
+  command: "datasette --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install datasette"
+
+verify:
+  - command: "datasette --version"
+
+version:
+  current: "datasette --version"
+  latest: { github: simonw/datasette }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade datasette"
+
+category: database

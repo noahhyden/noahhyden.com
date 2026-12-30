@@ -1,0 +1,31 @@
+id: typescript
+kind: cli-tool
+title: "typescript — JavaScript with syntax for types"
+description: >
+  TypeScript is a strongly typed programming language that builds on
+  JavaScript; installing it globally provides the tsc compiler on the
+  command line. https://github.com/microsoft/TypeScript
+
+detect:
+  command: "tsc --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g typescript"
+
+verify:
+  - command: "tsc --version"
+
+version:
+  current: "tsc --version"
+  latest: { github: microsoft/TypeScript }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g typescript"
+
+category: languages

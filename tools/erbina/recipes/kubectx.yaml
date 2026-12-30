@@ -1,0 +1,37 @@
+id: kubectx
+kind: cli-tool
+title: "kubectx — faster switching between Kubernetes contexts"
+description: >
+  kubectx is a tool to switch between Kubernetes contexts (and, with
+  kubens, namespaces) faster and more comfortably than kubectl config
+  commands. https://github.com/ahmetb/kubectx
+
+detect:
+  command: "kubectx --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install kubectx"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id ahmetb.kubectx --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "kubectx --version"
+
+version:
+  current: "kubectx --version"
+  latest: { github: ahmetb/kubectx }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade kubectx"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id ahmetb.kubectx --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: kubernetes

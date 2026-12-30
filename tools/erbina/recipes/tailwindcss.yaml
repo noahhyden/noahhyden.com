@@ -1,0 +1,37 @@
+id: tailwindcss
+kind: cli-tool
+title: "tailwindcss — a utility-first CSS framework CLI"
+description: >
+  The Tailwind CSS CLI builds your utility-first stylesheets, scanning
+  your templates for class names and generating an optimized CSS file.
+  https://github.com/tailwindlabs/tailwindcss
+
+detect:
+  command: "tailwindcss --version"
+
+install:
+  methods:
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id TailwindLabs.TailwindCSS --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g tailwindcss"
+
+verify:
+  - command: "tailwindcss --version"
+
+version:
+  current: "tailwindcss --version"
+  latest: { github: tailwindlabs/tailwindcss }
+
+update:
+  methods:
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id TailwindLabs.TailwindCSS --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g tailwindcss"
+
+category: build

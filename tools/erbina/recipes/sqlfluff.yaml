@@ -1,0 +1,31 @@
+id: sqlfluff
+kind: cli-tool
+title: "sqlfluff — a modular SQL linter and auto-formatter with support for multiple dialects"
+description: >
+  SQLFluff is a modular SQL linter and auto-formatter with support for
+  many dialects and templating engines like dbt and Jinja, built for CI
+  and editors. https://github.com/sqlfluff/sqlfluff
+
+detect:
+  command: "sqlfluff --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install sqlfluff"
+
+verify:
+  - command: "sqlfluff --version"
+
+version:
+  current: "sqlfluff --version"
+  latest: { github: sqlfluff/sqlfluff }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade sqlfluff"
+
+category: database

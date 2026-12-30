@@ -1,0 +1,31 @@
+id: tuc
+kind: cli-tool
+title: "tuc — cut with a lot of features (a hopefully better cut)"
+description: >
+  tuc is a feature-rich replacement for cut, supporting negative indexes,
+  range compression, field joining and cutting on regex, JSON and more.
+  https://github.com/riquito/tuc
+
+detect:
+  command: "tuc --version"
+
+install:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install tuc"
+
+verify:
+  - command: "tuc --version"
+
+version:
+  current: "tuc --version"
+  latest: { github: riquito/tuc }
+
+update:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install tuc"
+
+category: compression

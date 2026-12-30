@@ -1,0 +1,31 @@
+id: doggo
+kind: cli-tool
+title: "doggo — a modern command-line DNS client (like dig) written in Go"
+description: >
+  doggo is a modern command-line DNS client (like dig) written in Go, with
+  colorful output, JSON support and DNS-over-HTTPS/TLS/QUIC transports.
+  https://github.com/mr-karan/doggo
+
+detect:
+  command: "doggo --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install doggo"
+
+verify:
+  - command: "doggo --version"
+
+version:
+  current: "doggo --version"
+  latest: { github: mr-karan/doggo }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade doggo"
+
+category: http

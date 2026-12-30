@@ -1,0 +1,43 @@
+id: git-cliff
+kind: cli-tool
+title: "git-cliff — a highly customizable changelog generator"
+description: >
+  git-cliff is a highly customizable changelog generator that follows
+  Conventional Commits, producing changelogs from your git history with
+  templated output. https://github.com/orhun/git-cliff
+
+detect:
+  command: "git-cliff --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install git-cliff"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id orhun.git-cliff --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install git-cliff"
+
+verify:
+  - command: "git-cliff --version"
+
+version:
+  current: "git-cliff --version"
+  latest: { github: orhun/git-cliff }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade git-cliff"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id orhun.git-cliff --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install git-cliff"
+
+category: git

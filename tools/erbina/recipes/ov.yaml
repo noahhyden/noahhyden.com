@@ -1,0 +1,37 @@
+id: ov
+kind: cli-tool
+title: "ov — a feature-rich terminal pager"
+description: >
+  ov is a feature-rich terminal pager that can follow files, wrap or
+  truncate lines, jump by section, and view CSV/JSON with column
+  alignment. https://github.com/noborus/ov
+
+detect:
+  command: "ov --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ov"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id noborus.ov --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "ov --version"
+
+version:
+  current: "ov --version"
+  latest: { github: noborus/ov }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ov"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id noborus.ov --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: data

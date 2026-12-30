@@ -1,0 +1,43 @@
+id: vhs
+kind: cli-tool
+title: "vhs — your CLI home video recorder"
+description: >
+  VHS lets you write a simple script to generate terminal GIFs and videos,
+  ideal for reproducible demos and documentation of CLI tools.
+  https://github.com/charmbracelet/vhs
+
+detect:
+  command: "vhs --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install vhs"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id charmbracelet.vhs --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/charmbracelet/vhs@latest"
+
+verify:
+  - command: "vhs --version"
+
+version:
+  current: "vhs --version"
+  latest: { github: charmbracelet/vhs }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade vhs"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id charmbracelet.vhs --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/charmbracelet/vhs@latest"
+
+category: media

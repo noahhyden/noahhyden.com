@@ -1,0 +1,31 @@
+id: viu
+kind: cli-tool
+title: "viu — a terminal image viewer with native support for iTerm and Kitty"
+description: >
+  viu is a small command-line application to view images directly in the
+  terminal, using native protocols on iTerm/Kitty and half-block rendering
+  elsewhere. https://github.com/atanunq/viu
+
+detect:
+  command: "viu --version"
+
+install:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install viu"
+
+verify:
+  - command: "viu --version"
+
+version:
+  current: "viu --version"
+  latest: { github: atanunq/viu }
+
+update:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install viu"
+
+category: media

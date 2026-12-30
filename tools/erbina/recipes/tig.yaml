@@ -1,0 +1,31 @@
+id: tig
+kind: cli-tool
+title: "tig — text-mode interface for git"
+description: >
+  tig is an ncurses-based text-mode interface for git that acts as a
+  repository browser and can act as a pager for output from various git
+  commands. https://github.com/jonas/tig
+
+detect:
+  command: "tig --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install tig"
+
+verify:
+  - command: "tig --version"
+
+version:
+  current: "tig --version"
+  latest: { github: jonas/tig }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade tig"
+
+category: git

@@ -1,0 +1,31 @@
+id: delve
+kind: cli-tool
+title: "delve — a debugger for the Go programming language (`dlv`)"
+description: >
+  Delve (dlv) is a debugger for the Go programming language, providing a
+  simple, full-featured debugging experience with breakpoints, stepping
+  and inspection. https://github.com/go-delve/delve
+
+detect:
+  command: "dlv version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install delve"
+
+verify:
+  - command: "dlv version"
+
+version:
+  current: "dlv version"
+  latest: { github: go-delve/delve }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade delve"
+
+category: languages

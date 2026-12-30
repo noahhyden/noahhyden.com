@@ -1,0 +1,43 @@
+id: gron
+kind: cli-tool
+title: "gron — make JSON greppable"
+description: >
+  gron transforms JSON into discrete, greppable assignments so you can use
+  grep to find the path to a value and then reconstruct the JSON.
+  https://github.com/tomnomnom/gron
+
+detect:
+  command: "gron --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install gron"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id TomHudson.gron --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/tomnomnom/gron@latest"
+
+verify:
+  - command: "gron --version"
+
+version:
+  current: "gron --version"
+  latest: { github: tomnomnom/gron }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade gron"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id TomHudson.gron --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/tomnomnom/gron@latest"
+
+category: search

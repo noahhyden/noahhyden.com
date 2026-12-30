@@ -1,0 +1,37 @@
+id: caddy
+kind: cli-tool
+title: "caddy — fast and extensible multi-platform web server with automatic HTTPS"
+description: >
+  Caddy is a powerful, extensible web server with automatic HTTPS via
+  Let's Encrypt, usable as a reverse proxy, static file server, and more.
+  https://github.com/caddyserver/caddy
+
+detect:
+  command: "caddy version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install caddy"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id CaddyServer.Caddy --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "caddy version"
+
+version:
+  current: "caddy version"
+  latest: { github: caddyserver/caddy }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade caddy"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id CaddyServer.Caddy --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: security

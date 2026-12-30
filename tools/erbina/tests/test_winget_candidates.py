@@ -1,0 +1,317 @@
+"""The winget-id harvester (scripts/winget_candidates.py), tested on a REAL in-memory SQLite index with the winget schema; each tier boundary is pinned because a wrong id installs the wrong software."""
+from __future__ import annotations
+
+import io
+import json
+import sqlite3
+import zipfile
+from pathlib import Path
+
+import pytest
+
+import winget_candidates as wc
+from _harvest import apply_keys, parse_tools
+
+
+# fixtures: a real SQLite index matching the winget source2 schema
+def build_conn(packages: list[tuple], commands: dict[str, list[str]]) -> sqlite3.Connection:
+    """packages: list of (id, name, moniker); commands: {command: [package_id, ...]}."""
+    conn = sqlite3.connect(":memory:")
+    conn.execute("CREATE TABLE packages (rowid INTEGER PRIMARY KEY, id TEXT, name TEXT, moniker TEXT)")
+    conn.execute("CREATE TABLE commands2 (rowid INTEGER PRIMARY KEY, command TEXT)")
+    conn.execute("CREATE TABLE commands2_map (command INTEGER, package INTEGER)")
+    id_to_row: dict[str, int] = {}
+    for i, (pid, name, moniker) in enumerate(packages, start=1):
+        conn.execute("INSERT INTO packages (rowid, id, name, moniker) VALUES (?,?,?,?)",
+                     (i, pid, name, moniker))
+        id_to_row[pid] = i
+    cmd_row = 0
+    for cmd, pids in commands.items():
+        cmd_row += 1
+        conn.execute("INSERT INTO commands2 (rowid, command) VALUES (?,?)", (cmd_row, cmd))
+        for pid in pids:
+            conn.execute("INSERT INTO commands2_map (command, package) VALUES (?,?)",
+                         (cmd_row, id_to_row[pid]))
+    conn.commit()
+    return conn
+
+
+# Each package isolates one resolver path; the trailing note on each row names it.
+PACKAGES = [
+    ("sharkdp.pastel", "pastel", None),  # gh-id-exact target, beats the moniker false-positive
+    ("Japplis.Pastel", "Japplis Pastel", "pastel"),  # moniker `pastel` false-positive (a different, wrong tool)
+    ("Zellij.Zellij", "Zellij", None),  # command-unique, no publisher corroboration -> medium
+    ("acme.watcli", "wat", None),  # command-unique, publisher==owner but repo!=pkg -> high
+    ("BurntSushi.ripgrep.MSVC", "RipGrep MSVC", "rg"),  # moniker `rg`, publisher==owner -> high
+    ("Task.Task", "Task", "task"),  # moniker `task`, no gh -> low
+    ("orf.gpingx", "gpingx", None),  # ambiguous command `gp`, publisher disambiguates
+    ("Some.Othergp", "other gp", None),
+    ("orf.gping", "gping", None),  # ambiguous command `gping`, no gh -> none
+    ("Some.Othergping", "other gping", None),
+]
+COMMANDS = {
+    "pastel": ["sharkdp.pastel"],
+    "zellij": ["Zellij.Zellij"],
+    "wat": ["acme.watcli"],
+    "gp": ["orf.gpingx", "Some.Othergp"],
+    "gping": ["orf.gping", "Some.Othergping"],
+}
+
+
+@pytest.fixture
+def index():
+    conn = build_conn(PACKAGES, COMMANDS)
+    yield conn
+    conn.close()
+
+
+# norm
+@pytest.mark.parametrize("raw,expected", [
+    ("RipGrep", "ripgrep"),
+    ("dua-cli", "duacli"),
+    ("Hugo.Hugo", "hugohugo"),
+    ("  Spaces _ Under ", "spacesunder"),
+    (None, ""),
+    ("", ""),
+])
+def test_norm(raw, expected):
+    assert wc.norm(raw) == expected
+
+
+# rows_missing_winget — truthy check, not just key presence
+def test_rows_missing_winget_treats_empty_string_as_missing():
+    tools = [
+        {"id": "a", "winget": "Pub.A"},   # present -> excluded
+        {"id": "b"},                       # absent  -> included
+        {"id": "c", "winget": ""},         # blank   -> included (mutation guard)
+        {"id": "d", "winget": None},       # None    -> included
+    ]
+    assert [t["id"] for t in wc.rows_missing_winget(tools)] == ["b", "c", "d"]
+
+
+# index queries
+def test_by_command_case_insensitive(index):
+    assert wc.by_command(index, "PASTEL")[0][0] == "sharkdp.pastel"
+
+
+def test_by_moniker_case_insensitive(index):
+    assert wc.by_moniker(index, "TASK")[0][0] == "Task.Task"
+
+
+def test_by_id_case_insensitive(index):
+    assert wc.by_id(index, "task.task")[0][0] == "Task.Task"
+
+
+def test_queries_return_empty_for_unknown(index):
+    assert wc.by_command(index, "nope") == []
+    assert wc.by_moniker(index, "nope") == []
+    assert wc.by_id(index, "nope") == []
+
+
+# resolve — the confidence tiers
+def test_gh_id_exact_is_high_and_beats_a_moniker_false_positive(index):
+    # `pastel`'s moniker hit is the WRONG tool (Japplis.Pastel, a Windows color picker); the gh-derived exact id must win as sharkdp.pastel HIGH.
+    p = wc.resolve({"id": "pastel", "bin": "pastel", "gh": "sharkdp/pastel"}, index)
+    assert p == {"id": "pastel", "winget": "sharkdp.pastel",
+                 "package_name": "pastel", "confidence": "high", "matched_by": "gh-id-exact"}
+
+
+def test_command_unique_plus_publisher_is_high(index):
+    # gh acme/watool has no exact id, but command `wat` maps uniquely to acme.watcli whose publisher matches the gh owner -> HIGH cmd+publisher.
+    p = wc.resolve({"id": "wat", "bin": "wat", "gh": "acme/watool"}, index)
+    assert p["winget"] == "acme.watcli"
+    assert p["confidence"] == "high"
+    assert p["matched_by"] == "cmd+publisher"
+
+
+def test_ambiguous_command_disambiguated_by_publisher_is_high(index):
+    # Command `gp` -> {orf.gpingx, Some.Othergp}; gh owner orf picks orf.gpingx (repo `gpingtool` has no exact id, so gh-id-exact deliberately misses).
+    p = wc.resolve({"id": "gp", "bin": "gp", "gh": "orf/gpingtool"}, index)
+    assert p["winget"] == "orf.gpingx"
+    assert p["confidence"] == "high"
+    assert p["matched_by"] == "cmd+publisher"
+
+
+def test_command_unique_without_publisher_is_medium(index):
+    # zellij: unique command match, no gh corroboration -> medium (review).
+    p = wc.resolve({"id": "zellij", "bin": "zellij"}, index)
+    assert p == {"id": "zellij", "winget": "Zellij.Zellij",
+                 "package_name": "Zellij", "confidence": "medium", "matched_by": "cmd-unique"}
+
+
+def test_moniker_plus_publisher_is_high(index):
+    # ripgrep resolves by moniker `rg`; publisher BurntSushi matches gh owner.
+    p = wc.resolve({"id": "ripgrep", "bin": "rg", "gh": "BurntSushi/ripgrep"}, index)
+    assert p["winget"] == "BurntSushi.ripgrep.MSVC"
+    assert p["confidence"] == "high"
+    assert p["matched_by"] == "moniker+publisher"
+
+
+def test_moniker_only_is_low(index):
+    # `task` resolves by moniker with no gh corroboration -> low.
+    p = wc.resolve({"id": "task", "bin": "task"}, index)
+    assert p["winget"] == "Task.Task"
+    assert p["confidence"] == "low"
+    assert p["matched_by"] == "moniker-only"
+
+
+def test_ambiguous_command_without_disambiguation_is_none(index):
+    # gping is ambiguous by command and there's no gh owner to disambiguate.
+    assert wc.resolve({"id": "gping", "bin": "gping"}, index) is None
+
+
+def test_no_match_is_none(index):
+    assert wc.resolve({"id": "nonesuch", "bin": "nonesuch"}, index) is None
+
+
+# --- mutation guards on the confidence boundaries ------------------------- #
+def test_publisher_match_is_normalized_equality_not_substring(index):
+    # gh owner "or" must NOT match publisher "orf" by substring, so the ambiguous command `gp` stays unresolved -> None.
+    assert wc.resolve({"id": "gp", "bin": "gp", "gh": "or/gpingtool"}, index) is None
+
+
+def test_gh_id_exact_requires_full_owner_and_repo(index):
+    # A gh with no slash must not crash or fabricate an id; it falls through to the command tier (medium).
+    p = wc.resolve({"id": "zellij", "bin": "zellij", "gh": "noslash"}, index)
+    assert p["confidence"] == "medium"
+
+
+# resolve_all — threshold filtering and ordering
+def test_resolve_all_respects_min_confidence(index):
+    tools = [
+        {"id": "pastel", "bin": "pastel", "gh": "sharkdp/pastel"},  # high
+        {"id": "zellij", "bin": "zellij"},                          # medium
+        {"id": "task", "bin": "task"},                              # low
+        {"id": "ghost", "bin": "ghost"},                            # none
+    ]
+    high = wc.resolve_all(tools, index, min_confidence="high")
+    assert [p["id"] for p in high] == ["pastel"]
+
+    med = wc.resolve_all(tools, index, min_confidence="medium")
+    assert [p["id"] for p in med] == ["pastel", "zellij"]  # sorted by id
+
+    low = wc.resolve_all(tools, index, min_confidence="low")
+    assert [p["id"] for p in low] == ["pastel", "task", "zellij"]
+
+
+def test_resolve_all_skips_rows_that_already_have_winget(index):
+    tools = [
+        {"id": "zellij", "bin": "zellij", "winget": "Zellij.Zellij"},  # already set
+        {"id": "task", "bin": "task"},
+    ]
+    got = wc.resolve_all(tools, index, min_confidence="low")
+    assert [p["id"] for p in got] == ["task"]
+
+
+def test_resolve_all_id_filter(index):
+    tools = [{"id": "zellij", "bin": "zellij"}, {"id": "task", "bin": "task"}]
+    got = wc.resolve_all(tools, index, min_confidence="low", ids={"task"})
+    assert [p["id"] for p in got] == ["task"]
+
+
+# apply_keys — staging into recipe_data.py source text (pure)
+SRC = """TOOLS = [
+    {"id": "fd", "bin": "fd", "brew": "fd", "gh": "sharkdp/fd"},
+    {"id": "fdupes", "bin": "fdupes", "brew": "fdupes"},
+    {"id": "rg", "bin": "rg", "winget": "BurntSushi.ripgrep.MSVC"},
+]
+"""
+
+
+def test_apply_inserts_after_id_and_is_anchored_to_exact_id():
+    new, applied, missing = apply_keys(SRC, [{"id": "fd", "winget": "sharkdp.fd"}], ("winget",))
+    assert applied == ["fd"]
+    assert missing == []
+    assert '"id": "fd", "winget": "sharkdp.fd"' in new
+    assert '"id": "fdupes", "winget"' not in new  # exact-id anchoring, not prefix
+
+
+def test_apply_is_idempotent_on_rows_that_already_have_winget():
+    new, applied, _ = apply_keys(SRC, [{"id": "rg", "winget": "Something.Else"}], ("winget",))
+    assert applied == []
+    assert new == SRC
+
+
+def test_apply_reports_missing_ids():
+    new, applied, missing = apply_keys(SRC, [{"id": "ghost", "winget": "No.Body"}], ("winget",))
+    assert applied == []
+    assert missing == ["ghost"]
+    assert new == SRC
+
+
+def test_apply_multiple():
+    proposals = [{"id": "fd", "winget": "sharkdp.fd"}, {"id": "fdupes", "winget": "Adrian.fdupes"}]
+    new, applied, _ = apply_keys(SRC, proposals, ("winget",))
+    assert sorted(applied) == ["fd", "fdupes"]
+    assert {r["id"]: r.get("winget") for r in parse_tools(new)} == {
+        "fd": "sharkdp.fd", "fdupes": "Adrian.fdupes", "rg": "BurntSushi.ripgrep.MSVC",
+    }
+
+
+def test_apply_leaves_the_rest_of_the_file_byte_identical():
+    commented = "# a section header the table leans on\n" + SRC
+    new, applied, _ = apply_keys(commented, [{"id": "fd", "winget": "sharkdp.fd"}], ("winget",))
+    assert applied == ["fd"]
+    assert new.startswith("# a section header the table leans on\n")
+    assert new.count("\n") == commented.count("\n")
+
+
+# open_msix — extract Public/index.db out of a msix (zip)
+def _make_msix(tmp_path: Path) -> Path:
+    conn = build_conn([("Zellij.Zellij", "Zellij", None)], {"zellij": ["Zellij.Zellij"]})
+    dbfile = tmp_path / "src.db"
+    disk = sqlite3.connect(dbfile)
+    conn.backup(disk)
+    disk.close()
+    conn.close()
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("Public/index.db", dbfile.read_bytes())
+    msix = tmp_path / "source.msix"
+    msix.write_bytes(buf.getvalue())
+    return msix
+
+
+def test_open_msix_extracts_and_queries(tmp_path):
+    with wc.open_msix(_make_msix(tmp_path)) as conn:
+        assert wc.by_command(conn, "zellij")[0][0] == "Zellij.Zellij"
+
+
+# main — end-to-end against a fixture msix + fixture recipe_data.py
+def _fixture_recipe_data(tmp_path: Path) -> Path:
+    p = tmp_path / "recipe_data.py"
+    p.write_text(
+        'TOOLS = [\n'
+        '    {"id": "zellij", "bin": "zellij", "brew": "zellij"},\n'
+        '    {"id": "ghost", "bin": "ghost", "brew": "ghost"},\n'
+        ']\n'
+    )
+    return p
+
+
+def test_main_writes_proposals_json(tmp_path):
+    out = tmp_path / "proposals.json"
+    rc = wc.main([
+        "--msix", str(_make_msix(tmp_path)),
+        "--recipe-data", str(_fixture_recipe_data(tmp_path)),
+        "--out", str(out),
+        "--min-confidence", "medium",
+    ])
+    assert rc == 0
+    data = json.loads(out.read_text())
+    assert [p["id"] for p in data] == ["zellij"]
+    assert data[0]["winget"] == "Zellij.Zellij"
+
+
+def test_main_apply_writes_winget_key_into_recipe_data(tmp_path):
+    rd = _fixture_recipe_data(tmp_path)
+    rc = wc.main([
+        "--msix", str(_make_msix(tmp_path)),
+        "--recipe-data", str(rd),
+        "--out", str(tmp_path / "p.json"),
+        "--min-confidence", "medium",
+        "--apply",
+    ])
+    assert rc == 0
+    winget = {t["id"]: t.get("winget") for t in parse_tools(rd.read_text())}
+    assert winget == {"zellij": "Zellij.Zellij", "ghost": None}

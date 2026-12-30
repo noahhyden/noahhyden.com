@@ -1,0 +1,27 @@
+id: json-server
+kind: cli-tool
+title: "json-server — get a full fake REST API with zero coding in less than 30 seconds"
+description: >
+  json-server gives you a full fake REST API with zero coding in seconds,
+  backed by a simple JSON file, perfect for prototyping and front-end
+  development. https://github.com/typicode/json-server
+
+detect:
+  command: "json-server --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g json-server"
+
+verify:
+  - command: "json-server --version"
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g json-server"
+
+category: http

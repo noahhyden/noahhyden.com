@@ -1,0 +1,37 @@
+id: pre-commit
+kind: cli-tool
+title: "pre-commit — a framework for managing multi-language pre-commit hooks"
+description: >
+  pre-commit is a framework for managing and maintaining multi-language
+  pre-commit hooks, installing and running linters and formatters before
+  each commit. https://github.com/pre-commit/pre-commit
+
+detect:
+  command: "pre-commit --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install pre-commit"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install pre-commit"
+
+verify:
+  - command: "pre-commit --version"
+
+version:
+  current: "pre-commit --version"
+  latest: { github: pre-commit/pre-commit }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade pre-commit"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade pre-commit"
+
+category: git

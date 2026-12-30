@@ -1,0 +1,39 @@
+id: yarn
+kind: cli-tool
+title: "yarn — fast, reliable and secure dependency management for JavaScript"
+description: >
+  Yarn is a package manager for JavaScript that provides fast, reliable
+  and secure dependency management, an alternative to npm with workspaces
+  and plug'n'play. https://github.com/yarnpkg/berry
+
+detect:
+  command: "yarn --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install yarn"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Volta.Volta --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g yarn"
+
+verify:
+  - command: "yarn --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade yarn"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Volta.Volta --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g yarn"
+
+category: packaging

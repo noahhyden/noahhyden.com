@@ -1,0 +1,31 @@
+id: flyctl
+kind: cli-tool
+title: "flyctl — the command-line interface for Fly.io"
+description: >
+  flyctl is the command-line interface for Fly.io, used to launch, deploy,
+  scale and manage applications running on the Fly.io global application
+  platform. https://github.com/superfly/flyctl
+
+detect:
+  command: "flyctl version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install flyctl"
+
+verify:
+  - command: "flyctl version"
+
+version:
+  current: "flyctl version"
+  latest: { github: superfly/flyctl }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade flyctl"
+
+category: cloud

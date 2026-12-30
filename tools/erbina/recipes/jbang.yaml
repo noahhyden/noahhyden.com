@@ -1,0 +1,31 @@
+id: jbang
+kind: cli-tool
+title: "jbang — unleash the power of Java for scripting"
+description: >
+  JBang lets you run Java (and other JVM languages) as scripts with no
+  build setup, resolving dependencies inline and running single-file
+  programs instantly. https://github.com/jbangdev/jbang
+
+detect:
+  command: "jbang --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install jbang"
+
+verify:
+  - command: "jbang --version"
+
+version:
+  current: "jbang --version"
+  latest: { github: jbangdev/jbang }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade jbang"
+
+category: languages

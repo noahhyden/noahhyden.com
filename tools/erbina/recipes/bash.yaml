@@ -1,0 +1,27 @@
+id: bash
+kind: cli-tool
+title: "bash — the GNU Bourne-Again SHell"
+description: >
+  Bash is the GNU Project's Bourne-Again SHell, the default shell on many
+  systems, with command-line editing, job control and shell scripting
+  features. https://www.gnu.org/software/bash/
+
+detect:
+  command: "bash --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install bash"
+
+verify:
+  - command: "bash --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade bash"
+
+category: shells

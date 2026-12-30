@@ -1,0 +1,31 @@
+id: atmos
+kind: cli-tool
+title: "atmos — universal tool for DevOps and cloud automation"
+description: >
+  Atmos is a workflow-orchestration tool for DevOps and cloud automation
+  that layers configuration and stacks over Terraform, Helmfile and custom
+  commands. https://github.com/cloudposse/atmos
+
+detect:
+  command: "atmos version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install atmos"
+
+verify:
+  - command: "atmos version"
+
+version:
+  current: "atmos version"
+  latest: { github: cloudposse/atmos }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade atmos"
+
+category: cloud

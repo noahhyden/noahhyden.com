@@ -1,0 +1,31 @@
+id: nox
+kind: cli-tool
+title: "nox — flexible test automation with Python"
+description: >
+  Nox is a command-line tool that automates testing in multiple Python
+  environments, configured with a Python file instead of INI, a flexible
+  tox alternative. https://github.com/wntrblm/nox
+
+detect:
+  command: "nox --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install nox"
+
+verify:
+  - command: "nox --version"
+
+version:
+  current: "nox --version"
+  latest: { github: wntrblm/nox }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade nox"
+
+category: files

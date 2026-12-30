@@ -1,0 +1,31 @@
+id: markdownlint-cli2
+kind: cli-tool
+title: "markdownlint-cli2 — a fast, flexible, configuration-based command-line interface for linting markdown"
+description: >
+  markdownlint-cli2 is a fast, flexible, configuration-based command-line
+  interface for linting markdown files with the markdownlint library,
+  ideal for CI. https://github.com/DavidAnson/markdownlint-cli2
+
+detect:
+  command: "markdownlint-cli2 --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g markdownlint-cli2"
+
+verify:
+  - command: "markdownlint-cli2 --version"
+
+version:
+  current: "markdownlint-cli2 --version"
+  latest: { github: DavidAnson/markdownlint-cli2 }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g markdownlint-cli2"
+
+category: docs

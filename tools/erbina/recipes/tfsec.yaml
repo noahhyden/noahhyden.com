@@ -1,0 +1,31 @@
+id: tfsec
+kind: cli-tool
+title: "tfsec — security scanner for your Terraform code"
+description: >
+  tfsec is a static analysis security scanner for Terraform code that
+  spots potential misconfigurations and cloud-security issues, now part of
+  Trivy. https://github.com/aquasecurity/tfsec
+
+detect:
+  command: "tfsec --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install tfsec"
+
+verify:
+  - command: "tfsec --version"
+
+version:
+  current: "tfsec --version"
+  latest: { github: aquasecurity/tfsec }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade tfsec"
+
+category: cloud

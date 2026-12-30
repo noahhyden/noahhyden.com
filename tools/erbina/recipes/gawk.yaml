@@ -1,0 +1,27 @@
+id: gawk
+kind: cli-tool
+title: "gawk — the GNU implementation of the AWK programming language"
+description: >
+  gawk is the GNU implementation of the AWK programming language for
+  pattern scanning and processing, with many extensions over standard awk.
+  https://www.gnu.org/software/gawk/
+
+detect:
+  command: "gawk --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install gawk"
+
+verify:
+  - command: "gawk --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade gawk"
+
+category: text

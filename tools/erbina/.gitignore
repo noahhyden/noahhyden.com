@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# uv
+.uv/
+
+# scratch / local
+scratch_*.py
+*.local
+.DS_Store
+
+# mcp-publisher auth tokens (secrets — never commit)
+.mcpregistry_*_token
+docs/.demo-raw.gif

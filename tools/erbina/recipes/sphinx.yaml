@@ -1,0 +1,31 @@
+id: sphinx
+kind: cli-tool
+title: "sphinx — a documentation generator (`sphinx-build`)"
+description: >
+  Sphinx is a documentation generator that converts reStructuredText (and
+  markdown) into HTML, PDF and more, widely used for Python and other
+  project docs. https://github.com/sphinx-doc/sphinx
+
+detect:
+  command: "sphinx-build --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install sphinx"
+
+verify:
+  - command: "sphinx-build --version"
+
+version:
+  current: "sphinx-build --version"
+  latest: { github: sphinx-doc/sphinx }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade sphinx"
+
+category: docs

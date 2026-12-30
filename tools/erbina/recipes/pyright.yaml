@@ -1,0 +1,31 @@
+id: pyright
+kind: cli-tool
+title: "pyright — a fast static type checker for Python"
+description: >
+  Pyright is a fast static type checker for Python from Microsoft,
+  powering Pylance, with strong inference and a command-line mode for CI.
+  https://github.com/microsoft/pyright
+
+detect:
+  command: "pyright --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g pyright"
+
+verify:
+  - command: "pyright --version"
+
+version:
+  current: "pyright --version"
+  latest: { github: microsoft/pyright }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g pyright"
+
+category: languages

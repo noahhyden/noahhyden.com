@@ -1,0 +1,31 @@
+id: locust
+kind: cli-tool
+title: "locust — a modern load testing framework, define user behaviour with Python code"
+description: >
+  Locust is an easy-to-use, scriptable and scalable load testing framework
+  where you define user behavior with Python code and swarm your system
+  with users. https://github.com/locustio/locust
+
+detect:
+  command: "locust --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install locust"
+
+verify:
+  - command: "locust --version"
+
+version:
+  current: "locust --version"
+  latest: { github: locustio/locust }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade locust"
+
+category: benchmarking
