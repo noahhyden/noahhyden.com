@@ -1,9 +1,9 @@
-/** produce — Immer-style mutable-draft sugar over the store setter. */
+/** produce - Immer-style mutable-draft sugar over the store setter. */
 import { describe, it, expect, vi } from "vitest";
 import { createRoot, createEffect } from "../src/reactive/index.js";
 import { createStore, produce } from "../src/store/index.js";
 
-describe("produce — draft maps to fine-grained writes", () => {
+describe("produce - draft maps to fine-grained writes", () => {
   it("notifies only the mutated field", () => {
     const [s, set] = createStore({ a: 1, b: 2 });
     const aSpy = vi.fn();

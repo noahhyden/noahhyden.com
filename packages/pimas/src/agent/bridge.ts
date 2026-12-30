@@ -1,7 +1,7 @@
 /** Agent surface over a live reactive graph: snapshot, subscribe, call, explain, speculate. */
 import { createEffect, createRoot, untrack, batch, speculate as coreSpeculate } from "../reactive/index.js";
 import type { Accessor } from "../reactive/index.js";
-// Deep import, not the public export — see AGENTS.d/313-introspectgraph-is-deep-imported-from-the-kernel-and-reads-is-the-privacy-boundary.md
+// Deep import, not the public export - see AGENTS.d/introspectgraph-is-deep-imported-from-the-kernel-and-reads-is-the-privacy-boundary.md
 import { introspectGraph } from "../reactive/reactive.js";
 import type { GraphNode, GraphEdge, DependencyGraph } from "../reactive/reactive.js";
 
@@ -36,13 +36,13 @@ export interface ActionMeta {
   readOnly?: boolean;
 }
 
-/** A machine-readable description of the surface — the artifact an agent reads. */
+/** A machine-readable description of the surface - the artifact an agent reads. */
 export interface AgentDescriptor {
   state: Record<string, StateMeta & { value: unknown }>;
   actions: Record<string, ActionMeta>;
 }
 
-/** The surface handed to `setup` — registers state/actions inside the root owner. */
+/** The surface handed to `setup` - registers state/actions inside the root owner. */
 export interface AgentRegistrar {
   /** Expose a readable, subscribable value under a stable name. */
   expose(name: string, read: Accessor<unknown>, meta?: StateMeta): void;
@@ -96,10 +96,10 @@ export function createAgentBridge(setup: (r: AgentRegistrar) => void, opts: Agen
   let dispose!: () => void;
 
   const emit = (e: AgentEvent): void => {
-    // see AGENTS.d/311-the-bridge-emit-must-be-untracked-or-an-agent-listener-entangles-the-host-graph.md
+    // see AGENTS.d/the-bridge-emit-must-be-untracked-or-an-agent-listener-entangles-the-host-graph.md
     untrack(() => {
       for (const l of listeners) {
-        // see AGENTS.d/310-the-bridge-emit-runs-inside-the-exposing-effect-so-isolate-each-listener-and-rethrow-on-a-microtask.md
+        // see AGENTS.d/the-bridge-emit-runs-inside-the-exposing-effect-so-isolate-each-listener-and-rethrow-on-a-microtask.md
         try {
           l(e);
         } catch (err) {
@@ -178,7 +178,7 @@ export function createAgentBridge(setup: (r: AgentRegistrar) => void, opts: Agen
       for (const name of actions.keys()) actionsOut[name] = { ...actionMeta.get(name) };
       return { state, actions: actionsOut };
     },
-    // `reads` is the privacy boundary — see AGENTS.d/313-introspectgraph-is-deep-imported-from-the-kernel-and-reads-is-the-privacy-boundary.md
+    // `reads` is the privacy boundary - see AGENTS.d/introspectgraph-is-deep-imported-from-the-kernel-and-reads-is-the-privacy-boundary.md
     graph: () => introspectGraph(reads),
     subscribe(listener) {
       for (const [name, value] of latest) listener({ kind: "state", name, value, initial: true });
@@ -195,7 +195,7 @@ export function createAgentBridge(setup: (r: AgentRegistrar) => void, opts: Agen
         prov.abort();
         throw e;
       }
-      // see AGENTS.d/312-an-async-action-records-provenance-only-after-its-promise-settles-and-records-nothing-on-throw-or-reject.md
+      // see AGENTS.d/an-async-action-records-provenance-only-after-its-promise-settles-and-records-nothing-on-throw-or-reject.md
       if (result != null && typeof (result as { then?: unknown }).then === "function") {
         return (result as Promise<unknown>).then(
           (v) => {

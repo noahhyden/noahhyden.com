@@ -6,7 +6,7 @@ Put derived state in signals, memos, and a store. `speculate` answers "what woul
 set qty to 10?" by recomputing those memos against a shadow of the graph: effects do not run, the
 live model does not change, and the number you get is the number a real commit would produce.
 
-No renderer, no JSX — your UI is React, or nothing. (Pin `pimas-ui@0.1.2` for the old renderer.)
+No renderer, no JSX - your UI is React, or nothing. (Pin `pimas-ui@0.1.2` for the old renderer.)
 
 ## Install
 
@@ -64,7 +64,7 @@ model is a **graph of derived values**: store fields subscribed independently, m
 (a diamond recomputes once, glitch-free), and a multi-step plan applied in **one** shadow
 (`speculatePlan`), so A-then-B is not two previews that reset.
 
-Memos must be pure — if a memo writes to the network, speculation will not save you. I/O in
+Memos must be pure - if a memo writes to the network, speculation will not save you. I/O in
 `action`s, math in memos.
 
 ## Agents
@@ -79,8 +79,8 @@ Where WebMCP is not available, `installPageAgent` puts the same surface on `wind
 import { installPageAgent } from "pimas-ui/agent";
 
 installPageAgent(model.bridge, { namespace: "model" });
-// window.__pimas.model.bridge.speculate(action, ...args)  — live state unchanged
-// window.__pimas.model.bridge.call(action, ...args)       — commit
+// window.__pimas.model.bridge.speculate(action, ...args)  - live state unchanged
+// window.__pimas.model.bridge.call(action, ...args)       - commit
 // without a namespace it lands at window.__pimas.default
 ```
 
@@ -90,22 +90,22 @@ installPageAgent(model.bridge, { namespace: "model" });
 | --- | --- |
 | `pimas-ui` | `createSignal` `createMemo` `createEffect` `batch` `untrack` `onCleanup` `createRoot` `subscribe` `catchError` `speculate` `setScheduler` `flushSync` `isTracking` `speculationScratch` |
 | `pimas-ui/store` | `createStore` `produce` `reconcile` `unwrap` `onStoreWrite` |
-| `pimas-ui/agent` | `createModel` `createAgentBridge` — the bridge carries `snapshot` `read` `subscribe` `descriptor` `call` `explain` `history` `speculate` `speculatePlan` `commitPlan` `graph` `dispose` |
-| `pimas-ui/agent` | `toWebMCP` `detectModelContext` — actions plus `get_*` and `simulate_*` tools; `installPageAgent` — sets `window.__pimas`, with or without WebMCP |
-| `pimas-ui/react` | `usePimas` — React 18+, optional peer |
+| `pimas-ui/agent` | `createModel` `createAgentBridge` - the bridge carries `snapshot` `read` `subscribe` `descriptor` `call` `explain` `history` `speculate` `speculatePlan` `commitPlan` `graph` `dispose` |
+| `pimas-ui/agent` | `toWebMCP` `detectModelContext` - actions plus `get_*` and `simulate_*` tools; `installPageAgent` - sets `window.__pimas`, with or without WebMCP |
+| `pimas-ui/react` | `usePimas` - React 18+, optional peer |
 
-`isTracking` and `speculationScratch` are the seam the store is built on — you need them only to
+`isTracking` and `speculationScratch` are the seam the store is built on - you need them only to
 write your own store-like primitive. Zero runtime dependencies; React is an optional peer.
 
 ## Stability
 
-Pre-1.0, solo-maintained — pin exact versions. Within `0.5.x` the surface above is additive;
+Pre-1.0, solo-maintained - pin exact versions. Within `0.5.x` the surface above is additive;
 breaking changes bump `0.x.0`. Releases carry signed npm provenance.
 
 ## License
 
 [Apache License 2.0](LICENSE). The names **pimas** and **pimas-ui**, the name **Noah Hyden**, and
-the project's logos are trademarks, *not* covered by that licence — see
+the project's logos are trademarks, *not* covered by that licence - see
 [TRADEMARKS.md](TRADEMARKS.md) and [NOTICE](NOTICE). Fork freely; give your fork its own name.
 
 Releases up to and including `0.3.0` shipped under MIT and keep those terms.

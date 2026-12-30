@@ -151,7 +151,7 @@ describe("scheduler seam", () => {
     const seen: number[] = [];
     createRoot(() => createEffect(() => seen.push(n())));
     setN(1);
-    expect(seen).toEqual([0, 1]); // no await — already flushed
+    expect(seen).toEqual([0, 1]); // no await - already flushed
   });
 
   it("a custom scheduler defers the flush until it is driven", () => {
@@ -166,7 +166,7 @@ describe("scheduler seam", () => {
       expect(spy).toHaveBeenCalledTimes(1); // creation runs synchronously
 
       setN(1);
-      expect(spy).toHaveBeenCalledTimes(1); // deferred — not re-run yet
+      expect(spy).toHaveBeenCalledTimes(1); // deferred - not re-run yet
       captured!(); // drive the captured flush
       expect(spy).toHaveBeenCalledTimes(2);
     } finally {
@@ -336,11 +336,11 @@ describe("push-pull guarantees", () => {
     expect(dRuns).toBe(1);
 
     setA(2);
-    expect(seen).toEqual([4, 6]); // (2+1)+(2+1) — emitted once, never the glitched value
+    expect(seen).toEqual([4, 6]); // (2+1)+(2+1) - emitted once, never the glitched value
     expect(dRuns).toBe(2); // exactly one recompute, not two
   });
 
-  it("memos are lazy — never computed until read", () => {
+  it("memos are lazy - never computed until read", () => {
     const [a, setA] = createSignal(0);
     let runs = 0;
     createRoot(() => {

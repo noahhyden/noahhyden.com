@@ -1,17 +1,17 @@
 # Trademarks
 
-**pimas** — the name, the npm package name **pimas-ui**, and any logo or
-wordmark of the project — and the name **Noah Hyden** are trademarks of
+**pimas** - the name, the npm package name **pimas-ui**, and any logo or
+wordmark of the project - and the name **Noah Hyden** are trademarks of
 Noah Hyden.
 
 The code is licensed under the [Apache License 2.0](LICENSE). **That licence
-grants rights to the code, not to the name or the logo** — Apache 2.0 grants no
+grants rights to the code, not to the name or the logo** - Apache 2.0 grants no
 trademark rights at all (section 6).
 
 ## Fine, no permission needed
 
 - Saying your project "works with pimas", is "built on pimas", or is
-  "compatible with pimas" — accurate, nominative use.
+  "compatible with pimas" - accurate, nominative use.
 - Using the name to refer to this project in docs, blog posts, talks and
   comparisons.
 - Forking the code under its licence and running it, including commercially.
@@ -30,7 +30,7 @@ trademark rights at all (section 6).
 ## Why this exists
 
 Trademark is separate from the code licence. Anyone may run, modify and
-redistribute the code within Apache 2.0 — **fork it freely, just give your fork
+redistribute the code within Apache 2.0 - **fork it freely, just give your fork
 its own name.** Only the real thing gets to be called pimas.
 
 Questions, or want a usage grant for an integration? Open an issue, or contact

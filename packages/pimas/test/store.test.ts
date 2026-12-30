@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createRoot, createEffect } from "../src/reactive/index.js";
 import { createStore, unwrap } from "../src/store/index.js";
 
-describe("createStore — fine-grained reactivity", () => {
+describe("createStore - fine-grained reactivity", () => {
   it("subscribes per field: an effect on one field ignores another's changes", () => {
     const [s, set] = createStore({ a: 1, b: 2 });
     const aSpy = vi.fn();
@@ -61,11 +61,11 @@ describe("createStore — fine-grained reactivity", () => {
       createEffect(() => { s.rows.length; lenSpy(); });
       createEffect(() => { s.rows[1]!.v; cellSpy(); });
     });
-    set("rows", 1, "v", 20); // edit one cell — array length unchanged
+    set("rows", 1, "v", 20); // edit one cell - array length unchanged
     expect(s.rows[1]!.v).toBe(20);
     expect(cellSpy).toHaveBeenCalledTimes(2);
     expect(lenSpy).toHaveBeenCalledTimes(1); // length reader NOT re-run
-    set("rows", (r) => [...r, { v: 4 }]); // append — length changes
+    set("rows", (r) => [...r, { v: 4 }]); // append - length changes
     expect(s.rows.length).toBe(4);
     expect(lenSpy).toHaveBeenCalledTimes(2);
   });

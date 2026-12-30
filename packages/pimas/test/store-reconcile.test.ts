@@ -1,9 +1,9 @@
-/** reconcile — diff external data into a store preserving row identity. */
+/** reconcile - diff external data into a store preserving row identity. */
 import { describe, it, expect, vi } from "vitest";
 import { createRoot, createEffect } from "../src/reactive/index.js";
 import { createStore, reconcile, onStoreWrite } from "../src/store/index.js";
 
-describe("reconcile — store contract", () => {
+describe("reconcile - store contract", () => {
   it("updates only the changed field of a matched row, keeping proxy identity", () => {
     const [s, set] = createStore({ rows: [{ id: "a", v: 1 }, { id: "b", v: 2 }] });
     const aSpy = vi.fn();

@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createSignal, createMemo, createEffect, createRoot, speculate } from "../src/reactive/index.js";
 import { createStore } from "../src/store/index.js";
 
-describe("speculate — L3 what-if oracle (issue #13)", () => {
+describe("speculate - L3 what-if oracle (issue #13)", () => {
   it("predicts a derived value under a hypothetical write, then rolls back", () => {
     const [qty, setQty] = createSignal(2);
     const [price] = createSignal(5);
@@ -47,7 +47,7 @@ describe("speculate — L3 what-if oracle (issue #13)", () => {
 
     const predicted = speculate(() => setN(99), () => n() * 2);
     expect(predicted).toBe(198);
-    expect(effectSpy).toHaveBeenCalledTimes(1); // no re-run — nothing committed
+    expect(effectSpy).toHaveBeenCalledTimes(1); // no re-run - nothing committed
     expect(n()).toBe(0);
   });
 

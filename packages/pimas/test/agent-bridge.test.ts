@@ -4,7 +4,7 @@ import { createSignal, createMemo } from "../src/reactive/index.js";
 import { createStore, onStoreWrite } from "../src/store/index.js";
 import { createAgentBridge, type AgentEvent } from "../src/agent/index.js";
 
-describe("agent bridge — L1 subscribe (issue #13)", () => {
+describe("agent bridge - L1 subscribe (issue #13)", () => {
   it("pushes an initial snapshot then a delta when exposed state changes", () => {
     const [n, setN] = createSignal(1);
     const bridge = createAgentBridge((r) => {
@@ -17,7 +17,7 @@ describe("agent bridge — L1 subscribe (issue #13)", () => {
     // Late subscriber gets the current value as an initial event.
     expect(events).toEqual([{ kind: "state", name: "count", value: 1, initial: true }]);
 
-    setN(2); // a plain signal write — the agent is PUSHED the delta, no polling
+    setN(2); // a plain signal write - the agent is PUSHED the delta, no polling
     expect(events).toEqual([
       { kind: "state", name: "count", value: 1, initial: true },
       { kind: "state", name: "count", value: 2, initial: false },
@@ -158,14 +158,14 @@ describe("agent bridge — L1 subscribe (issue #13)", () => {
     // Separate speculations each see only their own change against the real base.
     expect(bridge.speculate("setN", 0, 10)).toEqual({ total: 12 }); // 10 + 2
     expect(bridge.speculate("setN", 1, 20)).toEqual({ total: 21 }); // 1 + 20
-    // The plan composes them — a result neither single call can produce.
+    // The plan composes them - a result neither single call can produce.
     expect(bridge.speculatePlan([["setN", 0, 10], ["setN", 1, 20]])).toEqual({ total: 30 });
 
     expect(total()).toBe(3);
     bridge.dispose();
   });
 
-  it("plan is a pure what-if — they record NO L2 causal history", () => {
+  it("plan is a pure what-if - they record NO L2 causal history", () => {
     const [s, set] = createStore({ rows: [{ id: "a", n: 1 }] });
     const total = createMemo(() => s.rows.reduce((x, r) => x + r.n, 0));
     const bridge = createAgentBridge(
@@ -255,7 +255,7 @@ describe("agent bridge — L1 subscribe (issue #13)", () => {
     );
 
     const p = bridge.call("setStatusAsync", 0, "done") as Promise<unknown>;
-    // Provenance must NOT be captured yet — the awaited write hasn't happened.
+    // Provenance must NOT be captured yet - the awaited write hasn't happened.
     expect(bridge.explain()).toBeNull();
     expect(openCount()).toBe(2);
 
@@ -315,7 +315,7 @@ describe("agent bridge — L1 subscribe (issue #13)", () => {
   });
 
   it("isolates a throwing listener: siblings still receive, host graph stays intact", () => {
-    // see AGENTS.d/310-the-bridge-emit-runs-inside-the-exposing-effect-so-isolate-each-listener-and-rethrow-on-a-microtask.md
+    // see AGENTS.d/the-bridge-emit-runs-inside-the-exposing-effect-so-isolate-each-listener-and-rethrow-on-a-microtask.md
     const microtaskErrors: unknown[] = [];
     const spy = vi.spyOn(globalThis, "queueMicrotask").mockImplementation((cb) => {
       try {
@@ -349,7 +349,7 @@ describe("agent bridge — L1 subscribe (issue #13)", () => {
       // the error was surfaced (not swallowed), just deferred off the flush
       expect(microtaskErrors).toEqual([boom]);
 
-      // the exposing effect is still live — a second write still pushes
+      // the exposing effect is still live - a second write still pushes
       expect(() => setN(2)).not.toThrow();
       expect(good).toHaveBeenCalledWith({ kind: "state", name: "n", value: 2, initial: false });
 
@@ -367,12 +367,12 @@ describe("agent bridge — L1 subscribe (issue #13)", () => {
     spy.mockClear();
 
     bridge.dispose();
-    setN(1); // exposing effect is disposed with the root — no push
+    setN(1); // exposing effect is disposed with the root - no push
     expect(spy).not.toHaveBeenCalled();
   });
 });
 
-describe("agent bridge — L0 graph / topology introspection (issue #37)", () => {
+describe("agent bridge - L0 graph / topology introspection (issue #37)", () => {
   it("reports the derives-from DAG (nodes + edges) of the exposed state", () => {
     // The kernel's own diamond: D = B + C, B = C = A + 1.
     const [a, setA] = createSignal(1);
@@ -490,7 +490,7 @@ describe("agent bridge — L0 graph / topology introspection (issue #37)", () =>
     bridge.graph();
     expect(spy).not.toHaveBeenCalled(); // graph() pushes nothing
 
-    // The exposing effect is still the sole observer — one write, exactly one push.
+    // The exposing effect is still the sole observer - one write, exactly one push.
     setN(1);
     expect(spy).toHaveBeenCalledTimes(1);
     expect(spy).toHaveBeenCalledWith({ kind: "state", name: "n", value: 1, initial: false });
@@ -499,7 +499,7 @@ describe("agent bridge — L0 graph / topology introspection (issue #37)", () =>
   });
 });
 
-describe("agent bridge — read", () => {
+describe("agent bridge - read", () => {
   it("returns one exposed value, tracks updates, and is undefined for an unknown name", () => {
     const [n, setN] = createSignal(1);
     const bridge = createAgentBridge((r) => {

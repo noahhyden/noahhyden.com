@@ -5,7 +5,7 @@ const $RAW = Symbol("pimas.store.raw");
 const $NODES = Symbol("pimas.store.nodes");
 // Tags an in-place updater (reconcile/produce): the setter runs its `apply` instead of replacing the target.
 const $UPDATER = Symbol("pimas.store.updater");
-// Sentinel `key` meaning "the parent object itself" — a root-level updater.
+// Sentinel `key` meaning "the parent object itself" - a root-level updater.
 const ROOT = Symbol("pimas.store.root");
 // Per-object signal pinged when its key set / array length changes (keys, `in`, iteration, `.length`).
 const $KEYS = Symbol("pimas.store.keys");
@@ -45,16 +45,16 @@ function getNodes(target: object): Nodes {
 }
 
 function signalFor(nodes: Nodes, key: PropertyKey) {
-  // See AGENTS.d/220-store-signals-outlive-their-readers-owner.md
+  // See AGENTS.d/store-signals-outlive-their-readers-owner.md
   return nodes[key] || (nodes[key] = createSignal(0));
 }
 
-/** Subscribe the current computation to `key`'s ping signal, only if one is listening — see AGENTS.d/210-a-store-read-outside-a-reactive-scope-creates-no-signal.md */
+/** Subscribe the current computation to `key`'s ping signal, only if one is listening - see AGENTS.d/a-store-read-outside-a-reactive-scope-creates-no-signal.md */
 function track(target: object, key: PropertyKey): void {
   if (isTracking()) signalFor(getNodes(target), key)[0]();
 }
 
-/** Force-notify subscribers of `key` (monotonic bump — always changes). */
+/** Force-notify subscribers of `key` (monotonic bump - always changes). */
 function bump(target: object, key: PropertyKey): void {
   const nodes = (target as { [$NODES]?: Nodes })[$NODES];
   if (nodes && nodes[key]) nodes[key]![1]((c) => c + 1);
@@ -72,7 +72,7 @@ const traps: ProxyHandler<Record<PropertyKey, unknown>> = {
     const value = target[key];
     if (typeof value === "function") return value; // array methods run with `this` = proxy, re-entering these traps
     track(target, key);
-    // Speculation shadow wins over raw — see AGENTS.d/230-a-write-during-speculate-goes-to-the-scratch-never-the-raw-object.md
+    // Speculation shadow wins over raw - see AGENTS.d/a-write-during-speculate-goes-to-the-scratch-never-the-raw-object.md
     const scratch = speculationScratch();
     if (scratch) {
       const shadow = scratch.get(target) as Map<PropertyKey, unknown> | undefined;
@@ -98,10 +98,10 @@ const traps: ProxyHandler<Record<PropertyKey, unknown>> = {
     return Reflect.getOwnPropertyDescriptor(target, key);
   },
   set() {
-    throw new Error("pimas store is read-only — mutate through the setter (the 2nd tuple element).");
+    throw new Error("pimas store is read-only - mutate through the setter (the 2nd tuple element).");
   },
   deleteProperty() {
-    throw new Error("pimas store is read-only — mutate through the setter.");
+    throw new Error("pimas store is read-only - mutate through the setter.");
   },
 };
 
@@ -116,9 +116,9 @@ function wrap<T extends object>(value: T): T {
 
 /** Set one field on a raw object and ping exactly the signals that changed. */
 function setProperty(state: Record<PropertyKey, unknown>, key: PropertyKey, value: unknown): void {
-  if (key === "__proto__") return; // prototype-pollution guard — see AGENTS.d/260-setproperty-must-refuse-the-proto-key.md
+  if (key === "__proto__") return; // prototype-pollution guard - see AGENTS.d/setproperty-must-refuse-the-proto-key.md
   const next = unwrap(value);
-  // Speculative write: scratch only — see AGENTS.d/230-a-write-during-speculate-goes-to-the-scratch-never-the-raw-object.md
+  // Speculative write: scratch only - see AGENTS.d/a-write-during-speculate-goes-to-the-scratch-never-the-raw-object.md
   const scratch = speculationScratch();
   if (scratch) {
     let shadow = scratch.get(state) as Map<PropertyKey, unknown> | undefined;
@@ -126,7 +126,7 @@ function setProperty(state: Record<PropertyKey, unknown>, key: PropertyKey, valu
     shadow.set(key, next);
     return;
   }
-  if (Object.is(state[key], next)) return; // equality short-circuit — no notify
+  if (Object.is(state[key], next)) return; // equality short-circuit - no notify
   const isArray = Array.isArray(state);
   const prevLen = isArray ? (state as unknown[]).length : 0;
   const had = key in state;
@@ -194,7 +194,7 @@ function reconcileObject(prev: Record<PropertyKey, unknown>, next: Record<Proper
 
 function reconcileArray(prevArr: unknown[], next: unknown[], keyName: string | null): void {
   const prev = prevArr as unknown as Record<PropertyKey, unknown>; // setProperty/readField view
-  // Snapshot key → row BEFORE mutating — see AGENTS.d/240-reconcile-snapshots-key-to-row-before-mutating.md
+  // Snapshot key → row BEFORE mutating - see AGENTS.d/reconcile-snapshots-key-to-row-before-mutating.md
   const byKey = new Map<unknown, Record<PropertyKey, unknown>>();
   if (keyName !== null) {
     for (let i = 0; i < prevArr.length; i++) {
@@ -209,7 +209,7 @@ function reconcileArray(prevArr: unknown[], next: unknown[], keyName: string | n
     const nItem = unwrap(next[j]);
     const match = keyName !== null && isWrappable(nItem) ? byKey.get(nItem[keyName]) : undefined;
     if (match !== undefined) {
-      byKey.delete((nItem as Record<PropertyKey, unknown>)[keyName!]); // consume — a duplicate key falls through to a fresh row
+      byKey.delete((nItem as Record<PropertyKey, unknown>)[keyName!]); // consume - a duplicate key falls through to a fresh row
       applyReconcile(match, nItem, keyName); // update the SAME row's fields in place
       if (readField(prev, j) !== match) {
         setProperty(prev, j, match); // move to slot j (same ref → proxy kept)
@@ -223,7 +223,7 @@ function reconcileArray(prevArr: unknown[], next: unknown[], keyName: string | n
 
   if (prevArr.length !== next.length) setProperty(prev, "length", next.length);
 
-  // See AGENTS.d/250-a-same-length-reorder-must-ping-keys-explicitly.md
+  // See AGENTS.d/a-same-length-reorder-must-ping-keys-explicitly.md
   if (structural && prevArr.length === next.length) bump(prevArr, $KEYS);
 }
 

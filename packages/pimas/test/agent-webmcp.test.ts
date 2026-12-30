@@ -26,7 +26,7 @@ async function callTool(tool: WebMCPTool, input: Record<string, unknown> = {}): 
   return JSON.parse(r.content[0]!.text);
 }
 
-describe("toWebMCP — project the bridge onto the WebMCP tool API (issue #13)", () => {
+describe("toWebMCP - project the bridge onto the WebMCP tool API (issue #13)", () => {
   function build() {
     const [s, set] = createStore({ n: 1 });
     const bridge = createAgentBridge((r) => {
@@ -67,7 +67,7 @@ describe("toWebMCP — project the bridge onto the WebMCP tool API (issue #13)",
     expect(getN.description).toBe("the number");
     expect(await callTool(getN)).toBe(1);
 
-    // it's a LIVE read — reflects a later change made through another tool
+    // it's a LIVE read - reflects a later change made through another tool
     await tools.get("setN")!.execute({ value: 9 });
     expect(await callTool(getN)).toBe(9);
   });
@@ -89,7 +89,7 @@ describe("toWebMCP — project the bridge onto the WebMCP tool API (issue #13)",
     expect(sim.annotations).toEqual({ readOnlyHint: true }); // a what-if never mutates
     const predicted = await callTool(sim, { value: 77 });
     expect(predicted).toEqual({ n: 77 }); // predicted after-state
-    expect(s.n).toBe(1); // ...but NOTHING committed — the real store is untouched
+    expect(s.n).toBe(1); // ...but NOTHING committed - the real store is untouched
 
     // A read-only action has nothing to speculate → no simulate_ tool.
     expect(tools.has("simulate_peek")).toBe(false);

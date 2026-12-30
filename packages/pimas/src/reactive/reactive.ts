@@ -1,4 +1,4 @@
-/** Fine-grained push-pull reactive core: writes mark (PUSH), reads and effect flushes recompute (PULL) — see AGENTS.d/100-a-memo-is-lazy-and-an-effect-is-eager.md. */
+/** Fine-grained push-pull reactive core: writes mark (PUSH), reads and effect flushes recompute (PULL) - see AGENTS.d/a-memo-is-lazy-and-an-effect-is-eager.md. */
 
 // ── Node model ───────────────────────────────────────────────────────────
 
@@ -37,7 +37,7 @@ let batchDepth = 0;
 /** Effects marked dirty/check, awaiting a flush. */
 const effectQueue: Reactive[] = [];
 let flushing = false;
-/** A custom flush scheduler, or `null` for the synchronous default — see AGENTS.d/140-the-default-scheduler-is-synchronous.md. */
+/** A custom flush scheduler, or `null` for the synchronous default - see AGENTS.d/the-default-scheduler-is-synchronous.md. */
 let scheduler: ((flush: () => void) => void) | null = null;
 /** Latch: a deferred flush is already queued for this scheduler turn. */
 let scheduled = false;
@@ -103,7 +103,7 @@ function stale(node: Reactive, level: State): void {
 /** Bring a node up to date, recomputing only if a source truly changed. */
 function updateIfNecessary(node: Reactive): void {
   if (node.state === CLEAN) return;
-  // CHECK: a source *might* have changed — resolve sources first (walk up).
+  // CHECK: a source *might* have changed - resolve sources first (walk up).
   if (node.state === CHECK) {
     for (const source of node.sources) {
       if (source.fn) updateIfNecessary(source);
@@ -152,7 +152,7 @@ function flushEffects(): void {
   }
 }
 
-/** Flush now, or hand the drain to the custom scheduler — see AGENTS.d/120-the-flush-latch-clears-before-the-drain.md. */
+/** Flush now, or hand the drain to the custom scheduler - see AGENTS.d/the-flush-latch-clears-before-the-drain.md. */
 function requestFlush(): void {
   if (!scheduler) return flushEffects();
   if (scheduled) return;
@@ -256,7 +256,7 @@ export function speculationScratch(): Map<unknown, unknown> | null {
 export function speculate<T>(apply: () => void, read: () => T): T {
   if (speculating) throw new Error("speculate: no nested speculation yet");
   const values = new Map<Reactive, unknown>();
-  // Shadow read: hypothetical value, else a detached memoized memo recompute, else the real value — see AGENTS.d/130-speculate-detaches-the-observer-and-owner.md
+  // Shadow read: hypothetical value, else a detached memoized memo recompute, else the real value - see AGENTS.d/speculate-detaches-the-observer-and-owner.md
   const spec = {
     read<U>(node: Reactive<U>): U {
       if (values.has(node)) return values.get(node) as U;
@@ -408,7 +408,7 @@ function handleError(err: unknown, from: Reactive | null): void {
     const h = node.errorHandler;
     if (h) {
       const prevOwner = currentOwner, prevObs = currentObserver;
-      currentOwner = node.owner;   // PARENT scope — see AGENTS.d/110-handleerror-runs-the-handler-at-the-boundarys-parent-scope.md
+      currentOwner = node.owner;   // PARENT scope - see AGENTS.d/handleerror-runs-the-handler-at-the-boundarys-parent-scope.md
       currentObserver = null;
       try { h(err); }
       catch (e) { handleError(e, node.owner); }

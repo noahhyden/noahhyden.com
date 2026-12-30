@@ -39,7 +39,7 @@ export function detectModelContext(): ModelContext | null {
   return mc && typeof mc.registerTool === "function" ? mc : null;
 }
 
-/** Register `bridge` as WebMCP tools; returns a teardown (see AGENTS.d/314-webmcp-teardown-is-an-abortcontroller-because-registertool-returns-no-handle.md), throws if no host is found. */
+/** Register `bridge` as WebMCP tools; returns a teardown (see AGENTS.d/webmcp-teardown-is-an-abortcontroller-because-registertool-returns-no-handle.md), throws if no host is found. */
 export function toWebMCP(bridge: AgentBridge, opts: WebMCPOptions = {}): () => void {
   const host = opts.provider ?? detectModelContext();
   if (!host) {
