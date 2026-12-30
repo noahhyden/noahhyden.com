@@ -2,7 +2,7 @@
 
 # `apps/site/`
 
-Source for [noahhyden.com](https://noahhyden.com), a personal site for Noah Hyden, prerendered to static, zero-JavaScript HTML.
+Source for [noahhyden.com](https://noahhyden.com), a personal site for Noah Hyden, prerendered to static HTML.
 
 ## 1. What is here
 
@@ -13,9 +13,9 @@ Source for [noahhyden.com](https://noahhyden.com), a personal site for Noah Hyde
 
 ## Properties
 
-- **Zero JavaScript by default.** Pages are rendered to HTML in Node at build time by the string backend in pimas-ui/server. The static shell ships 0 KB of script.
+- **Almost no JavaScript by default.** Pages are rendered to HTML in Node at build time by the string backend in pimas-ui/server. A page without an island ships only a small inline theme toggle.
 - **Zero external requests at runtime.** Fonts are self-hosted (vendored from Fontsource, woff2 only), and GitHub data is fetched at build time, not in the browser. Nothing on a served page reaches a third-party origin.
-- **Interactive islands ship JS only where used.** The few interactive components (`src/islands/`) are built as their own lazy-loaded client bundles; only a page that mounts an island loads any script, and then only that page.
+- **Interactive islands ship JS only where used.** The few interactive components (`src/islands/`) are built as their own lazy-loaded client bundles; only a page that mounts an island loads them.
 
 ## Build
 
@@ -33,10 +33,11 @@ Routes are the `ROUTES` table in `build.mjs`; `sitemap.xml` falls out of it. Eac
 
 | Route | Page source |
 | --- | --- |
-| `/` | `src/pages/index.tsx` |
-| `/projects/` | `src/pages/projects.tsx` (repos pulled from the GitHub API at build time) |
-| `/papers/` | `src/pages/papers.tsx` |
+| `/` | `src/pages/index.tsx` (repositories and papers pulled from the GitHub API at build time) |
 | `/pimas/` | `src/pages/pimas.tsx` |
+| `/von-neumann/` | `src/pages/von-neumann.tsx` |
+| `/erbina/` | `src/pages/erbina.tsx` |
+| `/ataegina/` | `src/pages/ataegina.tsx` |
 
 ## Layout
 
@@ -46,6 +47,7 @@ apps/site/
   package.json         build/serve scripts; pimas-ui + fonts as deps
   src/
     design.ts          colour/type tokens, base CSS, <head> builder, metric sentinels
+    gh.ts              GitHub API request headers
     components/        Shell, Nav, Footer, Azulejo, icons
     pages/             one .tsx per route (export default + `export const meta`)
     islands/           interactive components shipped as lazy client bundles
@@ -57,7 +59,7 @@ Build output lands in `dist/` (gitignored).
 
 Deploys are automatic. `.github/workflows/site-deploy.yml` builds the site on every push to `main` and uploads `dist/` to GitHub Pages with actions/deploy-pages; the Pages source is **GitHub Actions**, not a branch. A local `npm run build` is a preview only. The same workflow can be run by hand from the Actions tab (`workflow_dispatch`).
 
-The build fetches the GitHub API for `/projects/` and `/papers/`. A failed fetch fails the build rather than publishing an empty page. The workflow sets `GH_BUILD_TOKEN` from the job's `GITHUB_TOKEN`, so the unauthenticated rate limit is not in play; the build reads only `GH_BUILD_TOKEN`, so a stray ambient token cannot break it.
+The build fetches the GitHub API for the home page. The workflow sets `GH_BUILD_TOKEN` from the job's `GITHUB_TOKEN`, so the unauthenticated rate limit is not in play; the build reads only `GH_BUILD_TOKEN`, so a stray ambient token cannot break it.
 
 ## 2. Why this exists
 
