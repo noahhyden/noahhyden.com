@@ -1013,7 +1013,7 @@ const FINDINGS: FindingRow[] = [
     detail: "Deciding against a light-delayed belief of what is already settled does not slow the fill - the tens-of-percent penalty a coarse timestep reports is a discretization artifact. What it costs is redundant travel: a fuel tax in wasted journeys that scales as v/c, with a coefficient near 1 on a few-hundred-star field that falls as the field grows. A connected field still fills completely - lag alone makes no permanent plateau." },
   { headline: "Which constraint binds at which scale", surface: "spine",
     cite: "nicholson-forgan-2013",
-    detail: "The factory's own build physics fixes a ~582-day copy time, which is the local fleet's doubling clock - yet only ~8e-7 of a ~2-million-year galactic fill (about 0.4 percent of exploration time even for fast slingshots)." },
+    detail: "The factory's own build physics fixes a ~582-day copy time, which is the local fleet's doubling clock - yet paying it at every star slows a ~2-million-year galactic fill by only ~1.5e-5 (about 0.3 percent for the fastest slingshots)." },
 ];
 
 function OverviewSurface() {
