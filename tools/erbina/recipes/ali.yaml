@@ -1,0 +1,31 @@
+id: ali
+kind: cli-tool
+title: "ali - generate HTTP load and plot the results in real-time"
+description: >
+  ali is a load-testing tool capable of generating HTTP requests and
+  plotting the latency and throughput results in a real-time terminal
+  interface. https://github.com/nakabonne/ali
+
+detect:
+  command: "ali --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ali"
+
+verify:
+  - command: "ali --version"
+
+version:
+  current: "ali --version"
+  latest: { github: nakabonne/ali }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ali"
+
+category: benchmarking

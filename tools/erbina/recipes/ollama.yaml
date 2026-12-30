@@ -1,0 +1,43 @@
+id: ollama
+kind: cli-tool
+title: "ollama - get up and running with large language models locally"
+description: >
+  Ollama lets you get up and running with large language models locally,
+  pulling and running models like Llama and Mistral with a single command.
+  https://github.com/ollama/ollama
+
+detect:
+  command: "ollama --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ollama"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Ollama.Ollama --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: curl
+      when: "command -v curl"
+      run: "curl -fsSL https://ollama.com/install.sh | sh"
+
+verify:
+  - command: "ollama --version"
+
+version:
+  current: "ollama --version"
+  latest: { github: ollama/ollama }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ollama"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Ollama.Ollama --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: curl
+      when: "command -v curl"
+      run: "curl -fsSL https://ollama.com/install.sh | sh"
+
+category: devtools

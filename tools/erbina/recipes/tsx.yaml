@@ -1,0 +1,31 @@
+id: tsx
+kind: cli-tool
+title: "tsx - TypeScript execute: run TypeScript & ESM in Node.js"
+description: >
+  tsx is a fast, zero-config TypeScript and ESM runner for Node.js built
+  on esbuild, running .ts files directly and watching for changes.
+  https://github.com/privatenumber/tsx
+
+detect:
+  command: "tsx --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g tsx"
+
+verify:
+  - command: "tsx --version"
+
+version:
+  current: "tsx --version"
+  latest: { github: privatenumber/tsx }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g tsx"
+
+category: languages

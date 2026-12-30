@@ -1,0 +1,37 @@
+id: icdiff
+kind: cli-tool
+title: "icdiff - improved colored diff, side-by-side"
+description: >
+  icdiff produces improved, colored, side-by-side diffs that make it easy
+  to see what changed between two files, with a git integration.
+  https://github.com/jeffkaufman/icdiff
+
+detect:
+  command: "icdiff --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install icdiff"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install icdiff"
+
+verify:
+  - command: "icdiff --version"
+
+version:
+  current: "icdiff --version"
+  latest: { github: jeffkaufman/icdiff }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade icdiff"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade icdiff"
+
+category: text

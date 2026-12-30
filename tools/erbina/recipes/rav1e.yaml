@@ -1,0 +1,37 @@
+id: rav1e
+kind: cli-tool
+title: "rav1e - the fastest and safest AV1 encoder"
+description: >
+  rav1e is an AV1 video encoder written in Rust that aims to be the
+  fastest and safest AV1 encoder, suitable for encoding video from the
+  command line. https://github.com/xiph/rav1e
+
+detect:
+  command: "rav1e --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install rav1e"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install rav1e"
+
+verify:
+  - command: "rav1e --version"
+
+version:
+  current: "rav1e --version"
+  latest: { github: xiph/rav1e }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade rav1e"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install rav1e"
+
+category: media

@@ -1,0 +1,31 @@
+id: swiftlint
+kind: cli-tool
+title: "swiftlint - a tool to enforce Swift style and conventions"
+description: >
+  SwiftLint is a tool to enforce Swift style and conventions, loosely
+  based on the Swift API design guidelines, with many configurable and
+  auto-correctable rules. https://github.com/realm/SwiftLint
+
+detect:
+  command: "swiftlint --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install swiftlint"
+
+verify:
+  - command: "swiftlint --version"
+
+version:
+  current: "swiftlint --version"
+  latest: { github: realm/SwiftLint }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade swiftlint"
+
+category: text

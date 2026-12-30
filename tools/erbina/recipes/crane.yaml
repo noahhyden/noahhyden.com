@@ -1,0 +1,31 @@
+id: crane
+kind: cli-tool
+title: "crane - a tool for interacting with remote images and registries"
+description: >
+  crane (from go-containerregistry) is a tool for interacting with remote
+  container images and registries: copy, list, digest, and manipulate
+  images without a daemon. https://github.com/google/go-containerregistry
+
+detect:
+  command: "crane version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install crane"
+
+verify:
+  - command: "crane version"
+
+version:
+  current: "crane version"
+  latest: { github: google/go-containerregistry }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade crane"
+
+category: containers

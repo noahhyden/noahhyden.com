@@ -1,0 +1,44 @@
+id: git-absorb
+kind: cli-tool
+title: "git-absorb - automatically absorb staged changes into your recent commits"
+description: >
+  git-absorb automatically figures out which of your recent commits a
+  staged change belongs to and creates the fixup commits for you,
+  streamlining interactive rebases.
+  https://github.com/tummychow/git-absorb
+
+detect:
+  command: "git-absorb --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install git-absorb"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id tummychow.git-absorb --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install git-absorb"
+
+verify:
+  - command: "git-absorb --version"
+
+version:
+  current: "git-absorb --version"
+  latest: { github: tummychow/git-absorb }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade git-absorb"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id tummychow.git-absorb --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install git-absorb"
+
+category: git

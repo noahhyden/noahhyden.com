@@ -1,0 +1,31 @@
+id: git-lfs
+kind: cli-tool
+title: "git-lfs - git extension for versioning large files"
+description: >
+  Git Large File Storage (LFS) replaces large files such as audio, video,
+  datasets and graphics with text pointers inside git, storing the
+  contents on a remote server. https://github.com/git-lfs/git-lfs
+
+detect:
+  command: "git-lfs version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install git-lfs"
+
+verify:
+  - command: "git-lfs version"
+
+version:
+  current: "git-lfs version"
+  latest: { github: git-lfs/git-lfs }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade git-lfs"
+
+category: git

@@ -1,0 +1,31 @@
+id: ipython
+kind: cli-tool
+title: "ipython - a powerful interactive Python shell"
+description: >
+  IPython provides a rich architecture for interactive computing with a
+  powerful Python shell featuring introspection, tab-completion and magic
+  commands. https://github.com/ipython/ipython
+
+detect:
+  command: "ipython --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install ipython"
+
+verify:
+  - command: "ipython --version"
+
+version:
+  current: "ipython --version"
+  latest: { github: ipython/ipython }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade ipython"
+
+category: shells

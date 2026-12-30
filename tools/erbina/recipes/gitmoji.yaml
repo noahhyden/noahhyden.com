@@ -1,0 +1,31 @@
+id: gitmoji
+kind: cli-tool
+title: "gitmoji-cli - an interactive command-line tool for using emojis on commits (`gitmoji`)"
+description: >
+  gitmoji-cli is an interactive command-line tool for using emojis on git
+  commits, helping you follow the gitmoji convention for expressive commit
+  messages. https://github.com/carloscuesta/gitmoji-cli
+
+detect:
+  command: "gitmoji --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g gitmoji-cli"
+
+verify:
+  - command: "gitmoji --version"
+
+version:
+  current: "gitmoji --version"
+  latest: { github: carloscuesta/gitmoji-cli }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g gitmoji-cli"
+
+category: git

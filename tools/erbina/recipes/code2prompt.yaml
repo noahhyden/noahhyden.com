@@ -1,0 +1,31 @@
+id: code2prompt
+kind: cli-tool
+title: "code2prompt - a CLI tool to convert your codebase into a single LLM prompt"
+description: >
+  code2prompt is a command-line tool that converts your codebase into a
+  single well-structured LLM prompt with a source tree, respecting
+  .gitignore and token counts. https://github.com/mufeedvh/code2prompt
+
+detect:
+  command: "code2prompt --version"
+
+install:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install code2prompt"
+
+verify:
+  - command: "code2prompt --version"
+
+version:
+  current: "code2prompt --version"
+  latest: { github: mufeedvh/code2prompt }
+
+update:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install code2prompt"
+
+category: shells

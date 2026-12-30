@@ -1,0 +1,27 @@
+id: wrangler
+kind: cli-tool
+title: "wrangler - the command-line interface for building Cloudflare Workers"
+description: >
+  Wrangler is the CLI for building, previewing and deploying Cloudflare
+  Workers and related edge services like Pages, KV, R2 and D1.
+  https://github.com/cloudflare/workers-sdk
+
+detect:
+  command: "wrangler --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g wrangler"
+
+verify:
+  - command: "wrangler --version"
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g wrangler"
+
+category: cloud

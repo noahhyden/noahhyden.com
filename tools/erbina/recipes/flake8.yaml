@@ -1,0 +1,31 @@
+id: flake8
+kind: cli-tool
+title: "flake8 - the modular source code checker for Python"
+description: >
+  flake8 is a wrapper around pyflakes, pycodestyle and McCabe that checks
+  Python source for style violations, errors and complexity in one
+  command. https://github.com/PyCQA/flake8
+
+detect:
+  command: "flake8 --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install flake8"
+
+verify:
+  - command: "flake8 --version"
+
+version:
+  current: "flake8 --version"
+  latest: { github: PyCQA/flake8 }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade flake8"
+
+category: text

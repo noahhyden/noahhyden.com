@@ -1,0 +1,38 @@
+id: kubescape
+kind: cli-tool
+title: "kubescape - a Kubernetes security platform for scanning clusters, YAML files and Helm charts"
+description: >
+  Kubescape is a Kubernetes security platform that scans clusters, YAML
+  manifests and Helm charts against frameworks like NSA and MITRE for
+  misconfigurations and vulnerabilities.
+  https://github.com/kubescape/kubescape
+
+detect:
+  command: "kubescape version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install kubescape"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id kubescape.kubescape --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "kubescape version"
+
+version:
+  current: "kubescape version"
+  latest: { github: kubescape/kubescape }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade kubescape"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id kubescape.kubescape --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: kubernetes

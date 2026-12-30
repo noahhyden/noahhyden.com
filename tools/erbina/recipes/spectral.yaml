@@ -1,0 +1,37 @@
+id: spectral
+kind: cli-tool
+title: "spectral - a flexible JSON/YAML linter for OpenAPI, AsyncAPI and more"
+description: >
+  Spectral is a flexible JSON/YAML linter with out-of-the-box support for
+  OpenAPI and AsyncAPI, letting you enforce API design standards in CI.
+  https://github.com/stoplightio/spectral
+
+detect:
+  command: "spectral --version"
+
+install:
+  methods:
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Stoplight.Spectral --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g @stoplight/spectral-cli"
+
+verify:
+  - command: "spectral --version"
+
+version:
+  current: "spectral --version"
+  latest: { github: stoplightio/spectral }
+
+update:
+  methods:
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Stoplight.Spectral --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g @stoplight/spectral-cli"
+
+category: data

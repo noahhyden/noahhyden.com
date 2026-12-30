@@ -1,0 +1,37 @@
+id: croc
+kind: cli-tool
+title: "croc - securely send files and folders from one computer to another"
+description: >
+  croc lets any two computers securely and easily transfer files and
+  folders using end-to-end encryption and a short human-readable code
+  phrase. https://github.com/schollz/croc
+
+detect:
+  command: "croc --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install croc"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id schollz.croc --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "croc --version"
+
+version:
+  current: "croc --version"
+  latest: { github: schollz/croc }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade croc"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id schollz.croc --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: security

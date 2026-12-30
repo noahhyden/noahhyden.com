@@ -1,0 +1,37 @@
+id: helix
+kind: cli-tool
+title: "helix - a post-modern modal text editor"
+description: >
+  Helix is a post-modern modal text editor built in Rust, with tree-sitter
+  syntax awareness, multiple selections, and LSP support out of the box.
+  https://github.com/helix-editor/helix
+
+detect:
+  command: "hx --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install helix"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Helix.Helix --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "hx --version"
+
+version:
+  current: "hx --version"
+  latest: { github: helix-editor/helix }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade helix"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Helix.Helix --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: editors

@@ -1,0 +1,31 @@
+id: tox
+kind: cli-tool
+title: "tox - a generic virtualenv management and test command line tool"
+description: >
+  tox automates testing Python packages across multiple interpreter
+  versions and environments, standardizing the build, install and test
+  workflow. https://github.com/tox-dev/tox
+
+detect:
+  command: "tox --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install tox"
+
+verify:
+  - command: "tox --version"
+
+version:
+  current: "tox --version"
+  latest: { github: tox-dev/tox }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade tox"
+
+category: build

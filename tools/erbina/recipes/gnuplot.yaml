@@ -1,0 +1,33 @@
+id: gnuplot
+kind: cli-tool
+title: "gnuplot - a portable command-line driven graphing utility"
+description: >
+  gnuplot is a portable command-line driven graphing utility that produces
+  plots of data and functions in many formats, scriptable for reproducible
+  figures. http://www.gnuplot.info/
+
+detect:
+  command: "gnuplot --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install gnuplot"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id gnuplot.gnuplot --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "gnuplot --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade gnuplot"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id gnuplot.gnuplot --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: media

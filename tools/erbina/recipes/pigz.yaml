@@ -1,0 +1,27 @@
+id: pigz
+kind: cli-tool
+title: "pigz - a parallel implementation of gzip for modern multi-processor machines"
+description: >
+  pigz (parallel gzip) is a fully functional replacement for gzip that
+  exploits multiple processors and cores to compress data much faster.
+  https://github.com/madler/pigz
+
+detect:
+  command: "pigz --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install pigz"
+
+verify:
+  - command: "pigz --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade pigz"
+
+category: security

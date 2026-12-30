@@ -1,0 +1,31 @@
+id: pandoc
+kind: cli-tool
+title: "pandoc - a universal document converter"
+description: >
+  Pandoc is a universal document converter that can transform files among
+  Markdown, HTML, LaTeX, DOCX, PDF and dozens of other markup formats.
+  https://github.com/jgm/pandoc
+
+detect:
+  command: "pandoc --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install pandoc"
+
+verify:
+  - command: "pandoc --version"
+
+version:
+  current: "pandoc --version"
+  latest: { github: jgm/pandoc }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade pandoc"
+
+category: docs

@@ -1,0 +1,37 @@
+id: volta
+kind: cli-tool
+title: "volta - the hassle-free JavaScript tool manager"
+description: >
+  Volta is a hassle-free JavaScript tool manager that pins node, npm and
+  yarn versions per project so every contributor uses exactly the same
+  toolchain. https://github.com/volta-cli/volta
+
+detect:
+  command: "volta --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install volta"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Volta.Volta --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "volta --version"
+
+version:
+  current: "volta --version"
+  latest: { github: volta-cli/volta }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade volta"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Volta.Volta --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: languages

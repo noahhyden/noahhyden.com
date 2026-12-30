@@ -1,0 +1,27 @@
+id: ruby
+kind: cli-tool
+title: "ruby - a dynamic, open-source programming language with a focus on simplicity and productivity"
+description: >
+  Ruby is a dynamic, open-source programming language with a focus on
+  simplicity and productivity, with an elegant syntax that is natural to
+  read and easy to write. https://www.ruby-lang.org/
+
+detect:
+  command: "ruby --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ruby"
+
+verify:
+  - command: "ruby --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ruby"
+
+category: languages

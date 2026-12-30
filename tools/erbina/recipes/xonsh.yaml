@@ -1,0 +1,37 @@
+id: xonsh
+kind: cli-tool
+title: "xonsh - a Python-powered shell"
+description: >
+  xonsh is a Python-powered, cross-platform shell language and command
+  prompt that blends Python and shell syntax so you can use both fluidly.
+  https://github.com/xonsh/xonsh
+
+detect:
+  command: "xonsh --version"
+
+install:
+  methods:
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id xonsh.xonsh-winget --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install xonsh"
+
+verify:
+  - command: "xonsh --version"
+
+version:
+  current: "xonsh --version"
+  latest: { github: xonsh/xonsh }
+
+update:
+  methods:
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id xonsh.xonsh-winget --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade xonsh"
+
+category: shells

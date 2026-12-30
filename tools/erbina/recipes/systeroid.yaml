@@ -1,0 +1,37 @@
+id: systeroid
+kind: cli-tool
+title: "systeroid - a more powerful alternative to sysctl"
+description: >
+  systeroid is a more powerful alternative to sysctl for managing Linux
+  kernel parameters, with documentation, search and an optional
+  interactive TUI. https://github.com/orhun/systeroid
+
+detect:
+  command: "systeroid --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install systeroid"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install systeroid"
+
+verify:
+  - command: "systeroid --version"
+
+version:
+  current: "systeroid --version"
+  latest: { github: orhun/systeroid }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade systeroid"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install systeroid"
+
+category: search

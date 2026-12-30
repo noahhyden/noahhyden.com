@@ -1,0 +1,31 @@
+id: protolint
+kind: cli-tool
+title: "protolint - a pluggable linter and fixer to enforce Protocol Buffer style and conventions"
+description: >
+  protolint is a pluggable linter and fixer to enforce Protocol Buffer
+  style and conventions, catching naming and layout issues in .proto
+  files. https://github.com/yoheimuta/protolint
+
+detect:
+  command: "protolint version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install protolint"
+
+verify:
+  - command: "protolint version"
+
+version:
+  current: "protolint version"
+  latest: { github: yoheimuta/protolint }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade protolint"
+
+category: files

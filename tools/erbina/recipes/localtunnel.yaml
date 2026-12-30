@@ -1,0 +1,27 @@
+id: localtunnel
+kind: cli-tool
+title: "localtunnel - expose your localhost to the world (`lt`)"
+description: >
+  localtunnel exposes your locally running web server to the world through
+  a public URL, useful for demos, webhooks and testing on real devices.
+  https://github.com/localtunnel/localtunnel
+
+detect:
+  command: "lt --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g localtunnel"
+
+verify:
+  - command: "lt --version"
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g localtunnel"
+
+category: http

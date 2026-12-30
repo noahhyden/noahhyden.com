@@ -1,0 +1,31 @@
+id: proselint
+kind: cli-tool
+title: "proselint - a linter for prose"
+description: >
+  proselint is a linter for prose that checks writing for common style and
+  usage errors, helping you produce clearer, more professional text.
+  https://github.com/amperser/proselint
+
+detect:
+  command: "proselint --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install proselint"
+
+verify:
+  - command: "proselint --version"
+
+version:
+  current: "proselint --version"
+  latest: { github: amperser/proselint }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade proselint"
+
+category: text

@@ -1,0 +1,37 @@
+id: glances
+kind: cli-tool
+title: "glances - a cross-platform system monitoring tool"
+description: >
+  Glances is a cross-platform system monitoring tool that presents a large
+  amount of system information in a compact, adaptive terminal interface.
+  https://github.com/nicolargo/glances
+
+detect:
+  command: "glances --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install glances"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install glances"
+
+verify:
+  - command: "glances --version"
+
+version:
+  current: "glances --version"
+  latest: { github: nicolargo/glances }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade glances"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade glances"
+
+category: monitoring

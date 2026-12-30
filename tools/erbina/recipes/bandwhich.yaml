@@ -1,0 +1,37 @@
+id: bandwhich
+kind: cli-tool
+title: "bandwhich - terminal bandwidth utilization tool"
+description: >
+  bandwhich is a CLI utility for displaying current network utilization by
+  process, connection and remote host in a live terminal view.
+  https://github.com/imsnif/bandwhich
+
+detect:
+  command: "bandwhich --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install bandwhich"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install bandwhich"
+
+verify:
+  - command: "bandwhich --version"
+
+version:
+  current: "bandwhich --version"
+  latest: { github: imsnif/bandwhich }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade bandwhich"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install bandwhich"
+
+category: network

@@ -1,0 +1,43 @@
+id: glow
+kind: cli-tool
+title: "glow - render markdown on the CLI, with style"
+description: >
+  Glow is a terminal-based markdown reader that renders documents with
+  style, with a TUI file browser and support for local and remote files.
+  https://github.com/charmbracelet/glow
+
+detect:
+  command: "glow --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install glow"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id charmbracelet.glow --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/charmbracelet/glow@latest"
+
+verify:
+  - command: "glow --version"
+
+version:
+  current: "glow --version"
+  latest: { github: charmbracelet/glow }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade glow"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id charmbracelet.glow --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/charmbracelet/glow@latest"
+
+category: terminal

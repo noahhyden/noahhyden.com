@@ -1,0 +1,31 @@
+id: doxygen
+kind: cli-tool
+title: "doxygen - the de facto standard tool for generating documentation from annotated C++ sources"
+description: >
+  Doxygen is the de facto standard tool for generating documentation from
+  annotated C++, C, and other language sources, producing HTML and PDF
+  references. https://github.com/doxygen/doxygen
+
+detect:
+  command: "doxygen --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install doxygen"
+
+verify:
+  - command: "doxygen --version"
+
+version:
+  current: "doxygen --version"
+  latest: { github: doxygen/doxygen }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade doxygen"
+
+category: docs

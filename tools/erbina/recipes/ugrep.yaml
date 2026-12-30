@@ -1,0 +1,37 @@
+id: ugrep
+kind: cli-tool
+title: "ugrep - ultra-fast grep with interactive query UI"
+description: >
+  ugrep is an ultra-fast, grep-compatible search tool with an interactive
+  query UI, fuzzy search, and the ability to search inside archives and
+  many file formats. https://github.com/Genivia/ugrep
+
+detect:
+  command: "ugrep --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ugrep"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Genivia.ugrep --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "ugrep --version"
+
+version:
+  current: "ugrep --version"
+  latest: { github: Genivia/ugrep }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ugrep"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Genivia.ugrep --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: compression

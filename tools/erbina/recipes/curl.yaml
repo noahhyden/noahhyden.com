@@ -1,0 +1,37 @@
+id: curl
+kind: cli-tool
+title: "curl - a command-line tool for transferring data with URLs"
+description: >
+  curl is a command-line tool and library for transferring data with URLs,
+  supporting a huge range of protocols; the workhorse of HTTP scripting.
+  https://github.com/curl/curl
+
+detect:
+  command: "curl --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install curl"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id cURL.cURL --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "curl --version"
+
+version:
+  current: "curl --version"
+  latest: { github: curl/curl }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade curl"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id cURL.cURL --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: http

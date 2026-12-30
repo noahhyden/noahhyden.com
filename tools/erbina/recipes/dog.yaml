@@ -1,0 +1,37 @@
+id: dog
+kind: cli-tool
+title: "dog - a command-line DNS client"
+description: >
+  dog is a command-line DNS client, like dig, with colorful output,
+  support for the DNS-over-TLS and DNS-over-HTTPS protocols, and JSON
+  output. https://github.com/ogham/dog
+
+detect:
+  command: "dog --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install dog"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id ogham.dog --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "dog --version"
+
+version:
+  current: "dog --version"
+  latest: { github: ogham/dog }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade dog"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id ogham.dog --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: network

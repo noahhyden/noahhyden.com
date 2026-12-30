@@ -1,0 +1,31 @@
+id: yapf
+kind: cli-tool
+title: "yapf - a formatter for Python files from Google"
+description: >
+  YAPF is a Python formatter from Google that reformats code to the best
+  formatting that conforms to a configurable style, based on
+  clang-format's approach. https://github.com/google/yapf
+
+detect:
+  command: "yapf --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install yapf"
+
+verify:
+  - command: "yapf --version"
+
+version:
+  current: "yapf --version"
+  latest: { github: google/yapf }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade yapf"
+
+category: files

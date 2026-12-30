@@ -1,0 +1,27 @@
+id: cpanminus
+kind: cli-tool
+title: "cpanminus - get, unpack, build and install modules from CPAN (`cpanm`)"
+description: >
+  cpanminus (cpanm) is a script to get, unpack, build and install modules
+  from CPAN with zero configuration, a lightweight alternative to the CPAN
+  shell. https://github.com/miyagawa/cpanminus
+
+detect:
+  command: "cpanm --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install cpanminus"
+
+verify:
+  - command: "cpanm --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade cpanminus"
+
+category: shells

@@ -1,0 +1,37 @@
+id: wasm-pack
+kind: cli-tool
+title: "wasm-pack - build, test and publish Rust-generated WebAssembly"
+description: >
+  wasm-pack helps you build, test and publish Rust-generated WebAssembly,
+  wiring Rust crates into the JavaScript/npm ecosystem for the web.
+  https://github.com/rustwasm/wasm-pack
+
+detect:
+  command: "wasm-pack --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install wasm-pack"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install wasm-pack"
+
+verify:
+  - command: "wasm-pack --version"
+
+version:
+  current: "wasm-pack --version"
+  latest: { github: rustwasm/wasm-pack }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade wasm-pack"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install wasm-pack"
+
+category: build

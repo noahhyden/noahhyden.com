@@ -1,0 +1,31 @@
+id: doctoc
+kind: cli-tool
+title: "doctoc - generates a table of contents for markdown files"
+description: >
+  doctoc generates a table of contents for markdown files, automatically
+  inserting anchor links so long READMEs and docs stay navigable.
+  https://github.com/thlorenz/doctoc
+
+detect:
+  command: "doctoc --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g doctoc"
+
+verify:
+  - command: "doctoc --version"
+
+version:
+  current: "doctoc --version"
+  latest: { github: thlorenz/doctoc }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g doctoc"
+
+category: docs

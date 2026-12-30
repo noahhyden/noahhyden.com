@@ -1,0 +1,31 @@
+id: prettier
+kind: cli-tool
+title: "prettier - an opinionated code formatter"
+description: >
+  Prettier is an opinionated code formatter that supports many languages
+  and integrates with most editors, enforcing a consistent style
+  automatically. https://github.com/prettier/prettier
+
+detect:
+  command: "prettier --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g prettier"
+
+verify:
+  - command: "prettier --version"
+
+version:
+  current: "prettier --version"
+  latest: { github: prettier/prettier }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g prettier"
+
+category: editors

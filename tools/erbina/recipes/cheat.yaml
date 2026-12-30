@@ -1,0 +1,31 @@
+id: cheat
+kind: cli-tool
+title: "cheat - create and view interactive cheatsheets on the command line"
+description: >
+  cheat allows you to create and view interactive cheatsheets on the
+  command line, so you can quickly recall usage examples for commands you
+  use infrequently. https://github.com/cheat/cheat
+
+detect:
+  command: "cheat --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install cheat"
+
+verify:
+  - command: "cheat --version"
+
+version:
+  current: "cheat --version"
+  latest: { github: cheat/cheat }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade cheat"
+
+category: docs

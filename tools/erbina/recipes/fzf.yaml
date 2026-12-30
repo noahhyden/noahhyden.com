@@ -1,0 +1,43 @@
+id: fzf
+kind: cli-tool
+title: "fzf - a command-line fuzzy finder"
+description: >
+  fzf is a general-purpose command-line fuzzy finder for files, history,
+  processes and any list, with live preview.
+  https://github.com/junegunn/fzf
+
+detect:
+  command: "fzf --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install fzf"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id junegunn.fzf --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/junegunn/fzf@latest"
+
+verify:
+  - command: "fzf --version"
+
+version:
+  current: "fzf --version"
+  latest: { github: junegunn/fzf }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade fzf"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id junegunn.fzf --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/junegunn/fzf@latest"
+
+category: search

@@ -1,0 +1,27 @@
+id: autoconf
+kind: cli-tool
+title: "autoconf - a tool for producing configure scripts for building software"
+description: >
+  GNU Autoconf is a tool for producing shell scripts that automatically
+  configure software source code packages to adapt to many kinds of
+  Unix-like systems. https://www.gnu.org/software/autoconf/
+
+detect:
+  command: "autoconf --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install autoconf"
+
+verify:
+  - command: "autoconf --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade autoconf"
+
+category: shells

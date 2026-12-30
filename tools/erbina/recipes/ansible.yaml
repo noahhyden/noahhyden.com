@@ -1,0 +1,37 @@
+id: ansible
+kind: cli-tool
+title: "ansible - a radically simple IT automation platform"
+description: >
+  Ansible is a radically simple IT automation platform for configuration
+  management, application deployment and orchestration, using agentless
+  SSH and YAML playbooks. https://github.com/ansible/ansible
+
+detect:
+  command: "ansible --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ansible"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install ansible"
+
+verify:
+  - command: "ansible --version"
+
+version:
+  current: "ansible --version | head -1"
+  latest: { github: ansible/ansible }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ansible"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade ansible"
+
+category: cloud

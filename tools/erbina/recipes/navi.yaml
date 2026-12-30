@@ -1,0 +1,37 @@
+id: navi
+kind: cli-tool
+title: "navi - an interactive cheatsheet tool for the CLI"
+description: >
+  navi is an interactive cheatsheet tool for the command line that lets
+  you browse, compose and run commands from cheatsheets instead of
+  memorizing them. https://github.com/denisidoro/navi
+
+detect:
+  command: "navi --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install navi"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install navi"
+
+verify:
+  - command: "navi --version"
+
+version:
+  current: "navi --version"
+  latest: { github: denisidoro/navi }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade navi"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install navi"
+
+category: docs

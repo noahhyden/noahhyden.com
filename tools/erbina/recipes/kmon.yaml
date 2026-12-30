@@ -1,0 +1,37 @@
+id: kmon
+kind: cli-tool
+title: "kmon - Linux kernel manager and activity monitor"
+description: >
+  kmon is a terminal-based Linux kernel manager and activity monitor for
+  viewing, loading and unloading kernel modules and watching kernel
+  activity live. https://github.com/orhun/kmon
+
+detect:
+  command: "kmon --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install kmon"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install kmon"
+
+verify:
+  - command: "kmon --version"
+
+version:
+  current: "kmon --version"
+  latest: { github: orhun/kmon }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade kmon"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install kmon"
+
+category: monitoring

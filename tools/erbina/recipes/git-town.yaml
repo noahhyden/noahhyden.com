@@ -1,0 +1,31 @@
+id: git-town
+kind: cli-tool
+title: "git-town - generic, high-level git workflow support"
+description: >
+  Git Town adds high-level commands for common git branching workflows
+  (sync, ship, hack, propose), automating the tedious branch bookkeeping
+  around your commits. https://github.com/git-town/git-town
+
+detect:
+  command: "git-town version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install git-town"
+
+verify:
+  - command: "git-town version"
+
+version:
+  current: "git-town version"
+  latest: { github: git-town/git-town }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade git-town"
+
+category: git

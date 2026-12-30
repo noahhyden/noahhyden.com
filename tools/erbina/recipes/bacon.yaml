@@ -1,0 +1,37 @@
+id: bacon
+kind: cli-tool
+title: "bacon - a background rust code checker"
+description: >
+  bacon is a background rust code checker: it runs cargo check (or clippy,
+  test, doc) on save and keeps an always-current, compact list of errors
+  in the terminal. https://github.com/Canop/bacon
+
+detect:
+  command: "bacon --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install bacon"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install bacon"
+
+verify:
+  - command: "bacon --version"
+
+version:
+  current: "bacon --version"
+  latest: { github: Canop/bacon }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade bacon"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install bacon"
+
+category: terminal

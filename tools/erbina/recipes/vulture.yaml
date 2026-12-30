@@ -1,0 +1,31 @@
+id: vulture
+kind: cli-tool
+title: "vulture - find dead code in Python programs"
+description: >
+  Vulture finds unused code in Python programs, reporting unused
+  functions, classes, variables and imports, useful for cleaning up and
+  shrinking codebases. https://github.com/jendrikseipp/vulture
+
+detect:
+  command: "vulture --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install vulture"
+
+verify:
+  - command: "vulture --version"
+
+version:
+  current: "vulture --version"
+  latest: { github: jendrikseipp/vulture }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade vulture"
+
+category: files

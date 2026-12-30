@@ -1,0 +1,31 @@
+id: gcovr
+kind: cli-tool
+title: "gcovr - generate code coverage reports with gcc/gcov"
+description: >
+  gcovr generates code coverage reports from gcc/gcov output, producing
+  text, HTML, Cobertura and other formats for C and C++ projects in CI.
+  https://github.com/gcovr/gcovr
+
+detect:
+  command: "gcovr --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install gcovr"
+
+verify:
+  - command: "gcovr --version"
+
+version:
+  current: "gcovr --version"
+  latest: { github: gcovr/gcovr }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade gcovr"
+
+category: data

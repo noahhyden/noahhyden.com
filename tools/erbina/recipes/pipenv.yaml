@@ -1,0 +1,31 @@
+id: pipenv
+kind: cli-tool
+title: "pipenv - Python development workflow for humans"
+description: >
+  Pipenv combines pip and virtualenv into a single tool, managing
+  dependencies via a Pipfile and Pipfile.lock for reproducible Python
+  environments. https://github.com/pypa/pipenv
+
+detect:
+  command: "pipenv --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install pipenv"
+
+verify:
+  - command: "pipenv --version"
+
+version:
+  current: "pipenv --version"
+  latest: { github: pypa/pipenv }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade pipenv"
+
+category: packaging

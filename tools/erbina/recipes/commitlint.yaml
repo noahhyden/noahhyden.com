@@ -1,0 +1,31 @@
+id: commitlint
+kind: cli-tool
+title: "commitlint - lint commit messages against your commit convention"
+description: >
+  commitlint checks that your commit messages meet a configured convention
+  (such as Conventional Commits), commonly wired into a commit-msg git
+  hook. https://github.com/conventional-changelog/commitlint
+
+detect:
+  command: "commitlint --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g @commitlint/cli"
+
+verify:
+  - command: "commitlint --version"
+
+version:
+  current: "commitlint --version"
+  latest: { github: conventional-changelog/commitlint }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g @commitlint/cli"
+
+category: git

@@ -1,0 +1,31 @@
+id: ctop
+kind: cli-tool
+title: "ctop - top-like interface for container metrics"
+description: >
+  ctop provides a concise, condensed, top-like overview of real-time
+  metrics for multiple containers, with an expanded per-container view.
+  https://github.com/bcicen/ctop
+
+detect:
+  command: "ctop -v"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ctop"
+
+verify:
+  - command: "ctop -v"
+
+version:
+  current: "ctop -v"
+  latest: { github: bcicen/ctop }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ctop"
+
+category: containers

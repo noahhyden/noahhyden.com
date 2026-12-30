@@ -1,0 +1,43 @@
+id: lazydocker
+kind: cli-tool
+title: "lazydocker - a simple terminal UI for docker and docker-compose"
+description: >
+  lazydocker is a simple terminal UI for both docker and docker-compose,
+  letting you inspect, log, restart and manage containers and images fast.
+  https://github.com/jesseduffield/lazydocker
+
+detect:
+  command: "lazydocker --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install lazydocker"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id JesseDuffield.Lazydocker --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/jesseduffield/lazydocker@latest"
+
+verify:
+  - command: "lazydocker --version"
+
+version:
+  current: "lazydocker --version"
+  latest: { github: jesseduffield/lazydocker }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade lazydocker"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id JesseDuffield.Lazydocker --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/jesseduffield/lazydocker@latest"
+
+category: containers

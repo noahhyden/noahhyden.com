@@ -1,0 +1,27 @@
+id: pkg-config
+kind: cli-tool
+title: "pkg-config - a helper tool used when compiling applications and libraries"
+description: >
+  pkg-config is a helper tool used when compiling applications and
+  libraries, providing the correct compiler and linker flags for installed
+  libraries. https://www.freedesktop.org/wiki/Software/pkg-config/
+
+detect:
+  command: "pkg-config --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install pkg-config"
+
+verify:
+  - command: "pkg-config --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade pkg-config"
+
+category: languages

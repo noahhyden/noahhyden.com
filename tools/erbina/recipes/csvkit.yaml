@@ -1,0 +1,31 @@
+id: csvkit
+kind: cli-tool
+title: "csvkit - a suite of command-line tools for converting to and working with CSV (`csvlook`)"
+description: >
+  csvkit is a suite of command-line tools for converting to and working
+  with CSV, the ubiquitous tabular data format; csvlook, csvcut and
+  csvstat are part of it. https://github.com/wireservice/csvkit
+
+detect:
+  command: "csvlook --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install csvkit"
+
+verify:
+  - command: "csvlook --version"
+
+version:
+  current: "csvlook --version"
+  latest: { github: wireservice/csvkit }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade csvkit"
+
+category: data

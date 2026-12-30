@@ -1,0 +1,31 @@
+id: popeye
+kind: cli-tool
+title: "popeye - a Kubernetes cluster resource sanitizer"
+description: >
+  Popeye is a utility that scans live Kubernetes clusters and reports
+  potential issues with deployed resources and configurations, sanitizing
+  your cluster. https://github.com/derailed/popeye
+
+detect:
+  command: "popeye --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install popeye"
+
+verify:
+  - command: "popeye --version"
+
+version:
+  current: "popeye --version"
+  latest: { github: derailed/popeye }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade popeye"
+
+category: kubernetes

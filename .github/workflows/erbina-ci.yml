@@ -1,0 +1,95 @@
+name: erbina CI
+
+on:
+  pull_request:
+    paths:
+      - 'tools/erbina/**'
+      - '.github/workflows/erbina-ci.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: tools/erbina
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - name: Byte-compile the server
+        run: python3 -m py_compile server.py
+      - name: Lint the recipes
+        run: uv run --script lint_recipes.py
+
+  # Test: pytest on Linux and macOS via an in-memory FastMCP client, read-only / dry_run paths only.
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - name: Run the test suite
+        run: uv run --no-project --with pytest --with fastmcp --with pyyaml --with packaging python -m pytest tests/ -v
+
+  # Floor: prove the server imports and registers its tools on the requires-python floor (3.10).
+  python-floor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - name: Import + tool registration under Python 3.10
+        run: >
+          uv run --no-project --python 3.10 --with pytest --with fastmcp --with pyyaml --with packaging
+          python -m pytest tests/test_import.py tests/test_tools.py -q
+
+  server-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: server.json is valid
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          d = json.load(open("server.json"))
+          errs = []
+          for k in ("name", "description", "version"):
+              if k not in d:
+                  errs.append(f"missing required field: {k}")
+          name = d.get("name", "")
+          if not re.match(r"^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$", name):
+              errs.append(f"name does not match registry pattern: {name!r}")
+          if len(d.get("description", "")) > 100:
+              errs.append("description exceeds 100 chars")
+          if d.get("version") in ("latest", None):
+              errs.append("version must be a concrete semver, not 'latest'")
+          repo = d.get("repository", {})
+          if not (repo.get("url") and repo.get("source")):
+              errs.append("repository needs both url and source")
+          if errs:
+              print("server.json invalid:")
+              for e in errs:
+                  print("  -", e)
+              sys.exit(1)
+          print("ok: server.json valid; version", d["version"])
+          PY

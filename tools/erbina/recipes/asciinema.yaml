@@ -1,0 +1,31 @@
+id: asciinema
+kind: cli-tool
+title: "asciinema - record and share terminal sessions"
+description: >
+  asciinema is a free tool for recording terminal sessions and sharing
+  them as lightweight, text-based recordings instead of heavy video files.
+  https://github.com/asciinema/asciinema
+
+detect:
+  command: "asciinema --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install asciinema"
+
+verify:
+  - command: "asciinema --version"
+
+version:
+  current: "asciinema --version"
+  latest: { github: asciinema/asciinema }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade asciinema"
+
+category: media

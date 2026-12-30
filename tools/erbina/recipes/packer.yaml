@@ -1,0 +1,37 @@
+id: packer
+kind: cli-tool
+title: "packer - build automated machine images"
+description: >
+  HashiCorp Packer automates the creation of identical machine images for
+  multiple platforms (AMI, Docker, VMware) from a single source
+  configuration. https://github.com/hashicorp/packer
+
+detect:
+  command: "packer version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install packer"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Hashicorp.Packer --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "packer version"
+
+version:
+  current: "packer version"
+  latest: { github: hashicorp/packer }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade packer"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Hashicorp.Packer --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: containers

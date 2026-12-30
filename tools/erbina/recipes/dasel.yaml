@@ -1,0 +1,31 @@
+id: dasel
+kind: cli-tool
+title: "dasel - select, put and delete data from JSON, TOML, YAML, XML and CSV"
+description: >
+  dasel (data-selector) queries and modifies JSON, TOML, YAML, XML and CSV
+  using a single selector syntax, a unified alternative to jq and yq.
+  https://github.com/TomWright/dasel
+
+detect:
+  command: "dasel --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install dasel"
+
+verify:
+  - command: "dasel --version"
+
+version:
+  current: "dasel --version"
+  latest: { github: TomWright/dasel }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade dasel"
+
+category: data

@@ -1,0 +1,43 @@
+id: television
+kind: cli-tool
+title: "television - a cross-platform, fast and extensible fuzzy finder"
+description: >
+  television is a cross-platform, fast and extensible general-purpose
+  fuzzy finder for the terminal, with channels for files, git, environment
+  variables and more. https://github.com/alexpasmantier/television
+
+detect:
+  command: "tv --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install television"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id alexpasmantier.television --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install television"
+
+verify:
+  - command: "tv --version"
+
+version:
+  current: "tv --version"
+  latest: { github: alexpasmantier/television }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade television"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id alexpasmantier.television --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install television"
+
+category: search

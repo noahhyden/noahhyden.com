@@ -1,0 +1,31 @@
+id: ko
+kind: cli-tool
+title: "ko - build and deploy Go applications on Kubernetes"
+description: >
+  ko is a simple, fast container image builder for Go applications that
+  builds images without a Dockerfile or Docker daemon and can deploy them
+  to Kubernetes. https://github.com/ko-build/ko
+
+detect:
+  command: "ko version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ko"
+
+verify:
+  - command: "ko version"
+
+version:
+  current: "ko version"
+  latest: { github: ko-build/ko }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ko"
+
+category: kubernetes

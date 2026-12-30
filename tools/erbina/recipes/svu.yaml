@@ -1,0 +1,31 @@
+id: svu
+kind: cli-tool
+title: "svu - semantic version util"
+description: >
+  svu (semantic version util) reads your git tags and commit messages to
+  compute the next semantic version, handy for scripting releases.
+  https://github.com/caarlos0/svu
+
+detect:
+  command: "svu --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install svu"
+
+verify:
+  - command: "svu --version"
+
+version:
+  current: "svu --version"
+  latest: { github: caarlos0/svu }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade svu"
+
+category: git

@@ -1,0 +1,37 @@
+id: zola
+kind: cli-tool
+title: "zola - a fast static site generator in a single binary with everything built-in"
+description: >
+  Zola is a fast static site generator in a single binary with everything
+  built in: Sass compilation, syntax highlighting, and a flexible
+  templating engine. https://github.com/getzola/zola
+
+detect:
+  command: "zola --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install zola"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id getzola.zola --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "zola --version"
+
+version:
+  current: "zola --version"
+  latest: { github: getzola/zola }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade zola"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id getzola.zola --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: docs

@@ -1,0 +1,37 @@
+id: fastlane
+kind: cli-tool
+title: "fastlane - the easiest way to automate building and releasing iOS and Android apps"
+description: >
+  fastlane is the easiest way to automate building and releasing iOS and
+  Android apps, handling screenshots, code signing and store deployment.
+  https://github.com/fastlane/fastlane
+
+detect:
+  command: "fastlane --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install fastlane"
+    - id: gem
+      when: "command -v gem"
+      run: "gem install fastlane"
+
+verify:
+  - command: "fastlane --version"
+
+version:
+  current: "fastlane --version"
+  latest: { github: fastlane/fastlane }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade fastlane"
+    - id: gem
+      when: "command -v gem"
+      run: "gem update fastlane"
+
+category: cloud

@@ -1,0 +1,31 @@
+id: verilator
+kind: cli-tool
+title: "verilator - the fastest Verilog/SystemVerilog simulator"
+description: >
+  Verilator is the fastest free Verilog/SystemVerilog simulator, compiling
+  designs into optimized C++/SystemC models for high-performance
+  simulation. https://github.com/verilator/verilator
+
+detect:
+  command: "verilator --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install verilator"
+
+verify:
+  - command: "verilator --version"
+
+version:
+  current: "verilator --version"
+  latest: { github: verilator/verilator }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade verilator"
+
+category: misc

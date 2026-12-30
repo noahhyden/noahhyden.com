@@ -1,0 +1,31 @@
+id: litecli
+kind: cli-tool
+title: "litecli - a command-line client for SQLite with auto-completion and syntax highlighting"
+description: >
+  litecli is a command-line client for SQLite databases with
+  auto-completion and syntax highlighting, part of the dbcli family of
+  database clients. https://github.com/dbcli/litecli
+
+detect:
+  command: "litecli --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install litecli"
+
+verify:
+  - command: "litecli --version"
+
+version:
+  current: "litecli --version"
+  latest: { github: dbcli/litecli }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade litecli"
+
+category: database

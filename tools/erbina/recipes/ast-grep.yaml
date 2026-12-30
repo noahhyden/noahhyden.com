@@ -1,0 +1,43 @@
+id: ast-grep
+kind: cli-tool
+title: "ast-grep - a fast and polyglot tool for code structural search, lint and rewriting"
+description: >
+  ast-grep is a fast, polyglot tool for code structural search, linting
+  and rewriting based on abstract syntax trees, matching code patterns not
+  text. https://github.com/ast-grep/ast-grep
+
+detect:
+  command: "ast-grep --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ast-grep"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id ast-grep.ast-grep --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install ast-grep"
+
+verify:
+  - command: "ast-grep --version"
+
+version:
+  current: "ast-grep --version"
+  latest: { github: ast-grep/ast-grep }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ast-grep"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id ast-grep.ast-grep --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install ast-grep"
+
+category: search

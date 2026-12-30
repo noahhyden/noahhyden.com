@@ -1,0 +1,37 @@
+id: numbat
+kind: cli-tool
+title: "numbat - a statically typed programming language for scientific computations with units"
+description: >
+  Numbat is a statically typed programming language and interactive
+  calculator for scientific computations with first-class physical units
+  and dimensional analysis. https://github.com/sharkdp/numbat
+
+detect:
+  command: "numbat --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install numbat"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install numbat-cli"
+
+verify:
+  - command: "numbat --version"
+
+version:
+  current: "numbat --version"
+  latest: { github: sharkdp/numbat }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade numbat"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install numbat-cli"
+
+category: languages

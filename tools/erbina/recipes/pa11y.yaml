@@ -1,0 +1,31 @@
+id: pa11y
+kind: cli-tool
+title: "pa11y - your automated accessibility testing pal"
+description: >
+  pa11y runs automated accessibility tests against web pages from the
+  command line, reporting WCAG issues so you can fix them before they
+  ship. https://github.com/pa11y/pa11y
+
+detect:
+  command: "pa11y --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g pa11y"
+
+verify:
+  - command: "pa11y --version"
+
+version:
+  current: "pa11y --version"
+  latest: { github: pa11y/pa11y }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g pa11y"
+
+category: devtools

@@ -1,0 +1,31 @@
+id: commitizen
+kind: cli-tool
+title: "commitizen - create committing rules, bump versions and generate changelogs (`cz`)"
+description: >
+  Commitizen is a tool to define committing rules, create standardized
+  commit messages, bump project versions and generate changelogs following
+  Conventional Commits. https://github.com/commitizen-tools/commitizen
+
+detect:
+  command: "cz version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install commitizen"
+
+verify:
+  - command: "cz version"
+
+version:
+  current: "cz version"
+  latest: { github: commitizen-tools/commitizen }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade commitizen"
+
+category: git

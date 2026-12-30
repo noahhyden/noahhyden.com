@@ -1,0 +1,37 @@
+id: fclones
+kind: cli-tool
+title: "fclones - an efficient duplicate file finder and remover"
+description: >
+  fclones is an efficient duplicate file finder and remover that scans
+  large directory trees in parallel and can dedupe with hardlinks or
+  reflinks. https://github.com/pkolaczk/fclones
+
+detect:
+  command: "fclones --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install fclones"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install fclones"
+
+verify:
+  - command: "fclones --version"
+
+version:
+  current: "fclones --version"
+  latest: { github: pkolaczk/fclones }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade fclones"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install fclones"
+
+category: search

@@ -1,0 +1,37 @@
+id: aria2
+kind: cli-tool
+title: "aria2 - a lightweight multi-protocol and multi-source download utility (`aria2c`)"
+description: >
+  aria2 is a lightweight multi-protocol and multi-source command-line
+  download utility supporting HTTP/HTTPS, FTP, SFTP, BitTorrent and
+  Metalink. https://github.com/aria2/aria2
+
+detect:
+  command: "aria2c --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install aria2"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id aria2.aria2 --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "aria2c --version"
+
+version:
+  current: "aria2c --version"
+  latest: { github: aria2/aria2 }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade aria2"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id aria2.aria2 --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: http

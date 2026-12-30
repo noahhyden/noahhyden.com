@@ -1,0 +1,31 @@
+id: cspell
+kind: cli-tool
+title: "cspell - a spell checker for code"
+description: >
+  cspell is a spell checker for code that is fast enough to run in CI,
+  understanding common code styles like camelCase and many programming
+  languages. https://github.com/streetsidesoftware/cspell
+
+detect:
+  command: "cspell --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g cspell"
+
+verify:
+  - command: "cspell --version"
+
+version:
+  current: "cspell --version"
+  latest: { github: streetsidesoftware/cspell }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g cspell"
+
+category: text

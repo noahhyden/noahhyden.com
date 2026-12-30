@@ -1,0 +1,43 @@
+id: starship
+kind: cli-tool
+title: "starship - the minimal, blazing-fast, cross-shell prompt"
+description: >
+  Starship is a minimal, extremely fast, and customizable prompt for any
+  shell, showing the info you need at a glance.
+  https://github.com/starship/starship
+
+detect:
+  command: "starship --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install starship"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Starship.Starship --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install starship"
+
+verify:
+  - command: "starship --version"
+
+version:
+  current: "starship --version"
+  latest: { github: starship/starship }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade starship"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Starship.Starship --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install starship"
+
+category: shells

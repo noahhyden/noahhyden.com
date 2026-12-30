@@ -1,0 +1,27 @@
+id: rlwrap
+kind: cli-tool
+title: "rlwrap - a readline wrapper for any command"
+description: >
+  rlwrap is a small utility that uses the GNU Readline library to add line
+  editing, history and completion to the keyboard input of any command.
+  https://github.com/hanslub42/rlwrap
+
+detect:
+  command: "rlwrap --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install rlwrap"
+
+verify:
+  - command: "rlwrap --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade rlwrap"
+
+category: devtools

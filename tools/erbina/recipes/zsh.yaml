@@ -1,0 +1,27 @@
+id: zsh
+kind: cli-tool
+title: "zsh - the Z shell, an extended Bourne shell with many improvements"
+description: >
+  Zsh is an extended Bourne shell with many improvements, including
+  powerful completion, globbing and theming, and a large ecosystem
+  (oh-my-zsh, prezto). https://www.zsh.org/
+
+detect:
+  command: "zsh --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install zsh"
+
+verify:
+  - command: "zsh --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade zsh"
+
+category: shells

@@ -1,0 +1,37 @@
+id: shellharden
+kind: cli-tool
+title: "shellharden - a bash syntax highlighter that encourages good coding practices"
+description: >
+  shellharden is a tool for hardening bash scripts, automatically adding
+  proper quoting to prevent word splitting and globbing bugs,
+  complementing shellcheck. https://github.com/anordal/shellharden
+
+detect:
+  command: "shellharden --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install shellharden"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install shellharden"
+
+verify:
+  - command: "shellharden --version"
+
+version:
+  current: "shellharden --version"
+  latest: { github: anordal/shellharden }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade shellharden"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install shellharden"
+
+category: text

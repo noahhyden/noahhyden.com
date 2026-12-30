@@ -1,0 +1,31 @@
+id: beets
+kind: cli-tool
+title: "beets - the music geek's media organizer (`beet`)"
+description: >
+  beets is a media library management system for obsessive music geeks
+  that catalogs your collection, auto-tags files with MusicBrainz data and
+  more. https://github.com/beetbox/beets
+
+detect:
+  command: "beet version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install beets"
+
+verify:
+  - command: "beet version"
+
+version:
+  current: "beet version"
+  latest: { github: beetbox/beets }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade beets"
+
+category: media

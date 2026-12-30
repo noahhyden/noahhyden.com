@@ -1,0 +1,27 @@
+id: clang-format
+kind: cli-tool
+title: "clang-format - a tool to format C, C++, Objective-C and related code"
+description: >
+  clang-format is a tool from the LLVM project to automatically format C,
+  C++, Objective-C, Java, JavaScript and Protobuf code according to a
+  configurable style. https://clang.llvm.org/docs/ClangFormat.html
+
+detect:
+  command: "clang-format --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install clang-format"
+
+verify:
+  - command: "clang-format --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade clang-format"
+
+category: text

@@ -1,0 +1,27 @@
+id: wireguard-tools
+kind: cli-tool
+title: "wireguard-tools - the wg command-line tools for WireGuard VPN (`wg`)"
+description: >
+  wireguard-tools provides the wg and wg-quick command-line utilities for
+  configuring WireGuard, the fast and modern VPN tunnel.
+  https://www.wireguard.com/
+
+detect:
+  command: "wg --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install wireguard-tools"
+
+verify:
+  - command: "wg --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade wireguard-tools"
+
+category: network
