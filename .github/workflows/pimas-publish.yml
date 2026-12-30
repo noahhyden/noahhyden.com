@@ -1,0 +1,45 @@
+name: pimas publish
+
+# Tokenless OIDC publishing; see packages/pimas/AGENTS.d/publishing-is-tokenless-oidc-from-a-tag.md.
+on:
+  push:
+    tags: ['pimas-v*']
+
+permissions:
+  contents: read
+  id-token: write # provenance and OIDC trusted publishing
+
+concurrency:
+  group: pimas-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/pimas
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: The tag matches package.json and is on main
+        run: |
+          test "$GITHUB_REF_NAME" = "pimas-v$(node -p "require('./package.json').version")"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - run: npm ci
+      - run: node scripts/check-package.mjs
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm publish --provenance --access public
