@@ -1,0 +1,138 @@
+name: ataegina CI
+
+on:
+  pull_request:
+    paths:
+      - 'tools/ataegina/**'
+      - '.github/workflows/ataegina-ci.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: tools/ataegina
+
+jobs:
+  # Shellcheck; the excluded codes are by design (deferred expansion in single quotes, intentional locals).
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: shellcheck ataegina (bash)
+        run: |
+          shellcheck -s bash \
+            -e SC2016,SC2034,SC2030,SC2031,SC2086,SC2018,SC2019,SC2318,SC1010,SC2154 \
+            ataegina
+      - name: shellcheck install.sh (sh)
+        run: shellcheck -s sh -e SC2016 install.sh
+
+  # The bats suite on Linux and macOS: temp registry, ATE_PORT_TOOL=none, no servers or network.
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install bats-core (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y bats
+      - name: Install bats-core (macOS)
+        if: runner.os == 'macOS'
+        run: brew install bats-core
+      - name: Configure a throwaway git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "ate ci"
+      - name: Run the test suite
+        run: bats tests/
+
+  # Integration: opt-in real-process tests behind ATE_TEST_INTEGRATION; network-free, ATE_TEST_DOCKER stays unset.
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install bats-core
+        run: sudo apt-get update && sudo apt-get install -y bats
+      - name: Configure a throwaway git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "ate ci"
+      - name: Run the integration tests (real processes; no docker)
+        env:
+          ATE_TEST_INTEGRATION: "1"
+        run: bats tests/
+
+  # Assert the macOS job really runs system /bin/bash 3.x, the project's floor.
+  macos-bash32:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install bats-core
+        run: brew install bats-core
+      - name: Assert /bin/bash is 3.x
+        run: |
+          ver="$(/bin/bash -c 'echo "$BASH_VERSION"')"
+          echo "system /bin/bash is $ver"
+          case "$ver" in
+            3.*) echo "ok: system bash is 3.x" ;;
+            *) echo "expected system /bin/bash to be 3.x, got $ver" >&2; exit 1 ;;
+          esac
+      - name: Configure a throwaway git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "ate ci"
+      - name: Run the suite under system bash 3.2
+        run: PATH="/bin:$PATH" bats tests/
+
+  # The published checksum must match the script.
+  release-verify:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Checksum matches the committed ataegina
+        run: shasum -a 256 -c ataegina.sha256
+
+  # Git Bash: only the process-free subset; the `update` tests in version.bats use file:// stubs that differ there.
+  windows-gitbash:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: tools/ataegina
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install bats-core (npm, cross-platform)
+        run: npm install -g bats
+      - name: Show the bash we are running under
+        run: |
+          echo "BASH_VERSION=$BASH_VERSION"
+          echo "uname: $(uname -a)"
+      - name: Configure a throwaway git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "ate ci"
+      - name: Run the process-free subset under Git Bash
+        run: |
+          bats -f prints tests/version.bats
+          bats tests/index_ports.bats tests/stack_matrix.bats tests/registry_per_repo.bats

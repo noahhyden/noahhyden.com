@@ -1,0 +1,79 @@
+name: Release
+
+# On a vX.Y.Z tag: re-verify VERSION/checksum and publish the Release. The Homebrew tap bumps itself from this repo's public releases API (see RELEASE.md).
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write  # create the release and upload assets
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify VERSION matches the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          ver="$(sed -n 's/^VERSION="\{0,1\}\([0-9][^"]*\)"\{0,1\}.*/\1/p' ataegina | head -n1)"
+          echo "script VERSION: $ver   tag: $TAG"
+          if [ "$ver" != "${TAG#v}" ]; then
+            echo "::error::VERSION ($ver) does not match the release tag ($TAG); bump VERSION= before tagging (see RELEASE.md)"
+            exit 1
+          fi
+          echo "ok: VERSION matches the tag"
+
+      - name: Verify the committed checksum matches the script
+        run: |
+          if ! sha256sum -c ataegina.sha256; then
+            echo "::error::ataegina.sha256 does not match the committed ataegina; regenerate it (see RELEASE.md) - clients would abort on a checksum mismatch"
+            exit 1
+          fi
+
+      - name: Parse-check the script
+        run: bash -n ataegina
+
+      - name: Extract release notes from CHANGELOG
+        id: notes
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          ver="${TAG#v}"
+          # Pull the section between `## [<ver>]` and the next `## [` header.
+          notes="$(awk -v v="$ver" '
+            $0 ~ "^## \\[" v "\\]" {grab=1; next}
+            grab && /^## \[/ {exit}
+            grab {print}
+          ' CHANGELOG.md)"
+          if [ -n "$(printf '%s' "$notes" | tr -d '[:space:]')" ]; then
+            {
+              echo "notes<<__EOF__"
+              printf '%s\n' "$notes"
+              echo "__EOF__"
+            } >> "$GITHUB_OUTPUT"
+            echo "found CHANGELOG notes for $ver"
+          else
+            echo "notes=" >> "$GITHUB_OUTPUT"
+            echo "no CHANGELOG section for $ver; will auto-generate notes"
+          fi
+
+      - name: Create the GitHub Release (with assets)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          NOTES: ${{ steps.notes.outputs.notes }}
+        run: |
+          if [ -n "$NOTES" ]; then
+            printf '%s\n' "$NOTES" > /tmp/relnotes.md
+            gh release create "$TAG" ataegina ataegina.sha256 \
+              --title "$TAG" --notes-file /tmp/relnotes.md
+          else
+            gh release create "$TAG" ataegina ataegina.sha256 \
+              --title "$TAG" --generate-notes
+          fi
