@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 const ROOT = import.meta.dirname;
-const OUT = resolve(ROOT, "../dist");
+const OUT = resolve(ROOT, "dist");
 const CACHE = resolve(ROOT, ".cache/pages");
 const require = createRequire(import.meta.url);
 

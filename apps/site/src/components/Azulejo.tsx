@@ -1,5 +1,5 @@
 
-/** Pattern definitions; render once per document (see AGENTS.d/141-azulejo-pattern-defined-once-per-document.md). */
+/** Pattern definitions; render once per document (see AGENTS.d/azulejo-pattern-defined-once-per-document.md). */
 export function AzulejoDefs() {
   return (
     <svg width="0" height="0" style="position:absolute;" aria-hidden="true">

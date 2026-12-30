@@ -1,4 +1,4 @@
-/** Footer + pimas metrics band; see AGENTS.d/140-the-metrics-band-reports-only-defensible-numbers.md. */
+/** Footer + pimas metrics band; see AGENTS.d/the-metrics-band-reports-only-defensible-numbers.md. */
 import { TOKENS } from "../design.js";
 import { AzulejoBand } from "./Azulejo.js";
 import { Mark } from "./icons.js";

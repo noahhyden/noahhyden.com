@@ -1,7 +1,7 @@
 ---
 applies_to:
-  - "site/src/islands/**"
-  - "site/src/components/Island.tsx"
+  - "apps/site/src/islands/**"
+  - "apps/site/src/components/Island.tsx"
 ---
 ## Island modules are pure
 

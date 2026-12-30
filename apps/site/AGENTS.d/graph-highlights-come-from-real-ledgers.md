@@ -1,6 +1,6 @@
 ---
 applies_to:
-  - "site/src/islands/agent-sim.tsx"
+  - "apps/site/src/islands/agent-sim.tsx"
 ---
 ## Graph highlights come from real recompute ledgers
 

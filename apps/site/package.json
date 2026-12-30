@@ -1,15 +1,12 @@
 {
-  "name": "noahhyden-site",
+  "name": "site",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "description": "noahhyden.com - authored in pimas, prerendered to static HTML.",
   "scripts": {
-    "prebuild": "node scripts/check-comments.mjs && node scripts/check-rules.mjs",
     "build": "node build.mjs",
-    "serve": "node --watch-path=src build.mjs",
-    "check:comments": "node scripts/check-comments.mjs",
-    "check:rules": "node scripts/check-rules.mjs"
+    "serve": "node --watch-path=src build.mjs"
   },
   "dependencies": {
     "pimas-ui": "0.1.2"

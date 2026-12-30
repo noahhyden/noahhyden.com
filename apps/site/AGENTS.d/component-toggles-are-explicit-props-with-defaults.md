@@ -1,6 +1,6 @@
 ---
 applies_to:
-  - "site/src/components/primitives.tsx"
+  - "apps/site/src/components/primitives.tsx"
 ---
 ## A component's toggles are explicit props with defaults
 
