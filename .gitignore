@@ -5,3 +5,16 @@
 
 # build output; CI uploads it to Pages, it is never committed
 dist/
+node_modules/
+.cache/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+.claude/worktrees/
+.claude/settings.local.json
+
+# Generated from the AGENTS.d/ beside them by .github/scripts/gen_agents_md.py; the AGENTS.d/ parts are the source.
+AGENTS.md
+AGENTS.index.json
