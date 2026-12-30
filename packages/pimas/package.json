@@ -7,10 +7,11 @@
   "author": "Noah Hyden",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/noahhyden/pimas.git"
+    "url": "git+https://github.com/noahhyden/noahhyden.com.git",
+    "directory": "packages/pimas"
   },
-  "homepage": "https://github.com/noahhyden/pimas#readme",
-  "bugs": "https://github.com/noahhyden/pimas/issues",
+  "homepage": "https://github.com/noahhyden/noahhyden.com/tree/main/packages/pimas#readme",
+  "bugs": "https://github.com/noahhyden/noahhyden.com/issues",
   "sideEffects": false,
   "exports": {
     ".": {
