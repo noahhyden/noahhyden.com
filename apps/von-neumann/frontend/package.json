@@ -1,0 +1,22 @@
+{
+  "name": "frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The monorepo's central frontend surface - the project's models run live in pimas. First surface: the electronics wall (drag the assumptions, speculate the wall, watch the real model recompute).",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node --watch-path=src build.mjs",
+    "preview": "node build.mjs && node scripts/serve-dist.mjs",
+    "test": "node --test src/*.test.ts",
+    "test:contract": "node --test src/contract/*.test.ts",
+    "smoke": "esbuild src/smoke.ts --bundle --format=esm --platform=node --outfile=/tmp/frontend-smoke.mjs && node /tmp/frontend-smoke.mjs",
+    "test:diff": "node scripts/gen-diff.mjs && cd ../modules/closure-sim && uv run python ../../frontend/scripts/diff_check.py"
+  },
+  "dependencies": {
+    "pimas": "npm:pimas-ui@^0.1.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}
