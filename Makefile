@@ -26,6 +26,7 @@ guards: agents ## Run every guard the required `PR guards` check runs.
 	python3 $(SCRIPTS)/check_agents_rule_numbering.py
 	python3 $(SCRIPTS)/check_one_line_comments.py
 	python3 $(SCRIPTS)/check_no_emoji_emdash.py
+	uv run --no-project --with pyyaml python $(SCRIPTS)/dir_readme.py check
 	uvx ruff@0.17.8 check .
 	uvx ruff@0.17.8 format --check .
 	uv run --no-project --with pytest --with pyyaml python -m pytest $(SCRIPTS) -q

@@ -56,6 +56,11 @@ jobs:
         continue-on-error: true
         run: python3 .github/scripts/gen_agents_md.py --write
 
+      - name: Directory READMEs
+        id: dir_readmes
+        continue-on-error: true
+        run: uv run --no-project --with pyyaml python .github/scripts/dir_readme.py check
+
       - name: Guard tests
         id: tests
         continue-on-error: true
