@@ -1,0 +1,45 @@
+name: Directory README refresh
+
+# Regenerates the directory READMEs once a day and lands what changed as one bot PR.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: dir-readme-refresh
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # push the bot branch and merge it
+      pull-requests: write # open, close and merge the bot PR
+      actions: write # dispatch pr-guards.yml on the bot branch and read its result
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked] - persist-credentials stays ON because the script pushes the bot branch
+        with:
+          ref: main
+          # Full history: the provenance blocks come from the commit that first added each directory.
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          enable-cache: false
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Regenerate and land the directory READMEs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: uv run --no-project --with pyyaml==6.0.2 python .github/scripts/dir_readme_refresh.py

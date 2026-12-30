@@ -1,0 +1,23 @@
+# Config for .github/scripts/dir_readme.py; the rules are in docs/directory-readme-standard.md.
+
+# Directories down to this depth need a README (the repository root is 0).
+depth: 2
+
+max_lines: 200
+
+# Days the hand-written prose may go unread before `check` asks for a re-read.
+review_after_days: 180
+
+# Exempt directories, each with everything under it.
+exclude:
+  - path: .github
+    reason: GitHub shows .github/README.md as the repository front page in place of the root README.
+
+# Exempt by name, wherever the directory is.
+exclude_names:
+  - name: AGENTS.d
+    reason: Machine-read rule files, one per file; a README there would be read as a rule.
+
+# Paths the prose may name although a clean checkout does not have them.
+allow_unresolved_paths:
+  - dist/ # build output, gitignored

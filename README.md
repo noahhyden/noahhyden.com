@@ -1,79 +1,72 @@
+<!-- noah:dir-readme v1 verified_as_of=2026-12-30 owner=@noahhyden -->
+
 # noahhyden.com
 
-Source for [noahhyden.com](https://noahhyden.com) - a personal site for Noah
-Hyden, authored in [pimas](https://github.com/noahhyden/pimas) (a from-scratch
-reactive UI framework, published to npm as `pimas-ui`) and prerendered to
-static, zero-JavaScript HTML.
+The source of [noahhyden.com](https://noahhyden.com) and the monorepo for Noah Hyden's personal projects.
 
-The source of truth is `site/src/`. `site/build.mjs` renders it to `dist/`, and
-GitHub Actions uploads `dist/` to GitHub Pages on every push to `main`. No build
-output is committed.
+## 1. What is here
 
-## Properties
+<!-- BEGIN GENERATED:inventory -->
+The repository has **4** immediate subdirectories and **5** tracked files of its own.
 
-- **Zero JavaScript by default.** Pages are rendered to HTML in Node at build
-  time via `pimas-ui/server`'s string backend. The static shell ships 0 KB of
-  script.
-- **Zero external requests at runtime.** Fonts are self-hosted (vendored from
-  Fontsource, woff2 only), and GitHub data is fetched at build time, not in the
-  browser. Nothing on a served page reaches a third-party origin.
-- **Interactive islands ship JS only where used.** The few interactive
-  components (`src/islands/`) are built as their own lazy-loaded client bundles;
-  only a page that mounts an island loads any script, and then only that page.
+| Subdirectory | Own README | Purpose |
+|---|---|---|
+| `.github/` | exempt | - |
+| `AGENTS.d/` | exempt | - |
+| `apps/` | yes | Things with a URL, one directory each |
+| `docs/` | yes | Written records and repository standards |
 
-## Build
+- `.gitignore`
+- `.pre-commit-config.yaml`
+- `CLAUDE.md`
+- `Makefile`
+- `pyproject.toml`
+<!-- END GENERATED:inventory -->
+
+**What belongs here.** The tree is organised by kind of thing:
+
+| Directory | For |
+|---|---|
+| apps | Things with a URL, such as the site in `apps/site/` |
+| packages | Libraries that more than one thing imports, or that are published |
+| tools | Programs a person installs and runs on their own machine |
+| experiments | Work kept as a record, with no users and no releases |
+| docs | The written record: standards and decisions |
+
+A directory of a given type appears only once something lives in it.
+
+## Build the site
 
 ```sh
-cd site
-npm install
-npm run build          # esbuild -> pimas-ui/server renderToString -> ../dist/*.html
+cd apps/site
+npm ci
+npm run build
 ```
 
-`site/build.mjs` is the whole pipeline - no Vite, no meta-framework. For each
-route it esbuilds the page's `.tsx` for Node (keeping `pimas-ui` external so
-there is exactly one reactive kernel instance), renders it to a string, wraps it
-in a `<head>` built from the page's `meta` export, and writes one `index.html`
-per route. It then builds the island client bundles, copies the self-hosted
-fonts, and emits `sitemap.xml`, `robots.txt`, `.nojekyll`, and `CNAME`.
+The output is written to apps/site/dist. Details are in [`apps/site/README.md`](apps/site/README.md).
 
-## Routes
+## 2. Why this exists
 
-Routes are the `ROUTES` table in `site/build.mjs`; `sitemap.xml` falls out of it.
-Each route writes an `index.html` in its own directory, so it serves at a clean,
-extensionless URL.
+One repository holds the site and the projects, so they share one set of conventions, checks and CI.
 
-| Route | Page source |
-| --- | --- |
-| `/` | `src/pages/index.tsx` |
-| `/projects/` | `src/pages/projects.tsx` (repos pulled from the GitHub API at build time) |
-| `/papers/` | `src/pages/papers.tsx` |
-| `/pimas/` | `src/pages/pimas.tsx` |
+<!-- BEGIN GENERATED:provenance -->
+The repository first appears **at this path** on **2026-06-22**, authored by **noahhyden**, in commit `ed43df8b9777`.
 
-## Layout
+Derived from git history. This is the first time the path appeared, so a rename reads as new.
+<!-- END GENERATED:provenance -->
 
-```
-site/
-  build.mjs            the whole build (route loop, islands, fonts, sitemap)
-  package.json         build/serve scripts; pimas-ui + fonts as deps
-  src/
-    design.ts          colour/type tokens, base CSS, <head> builder, metric sentinels
-    components/        Shell, Nav, Footer, Azulejo, icons
-    pages/             one .tsx per route (export default + `export const meta`)
-    islands/           interactive components shipped as lazy client bundles
-```
+## 3. Decisions
 
-Build output lands in `dist/` at the repo root (gitignored).
+<!-- BEGIN GENERATED:decisions -->
+| ADR | Decision | Status | Dated |
+|---|---|---|---|
+| [000](/docs/architecture/adr/ADR-000-one-monorepo.md) | One monorepo for the personal projects | Accepted | 2026-12-30 |
+<!-- END GENERATED:decisions -->
 
-## Deploy
+## Backlinks
 
-Deploys are automatic. `.github/workflows/deploy.yml` builds `site/` on every
-push to `main` and uploads `dist/` to GitHub Pages via `actions/deploy-pages`;
-the Pages source is **GitHub Actions**, not a branch. A local `npm run build` is
-a preview only - `dist/` is gitignored and nothing generated is committed. The
-same workflow can be run by hand from the Actions tab (`workflow_dispatch`).
-
-The build fetches the GitHub API for `/projects/` and `/papers/`. A failed fetch
-fails the build rather than publishing an empty page. The workflow sets
-`GH_BUILD_TOKEN` from the job's `GITHUB_TOKEN`, so the unauthenticated rate
-limit is not in play; the build reads only `GH_BUILD_TOKEN`, so a stray ambient
-token cannot break it.
+<!-- BEGIN GENERATED:backlinks -->
+- Up: this is the repository root.
+- Down: [`apps/`](/apps/README.md), [`docs/`](/docs/README.md)
+- Standard this file follows: [`docs/directory-readme-standard.md`](/docs/directory-readme-standard.md)
+<!-- END GENERATED:backlinks -->
