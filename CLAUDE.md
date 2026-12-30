@@ -96,9 +96,6 @@ depend on their address: a Pages domain, an install script, an updater. They bec
 - **A shell carries no logic of its own.** If one needs a workflow to serve its files,
   that workflow is written from here too.
 
-The site's papers list still reads the `von-neumann` repo over the GitHub API. That
-goes away in the PR that imports von-neumann; do not add another such read.
-
 ---
 
 ## Agent workflow: small slices, cheap workers, land the same day
