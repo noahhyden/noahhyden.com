@@ -32,7 +32,7 @@ jobs:
       - name: Verify the committed checksum matches the script
         run: |
           if ! sha256sum -c ataegina.sha256; then
-            echo "::error::ataegina.sha256 does not match the committed ataegina; regenerate it (see RELEASE.md) — clients would abort on a checksum mismatch"
+            echo "::error::ataegina.sha256 does not match the committed ataegina; regenerate it (see RELEASE.md) - clients would abort on a checksum mismatch"
             exit 1
           fi
 
