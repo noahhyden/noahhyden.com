@@ -4,6 +4,8 @@ import { Shell } from "../components/Shell.js";
 import { ArrowIcon } from "../components/icons.js";
 import { Band, Scrim, Eyebrow, PageTitle, SectionTitle, Card, Button } from "../components/primitives.js";
 import { ghHeaders } from "../gh.js";
+import { existsSync } from "node:fs";
+import { readdir, readFile } from "node:fs/promises";
 
 export const meta: PageMeta = {
   path: "/",
@@ -43,7 +45,9 @@ function relDate(iso: string): string {
 
 /** The live von-neumann site papers are published beside. */
 const VN_SITE = "https://vn.noahhyden.com";
-const VN_REPO = "https://github.com/noahhyden/von-neumann";
+const PAPERS_URL = "https://github.com/noahhyden/noahhyden.com/tree/main/apps/von-neumann/papers";
+/** Relative to apps/site, where the build runs. */
+const PAPERS_DIR = "../von-neumann/papers";
 
 /** The abstract is folded to this many characters; the last ten fade out. */
 const FOLD = 255;
@@ -104,50 +108,29 @@ async function getRepos(): Promise<Repo[]> {
 }
 
 async function getPapers(): Promise<Paper[]> {
-  const listRes = await fetch(
-    "https://api.github.com/repos/noahhyden/von-neumann/contents/papers",
-    { headers: ghHeaders() },
-  );
-  if (!listRes.ok) throw new Error("home: papers fetch: status " + listRes.status);
-  const entries = await listRes.json();
-  const slugs: string[] = (Array.isArray(entries) ? entries : [])
-    .filter((e) => e.type === "dir" && e.name !== "scripts" && e.name !== "node_modules")
-    .map((e) => e.name);
-
-  const papers = (
-    await Promise.all(
-      slugs.map(async (slug) => {
-        const res = await fetch(
-          `https://raw.githubusercontent.com/noahhyden/von-neumann/main/papers/${slug}/paper.json`,
-          { headers: { "User-Agent": "noahhyden.com-build" } },
-        );
-        if (res.status === 404) return null; // no paper.json in this directory
-        if (!res.ok) throw new Error(`home: paper ${slug} fetch: status ${res.status}`);
-        const p = await res.json();
-        if (!p || !p.title) return null; // scaffold-only dir, skip
-        if (p.draft) return null; // unpublished upstream; its PDF is not on the vn site
-        const paper: Paper = {
-          slug: p.slug || slug,
-          title: clean(p.title),
-          authors: (p.authors || []).map((a: Author) => ({
-            name: (a.name || "").trim(),
-            affiliation: (a.affiliation || "").trim(),
-            orcid: (a.orcid || "").trim(),
-          })),
-          abstract: clean(p.abstract || ""),
-          date: p.date || "",
-          keywords: (p.keywords || []).map((k: string) => k.trim()),
-          citeCount: Array.isArray(p.cites) ? p.cites.length : 0,
-          pdf: `${VN_SITE}/papers/${p.slug || slug}.pdf`,
-          source: `${VN_REPO}/tree/main/papers/${p.slug || slug}`,
-        };
-        return paper;
-      }),
-    )
-  ).filter((p): p is Paper => p !== null);
-
-  papers.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-  return papers;
+  const papers: Paper[] = [];
+  for (const slug of await readdir(PAPERS_DIR)) {
+    const meta = `${PAPERS_DIR}/${slug}/paper.json`;
+    if (!existsSync(meta)) continue;
+    const p = JSON.parse(await readFile(meta, "utf8"));
+    if (!p.title || p.draft) continue; // a draft's PDF is not on the vn site
+    papers.push({
+      slug,
+      title: clean(p.title),
+      authors: (p.authors || []).map((a: Author) => ({
+        name: (a.name || "").trim(),
+        affiliation: (a.affiliation || "").trim(),
+        orcid: (a.orcid || "").trim(),
+      })),
+      abstract: clean(p.abstract || ""),
+      date: p.date || "",
+      keywords: (p.keywords || []).map((k: string) => k.trim()),
+      citeCount: Array.isArray(p.cites) ? p.cites.length : 0,
+      pdf: `${VN_SITE}/papers/${slug}.pdf`,
+      source: `${PAPERS_URL}/${slug}`,
+    });
+  }
+  return papers.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
 export async function getData(): Promise<{ repos: Repo[]; papers: Paper[] }> {

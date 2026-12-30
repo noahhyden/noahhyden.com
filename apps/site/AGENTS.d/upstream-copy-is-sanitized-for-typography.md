@@ -4,4 +4,4 @@ applies_to:
 ---
 ## Upstream copy is sanitized for typography
 
-Text fetched at build time from GitHub or the von-neumann repo is third-party copy: fold em-dashes and LaTeX `--` to a plain hyphen before it renders, or an upstream edit silently breaches the repo's typography rule.
+Repo descriptions from GitHub and paper metadata from `apps/von-neumann` are not written for this site: fold em-dashes and LaTeX `--` to a plain hyphen before it renders, or an edit there silently breaches the repo's typography rule.
