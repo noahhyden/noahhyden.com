@@ -1,0 +1,88 @@
+name: PR guards
+
+# The single required check: every guard step needs an `id` and `continue-on-error`, the last step fails once.
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-guards-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  guards:
+    name: PR guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+
+      - name: AGENTS.d rule length
+        id: rule_length
+        continue-on-error: true
+        run: python3 .github/scripts/check_agents_rule_length.py
+
+      - name: AGENTS.d rule numbering and placement
+        id: rule_numbering
+        continue-on-error: true
+        run: python3 .github/scripts/check_agents_rule_numbering.py
+
+      - name: One-line comments
+        id: comments
+        continue-on-error: true
+        run: python3 .github/scripts/check_one_line_comments.py
+
+      - name: Emoji and em-dash in changed files
+        id: emoji
+        continue-on-error: true
+        env:
+          # Empty on workflow_dispatch, where the script compares against origin/main.
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: python3 .github/scripts/check_no_emoji_emdash.py --base "${BASE:-main}"
+
+      - name: AGENTS.md generates
+        id: agents_md
+        continue-on-error: true
+        run: python3 .github/scripts/gen_agents_md.py --write
+
+      - name: Guard tests
+        id: tests
+        continue-on-error: true
+        run: uv run --no-project --with pytest --with pyyaml pytest .github/scripts -q
+
+      - name: Ruff check
+        id: ruff_check
+        continue-on-error: true
+        run: uvx ruff@0.15.11 check
+
+      - name: Ruff format
+        id: ruff_format
+        continue-on-error: true
+        run: uvx ruff@0.15.11 format --check
+
+      # Must stay the last step: it is what turns the required check red.
+      - name: Aggregate guard results
+        if: always()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          steps = json.loads(os.environ["STEPS"])
+          bad = [f"{i} ({s['outcome']})" for i, s in steps.items() if s["outcome"] != "success"]
+          for b in bad:
+              print(f"::error::guard failed: {b}")
+          sys.exit(bool(bad) or os.environ["JOB_STATUS"] != "success")
+          PY

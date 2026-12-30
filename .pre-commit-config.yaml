@@ -1,0 +1,61 @@
+# Run `pre-commit install` once per clone; --no-verify bypasses, CI still gates.
+default_install_hook_types: [pre-commit, post-checkout, post-merge]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-added-large-files
+        args: [--maxkb=2000]
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check --fix
+        entry: uvx ruff@0.15.11 check --force-exclude --fix
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: uvx ruff@0.15.11 format --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: no-emoji-emdash
+        name: no emoji or em-dash
+        entry: python3 .github/scripts/check_no_emoji_emdash.py
+        language: system
+      - id: one-line-comments
+        name: explanation in code is one line
+        entry: python3 .github/scripts/check_one_line_comments.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: agents-rule-length
+        name: an AGENTS.d rule is one line of 255 chars
+        entry: python3 .github/scripts/check_agents_rule_length.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: agents-rule-numbering
+        name: AGENTS.d rule numbering and placement
+        entry: python3 .github/scripts/check_agents_rule_numbering.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: agents-md-generate
+        name: regenerate the untracked AGENTS.md tree
+        entry: python3 .github/scripts/gen_agents_md.py --write
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [post-checkout, post-merge]
