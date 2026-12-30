@@ -1,4 +1,4 @@
-name: Real bootstrap smoke
+name: erbina real bootstrap smoke
 
 # Weekly and manual only, never a PR gate: bootstraps recipes FOR REAL on runners that have the package managers.
 
@@ -16,23 +16,31 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: tools/erbina
+
 jobs:
   # macOS ships brew, so the `homebrew` method fires first and validates every brew formula name.
   macos:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Bootstrap every cli-tool recipe for real (brew)
+        env:
+          RECIPES_INPUT: ${{ github.event.inputs.recipes }}
         run: |
           set -euo pipefail
-          RECIPES="${{ github.event.inputs.recipes }}"
+          RECIPES="$RECIPES_INPUT"
           if [ -z "$RECIPES" ]; then
             RECIPES="ataegina bat bottom delta difftastic dust eza fd gh httpie hyperfine jq lazygit procs ripgrep sd tealdeer tokei uv yq zoxide"
           fi
           echo "bootstrapping: $RECIPES"
-          uv run --with fastmcp --with pyyaml --with packaging scripts/smoke_bootstrap.py $RECIPES
+          uv run --no-project --with fastmcp --with pyyaml --with packaging scripts/smoke_bootstrap.py $RECIPES
 
   # Windows ships winget: validate every package id (`winget show`), then bootstrap a stable subset for real.
   windows:
@@ -40,10 +48,13 @@ jobs:
     defaults:
       run:
         shell: pwsh
+        working-directory: tools/erbina
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Every winget id resolves
         run: |
           $ids = @(
@@ -60,37 +71,43 @@ jobs:
       - name: Bootstrap a stable subset for real (winget)
         run: |
           $env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:PATH"
-          uv run --with fastmcp --with pyyaml --with packaging scripts/smoke_bootstrap.py ripgrep jq zoxide
+          uv run --no-project --with fastmcp --with pyyaml --with packaging scripts/smoke_bootstrap.py ripgrep jq zoxide
 
   # Ubuntu has Go and cargo but no brew, so the go/cargo/pipx fallback methods fire; fast subset only.
   ubuntu-fallbacks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Ensure pipx and put tool bindirs on PATH
         run: |
           set -euo pipefail
           python3 -m pip install --user --quiet pipx || true
           { echo "$HOME/.local/bin"; echo "$HOME/go/bin"; echo "$HOME/.cargo/bin"; } >> "$GITHUB_PATH"
       - name: Bootstrap recipes for real (go / cargo / pipx)
+        env:
+          RECIPES_INPUT: ${{ github.event.inputs.recipes }}
         run: |
           set -euo pipefail
-          RECIPES="${{ github.event.inputs.recipes }}"
+          RECIPES="$RECIPES_INPUT"
           if [ -z "$RECIPES" ]; then
             RECIPES="lazygit yq httpie difftastic"
           fi
           echo "bootstrapping: $RECIPES"
-          uv run --with fastmcp --with pyyaml --with packaging scripts/smoke_bootstrap.py $RECIPES
+          uv run --no-project --with fastmcp --with pyyaml --with packaging scripts/smoke_bootstrap.py $RECIPES
 
   # Round-trip: bootstrap -> uninstall -> REINSTALL, catching managers whose teardown leaves install state behind.
   roundtrip:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Ensure pipx and put tool bindirs on PATH
         run: |
           set -euo pipefail
@@ -104,16 +121,18 @@ jobs:
           # NB: yq is deliberately excluded — ubuntu-latest ships it preinstalled at
           # root-owned /usr/bin/yq, so detect finds the system copy (install skipped)
           # and the rm uninstall hits "Permission denied" instead of testing anything.
-          uv run --with fastmcp --with pyyaml --with packaging \
+          uv run --no-project --with fastmcp --with pyyaml --with packaging \
             scripts/smoke_bootstrap.py --roundtrip httpie difftastic lazygit
 
   # Exercise gh's `webi` fallback: remove the preinstalled gh to force the curl|sh method.
   gh-webi:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Remove preinstalled gh so the webi method must run
         run: |
           set -euo pipefail
@@ -125,15 +144,17 @@ jobs:
       - name: Bootstrap gh for real (webi)
         run: |
           set -euo pipefail
-          uv run --with fastmcp --with pyyaml --with packaging scripts/smoke_bootstrap.py gh
+          uv run --no-project --with fastmcp --with pyyaml --with packaging scripts/smoke_bootstrap.py gh
 
   # MCP-server recipes: a stub `claude` records add/get, and every server package name is resolved for real.
   mcp-servers:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Install a stub `claude` (records mcp add / answers mcp get)
         run: |
           set -euo pipefail
@@ -146,7 +167,7 @@ jobs:
           export CLAUDE_STUB_STORE="$HOME/claude-stub-store"
           proj="$(mktemp -d)"
           for rid in everything fetch git memory sequentialthinking time filesystem playwright-mcp context7; do
-            uv run --with fastmcp --with pyyaml --with packaging \
+            uv run --no-project --with fastmcp --with pyyaml --with packaging \
               scripts/smoke_bootstrap.py "$rid" --scope project --project-dir "$proj"
           done
       - name: Resolve every MCP-server package for real (PyPI + npm)

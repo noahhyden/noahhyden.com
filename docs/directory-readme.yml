@@ -12,6 +12,8 @@ review_after_days: 180
 exclude:
   - path: .github
     reason: GitHub shows .github/README.md as the repository front page in place of the root README.
+  - path: tools/erbina
+    reason: Its README is the public MCP registry page, so it keeps its own shape.
 
 # Exempt by name, wherever the directory is.
 exclude_names:

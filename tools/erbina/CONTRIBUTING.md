@@ -79,16 +79,15 @@ runs use shell builtins, so they're deterministic and side-effect-free). Run it
 (and the recipe linter) before opening a PR; CI runs the same on Linux + macOS:
 
 ```sh
-uv run --with pytest --with fastmcp --with pyyaml --with packaging pytest tests/ -v
+uv run --no-project --with pytest --with fastmcp --with pyyaml --with packaging pytest tests/ -v
 uv run --script lint_recipes.py
-python3 .github/scripts/check_one_line_comments.py
-python3 .github/scripts/check_agents_rule_length.py
+make -C ../.. guards
 ```
 
 **Two tiers of validation.** The offline suite above proves the *orchestration* is
 correct but never runs a real package manager, so it can't catch a renamed brew
 formula or a dead install URL. The
-[`real-bootstrap`](.github/workflows/real-bootstrap.yml) workflow closes that gap:
+[`real-bootstrap`](../../.github/workflows/erbina-real-bootstrap.yml) workflow closes that gap:
 it bootstraps a curated subset of recipes *for real* (`scripts/smoke_bootstrap.py`)
 on runners that actually have brew / go / cargo / pipx. It runs weekly and on
 manual dispatch (never on a PR - real installs are slow and occasionally flaky),
@@ -118,12 +117,12 @@ wired in.
 
 Explanation in code is capped at **one line**. A module, class or function gets a
 one-line docstring or none, and a run of standalone `#` comments is one line -
-`check_one_line_comments.py` enforces this across `.py` and `.yaml`, and the repo
+the monorepo's `check_one_line_comments.py` enforces this across source files, and the repo
 sits at zero - there is no baseline to park a new one in. A run that genuinely
-needs a tooling pragma (`noqa`, a PEP 723 `/// script` header) is exempt, as is an
-`@mcp.tool` docstring, which is the description the model reads at call time.
+needs a tooling pragma (`noqa`, a PEP 723 `/// script` header) is exempt. A tool's
+description, which the model reads at call time, goes in `@mcp.tool(description=...)`.
 
-Anything longer belongs in a rule under [`.github/AGENTS.d/`](.github/AGENTS.d/):
+Anything longer belongs in a rule under [`AGENTS.d/`](AGENTS.d/):
 one `## heading` plus **one body line of at most 255 characters**, enforced by
 `check_agents_rule_length.py`. A rule states the trap and its consequence - the
 measurements and the rationale essay go in a doc or the PR description, not into

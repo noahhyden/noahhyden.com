@@ -1,37 +1,35 @@
-name: CI
-
-# Lint, test on Linux + macOS, 3.10 floor import check, release metadata; no build, deps via `uv --with`.
+name: erbina CI
 
 on:
-  push:
-    branches: [main]
-    tags: ["v*"]
   pull_request:
-    branches: [main]
+    paths:
+      - 'tools/erbina/**'
+      - '.github/workflows/erbina-ci.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: tools/erbina
+
 jobs:
-  # Lint: ruff (version-pinned so new rules cannot redden a green PR), byte-compile, recipe linter.
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
-      - name: ruff check
-        run: uvx ruff@0.15.20 check .
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Byte-compile the server
         run: python3 -m py_compile server.py
       - name: Lint the recipes
         run: uv run --script lint_recipes.py
-      - name: An AGENTS.d rule is one line of 255 characters
-        run: python3 .github/scripts/check_agents_rule_length.py
-      - name: Explanation in code is capped at one line
-        run: python3 .github/scripts/check_one_line_comments.py
-      - name: Self-check the comment guard
-        run: uv run --with pytest python -m pytest .github/scripts/test_check_one_line_comments.py -q
 
   # Test: pytest on Linux and macOS via an in-memory FastMCP client, read-only / dry_run paths only.
   test:
@@ -41,33 +39,34 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Run the test suite
-        run: uv run --with pytest --with fastmcp --with pyyaml --with packaging pytest tests/ -v
+        run: uv run --no-project --with pytest --with fastmcp --with pyyaml --with packaging python -m pytest tests/ -v
 
   # Floor: prove the server imports and registers its tools on the requires-python floor (3.10).
   python-floor:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Import + tool registration under Python 3.10
         run: >
-          uv run --python 3.10 --with pytest --with fastmcp --with pyyaml --with packaging
+          uv run --no-project --python 3.10 --with pytest --with fastmcp --with pyyaml --with packaging
           python -m pytest tests/test_import.py tests/test_tools.py -q
 
-  # Release verification: recipes lint clean, server.json valid, tag matches manifest version.
-  release-verify:
+  server-json:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 0  # need tags for the version<->tag check
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
+          persist-credentials: false
       - name: server.json is valid
         run: |
           python3 - <<'PY'
@@ -94,19 +93,3 @@ jobs:
               sys.exit(1)
           print("ok: server.json valid; version", d["version"])
           PY
-      - name: server.json version matches the release tag (tag builds only)
-        if: github.ref_type == 'tag'
-        env:
-          REF_NAME: ${{ github.ref_name }}
-        run: |
-          if [ ! -f server.json ]; then
-            echo "no server.json to check against tag $REF_NAME" >&2
-            exit 1
-          fi
-          ver="$(python3 -c 'import json;print(json.load(open("server.json"))["version"])')"
-          echo "manifest version: $ver ; tag: $REF_NAME"
-          if [ "$ver" != "${REF_NAME#v}" ]; then
-            echo "server.json version ($ver) does not match the release tag ($REF_NAME)" >&2
-            exit 1
-          fi
-          echo "ok: manifest version matches the release tag"

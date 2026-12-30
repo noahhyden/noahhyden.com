@@ -61,7 +61,7 @@ usage examples:
 
 Each recipe runs detect -> install -> configure -> verify and fails unless its
 report is ok. Meant for CI runners with real package managers
-(.github/workflows/real-bootstrap.yml), or locally.
+(erbina-real-bootstrap.yml), or locally.
 
 Isolation: erbina's state manifest is redirected to a temp dir, so a smoke run
 never touches ~/.erbina. Where a recipe is installed depends on the eligible

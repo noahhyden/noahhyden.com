@@ -1,4 +1,4 @@
-name: Ingest brew recipes
+name: erbina ingest brew recipes
 
 # Manual only: installs a batch of top brew formulae on macOS and uploads rows for review, never committed.
 
@@ -17,31 +17,40 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: tools/erbina
+
 jobs:
   ingest:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Pick candidate formulae (most-installed, not yet recipes)
+        env:
+          LIMIT: ${{ github.event.inputs.limit }}
+          OFFSET: ${{ github.event.inputs.offset }}
         run: |
           set -euo pipefail
           python3 scripts/brew_candidates.py \
-            --limit "${{ github.event.inputs.limit }}" \
-            --offset "${{ github.event.inputs.offset }}" | tee candidates.txt
+            --limit "$LIMIT" \
+            --offset "$OFFSET" | tee candidates.txt
           echo "picked $(wc -l < candidates.txt) candidates"
       - name: Install + probe each candidate, emit validated recipe rows
         run: |
           set -euo pipefail
           # --keep: don't uninstall (the runner is ephemeral); brew install is the slow part.
-          uv run --with fastmcp --with pyyaml --with packaging \
+          uv run --no-project --with fastmcp --with pyyaml --with packaging \
             scripts/ingest_validated.py --manager brew --keep --out rows.json $(cat candidates.txt)
           echo "=== validated rows ==="; cat rows.json
       - name: Upload validated rows for review
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: validated-recipe-rows
           path: |
-            rows.json
-            candidates.txt
+            tools/erbina/rows.json
+            tools/erbina/candidates.txt
