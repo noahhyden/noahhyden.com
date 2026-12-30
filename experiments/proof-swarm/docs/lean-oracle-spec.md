@@ -9,7 +9,7 @@ and wiring a `--mode lean` into `run.py`.
 
 ## Motivation
 
-Our current scorer (`src/scoring.py`) matches tokens against a ground-truth
+Our current scorer (`proofswarm/scoring.py`) matches tokens against a ground-truth
 string. The baseline exposed its weakness: `qwen2.5:3b` scored "4/6", but at
 least two "failures" were the scorer missing an answer the model never labeled
 with `ANSWER:`, not wrong mathematics. A substring check is not an oracle.
@@ -31,7 +31,7 @@ decides whether `lean_proof` proves the formalized statement for `problem_id`.
 **Covers:**
 - A `formal/` Lean project with one **formalized theorem statement per problem**
   (human-written and reviewed - we control formalization so it is trustworthy).
-- An oracle module (`src/lean_oracle.py`) that splices a candidate proof into
+- An oracle module (`proofswarm/lean_oracle.py`) that splices a candidate proof into
   the statement, invokes Lean via `lake`, and parses pass/fail from the kernel.
 - A new run path where the model is asked to emit a **Lean 4 tactic proof**, and
   the oracle - not the token scorer - decides correctness.
@@ -50,13 +50,14 @@ decides whether `lean_proof` proves the formalized statement for `problem_id`.
 ## Interface
 
 ```python
-# src/lean_oracle.py
+# proofswarm/lean_oracle.py
 @dataclass
 class Verdict:
     ok: bool
-    output: str          # kernel stdout/stderr, trimmed
+    output: str  # kernel stdout/stderr, trimmed
     lean_version: str
     mathlib_rev: str
+
 
 def check(problem_id: str, lean_proof: str, timeout_s: int = 60) -> Verdict: ...
 ```
@@ -130,7 +131,7 @@ alongside it, which doubles as the oracle's own self-test (below).
 1. This spec approved.
 2. `formal/` Lean project + 3 parity statements with reference proofs (decide
    Mathlib vs core first).
-3. `src/lean_oracle.py` + offline mocked tests (tests-first), 100% cov.
+3. `proofswarm/lean_oracle.py` + offline mocked tests (tests-first), 100% cov.
 4. Live: reference proofs pass; mutation: broken proofs fail.
 5. Wire a `--mode lean` (or oracle flag) into `run.py`; record versions.
 6. README/CLAUDE.md docs. Push. Then expand problem coverage.

@@ -1,14 +1,17 @@
-# proof-swarm
+<!-- noah:dir-readme v1 verified_as_of=2026-12-30 owner=@noahhyden -->
 
-An experiment: can several small, locally-run language models - working together
-as different **roles** rather than one big model - be pushed to *derive* simple
-mathematical proofs step by step, and check each other's reasoning?
+# `experiments/proof-swarm/`
 
-This repo is a learning sandbox. It is deliberately small and readable. There is
-**no framework magic** - every prompt and every message sent to a model is plain
-Python you can read and change.
+An experiment: can several small, locally-run language models, working together as different roles, derive simple mathematical proofs step by step and check each other's reasoning?
 
-## The idea
+## 1. What is here
+
+<!-- BEGIN GENERATED:inventory -->
+<!-- END GENERATED:inventory -->
+
+**What belongs here.** The experiment's code, problems, tests and formal statements. It is deliberately small and readable: every prompt sent to a model is plain Python you can read and change.
+
+### The idea
 
 The classic textbook proofs (sum of two evens, √2 is irrational, triangle angle
 sum) live inside every model's training data, so a model reciting them proves
@@ -27,13 +30,13 @@ We explore three multi-agent patterns:
 | `debate` | Two Provers argue for their approach; a **Judge** picks the sounder derivation. |
 | `vote` | Sample the same problem N times, majority-vote the final answer (self-consistency). |
 
-## Hardware note
+### Hardware note
 
 Built and tested on a CPU-only machine (16 cores, 27 GB RAM, no CUDA). Small
 models (1-3B, 4-bit) run fine here. If you have an NVIDIA/ROCm GPU, Ollama will
 use it automatically.
 
-## Setup
+### Setup
 
 ```bash
 # 1. Install Ollama (one-time; needs your confirmation for sudo)
@@ -51,7 +54,7 @@ uv sync
 uv run python run.py --problem even_plus_even --mode verify
 ```
 
-## Usage
+### Usage
 
 ```bash
 # List built-in problems
@@ -73,11 +76,11 @@ uv run python run.py --problem even_plus_even --mode vote --samples 5
 Add your own problems in `problems/problems.json`. The perturbed ones (e.g.
 `even_plus_odd`) are where memorization stops helping - that's the real test.
 
-## Formal oracle (Lean 4) - the golden tier
+### Formal oracle (Lean 4) - the golden tier
 
-The token scorer (`src/scoring.py`) is cheap but brittle. The real ground truth
+The token scorer (`proofswarm/scoring.py`) is cheap but brittle. The real ground truth
 is a proof-assistant kernel: if a proof typechecks in **Lean 4**, it is correct,
-deterministically. `src/lean_oracle.py` splices a candidate Lean proof into a
+deterministically. `proofswarm/lean_oracle.py` splices a candidate Lean proof into a
 formalized statement (`formal/ProofSwarm/`) and asks the kernel. Pinned to Lean
 `v4.32.0` + Mathlib (rev in `formal/lake-manifest.json`) for reproducibility.
 
@@ -99,7 +102,7 @@ Its decision logic is fully unit-tested offline (a fake kernel runner is
 injected), so CI stays fast and green without Lean; the live kernel check is the
 manual `make oracle-verify` gate.
 
-## Development
+### Development
 
 ```bash
 make test      # fast offline tests
@@ -109,10 +112,27 @@ make mutation  # mutation-test the pure logic
 
 See `CLAUDE.md` for the binding dev discipline and conventions.
 
-## Where this can go
+### Where this can go
 
-The orchestrator talks to models through one small interface (`src/llm.py`), so
+The orchestrator talks to models through one small interface (`proofswarm/llm.py`), so
 Ollama is swappable. The formal oracle covers the parity problems today; next is
 extending it (sqrt2 via Mathlib's `irrational_sqrt_two`, induction for
 `sum_first_n`) and asking models to emit Lean directly - the path to "reasoning
 you can actually trust."
+
+## 2. Why this exists
+
+It is a learning sandbox for comparing one model against several in different roles.
+
+<!-- BEGIN GENERATED:provenance -->
+<!-- END GENERATED:provenance -->
+
+## 3. Decisions
+
+<!-- BEGIN GENERATED:decisions -->
+<!-- END GENERATED:decisions -->
+
+## Backlinks
+
+<!-- BEGIN GENERATED:backlinks -->
+<!-- END GENERATED:backlinks -->
