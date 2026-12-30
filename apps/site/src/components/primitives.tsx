@@ -107,16 +107,3 @@ export function Button(props: {
     <a href={props.href} className="btn" style={style}>{props.children}</a>
   );
 }
-
-export function BuildFetchError(props: { title: string; body: string; href: string; cta: string }) {
-  return (
-    <Card tone="surface" outline={false} lift={false} pad="lg" style="display:flex; gap:14px; align-items:flex-start;">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--falu)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:1px;"><circle cx="12" cy="12" r="9" /><line x1="12" y1="8" x2="12" y2="13" /><line x1="12" y1="16" x2="12" y2="16.5" /></svg>
-      <div>
-        <div style="font-family:var(--serif); font-weight:600; font-size:var(--t-md); margin-bottom:6px;">{props.title}</div>
-        <p style="font-family:var(--sans); font-size:var(--t-xs); line-height:1.55; color:var(--granite); margin:0 0 14px;">{props.body}</p>
-        <Button href={props.href} external accent="falu">{props.cta} &rarr;</Button>
-      </div>
-    </Card>
-  );
-}
