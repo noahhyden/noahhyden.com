@@ -45,7 +45,7 @@ Routes are the `ROUTES` table in `build.mjs`; `sitemap.xml` falls out of it. Eac
 
 | Route | Page source |
 | --- | --- |
-| `/` | `src/pages/index.tsx` (repositories and papers pulled from the GitHub API at build time) |
+| `/` | `src/pages/index.tsx` (at build time: repositories from the GitHub API, papers from `apps/von-neumann/papers/`) |
 | `/pimas/` | `src/pages/pimas.tsx` |
 | `/von-neumann/` | `src/pages/von-neumann.tsx` |
 | `/erbina/` | `src/pages/erbina.tsx` |

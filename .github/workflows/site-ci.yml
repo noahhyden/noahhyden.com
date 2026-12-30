@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'apps/site/**'
+      - 'apps/von-neumann/papers/*/paper.json'
       - '.github/workflows/site-ci.yml'
 
 concurrency:
