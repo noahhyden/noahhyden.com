@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "launch-economics"
+version = "0.1.0"
+description = "The economics of not launching mass: launch cost, the rocket-equation Δv penalty, and the launch-mass leverage of a self-replicating seed"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.6",
+    "closure-sim",
+    "vn-core",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+# Sibling modules in this monorepo, consumed through their public APIs.
+[tool.uv.sources]
+closure-sim = { path = "../closure-sim", editable = true }
+vn-core = { path = "../core", editable = true }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
