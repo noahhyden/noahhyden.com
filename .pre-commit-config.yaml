@@ -59,3 +59,15 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [post-checkout, post-merge]
+      - id: von-neumann-modules-readme
+        name: von-neumann modules README tables
+        entry: python3 apps/von-neumann/scripts/gen_modules_readme.py --write
+        language: system
+        files: ^apps/von-neumann/modules/
+        pass_filenames: false
+      - id: von-neumann-constants
+        name: von-neumann generated constants
+        entry: python3 apps/von-neumann/scripts/gen_constants.py --write
+        language: system
+        files: ^apps/von-neumann/(modules/core/src/vn_core/constants\.(toml|py)|frontend/src/constants\.ts)$
+        pass_filenames: false
