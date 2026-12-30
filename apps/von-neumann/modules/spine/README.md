@@ -54,11 +54,11 @@ margin, the one-clock audit, the ensemble tax) are implemented under `experiment
 ```python
 from spine import SpineScenario, run_spine, measure_dwell_tax, derive_settle_time_years
 
-sc = SpineScenario.default()                 # the shared, sourced lunar-regolith factory
-result = run_spine(sc)                        # all three scales, one factory
-print(result.verdict)                         # plain-language cross-scale summary
+sc = SpineScenario.default()  # the shared, sourced lunar-regolith factory
+result = run_spine(sc)  # all three scales, one factory
+print(result.verdict)  # plain-language cross-scale summary
 
-tax = measure_dwell_tax(                       # direct A/B of the dwell's galactic cost
+tax = measure_dwell_tax(  # direct A/B of the dwell's galactic cost
     SpineScenario.default(policy="slingshot_nearest")
 )
 ```
