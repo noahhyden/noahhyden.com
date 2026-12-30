@@ -1,8 +1,7 @@
 name = "proofswarm"
 defaultTargets = ["ProofSwarm"]
 
-# Pinned for reproducibility (see docs/lean-oracle-spec.md). The Lean toolchain
-# in lean-toolchain must match this Mathlib tag.
+# Pinned for reproducibility; the toolchain in lean-toolchain must match this Mathlib tag.
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

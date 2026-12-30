@@ -1,13 +1,7 @@
-"""Offline tests for the model wrapper, with a fake Ollama client injected.
-
-Covers both the streaming and buffered branches of Agent.ask, memory, and the
-available_models success/failure paths - without a running Ollama server.
-"""
+"""Offline tests for the model wrapper, with a fake Ollama client."""
 
 import sys
 from pathlib import Path
-
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 

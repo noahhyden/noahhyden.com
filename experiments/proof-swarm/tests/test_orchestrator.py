@@ -1,8 +1,4 @@
-"""Offline tests for the multi-agent patterns, driven by fake agents.
-
-No model is called: a FakeAgent returns scripted replies, so every branch of
-single/verify/debate/vote/planted is exercised deterministically.
-"""
+"""Offline tests for the multi-agent patterns, driven by fake agents."""
 
 import sys
 from pathlib import Path
@@ -134,8 +130,7 @@ def test_vote_sends_the_problem_each_sample():
 
 
 def test_vote_derives_ascending_seeds_from_base():
-    # Determinism contract: sample i uses base_seed + i (not - i), so the whole
-    # vote replays from one seed. Kills the base_seed +/- i mutant.
+    # Sample i uses base_seed + i, never minus; kills that mutant.
     prover = FakeAgent("Prover", ["a ANSWER: odd", "b ANSWER: odd", "c ANSWER: odd"])
     prover.seed = 100
     orch.vote(PROBLEM, prover, samples=3)

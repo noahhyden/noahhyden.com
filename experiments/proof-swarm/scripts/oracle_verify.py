@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Live verification + mutation red-team of the Lean oracle.
-
-Requires the Lean toolchain and a built formal/ project (see README). CI cannot
-run this (no toolchain), so it is a manual gate: `make oracle-verify`.
-
-- live verification: each reference proof must be ACCEPTED by the real kernel.
-- mutation red-team: a broken proof and a `sorry` must be REJECTED. An oracle
-  that accepts a broken proof is worse than useless.
-"""
+"""Manual gate (`make oracle-verify`): the real kernel accepts references and rejects broken proofs."""
 
 from __future__ import annotations
 

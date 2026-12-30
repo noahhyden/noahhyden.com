@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""Establish a baseline: one model, one attempt, every problem.
-
-This is the control we measure everything else against. Before asking whether
-`verify`/`debate`/`vote` help, we need to know how the raw model does alone.
-Uses the single configured model (config.MODELS) in `single` mode, scores each
-result against ground truth, and prints a summary table. Each attempt is also
-saved to runs/ like any other run.
-
-    uv run python baseline.py            # all problems
-    uv run python baseline.py --stream   # watch each derivation live
-"""
+"""Baseline: one model, one attempt, every problem. Run with `uv run python baseline.py [--stream]`."""
 
 from __future__ import annotations
 
@@ -20,7 +10,6 @@ from types import SimpleNamespace
 from proofswarm import config
 from proofswarm import orchestrator as orch
 from proofswarm.llm import Agent
-
 from run import build_scored, check_models_present, load_problems, save_run
 
 
@@ -37,8 +26,14 @@ def main() -> None:
     rows = []
     for key, problem in problems.items():
         # Fresh agent per problem so nothing carries over between them.
-        prover = Agent("Prover", model, orch.PROVER_SYSTEM,
-                       config.TEMPERATURES["prover"], seed=config.SEED, stream=args.stream)
+        prover = Agent(
+            "Prover",
+            model,
+            orch.PROVER_SYSTEM,
+            config.TEMPERATURES["prover"],
+            seed=config.SEED,
+            stream=args.stream,
+        )
         start = time.monotonic()
         result = orch.single(problem, prover)
         elapsed = time.monotonic() - start

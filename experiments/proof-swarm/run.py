@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-"""proof-swarm CLI.
-
-Run several small local models as different roles and make them derive (and
-check) simple proofs. Output streams live by default, so you watch each model
-reason in real time; pass --no-stream to buffer instead.
-
-Examples:
-    uv run python run.py --list
-    uv run python run.py --problem even_plus_even --mode single
-    uv run python run.py --problem even_plus_odd  --mode verify --rounds 2
-    uv run python run.py --problem sqrt2_irrational --mode debate
-    uv run python run.py --problem even_plus_even --mode vote --samples 5
-    uv run python run.py --problem even_plus_odd  --mode planted --samples 5
-"""
+"""proof-swarm CLI: run local models in different roles on simple proofs (see README.md)."""
 
 from __future__ import annotations
 
@@ -38,11 +25,7 @@ def load_problems() -> dict:
 
 
 def build_scored(problem: dict, result) -> dict | None:
-    """Turn a run's result into a comparable score record.
-
-    Two shapes: `planted` returns a dict of catch-rate metrics; every other
-    mode returns proof text scored against the problem's ground-truth answer.
-    """
+    """Score record: catch rate for `planted`, answer match otherwise, None without an answer."""
     if isinstance(result, dict):  # planted mode
         return {
             "metric": "catch_rate",
@@ -85,11 +68,14 @@ def save_run(problem_key: str, problem: dict, args, result, scored, elapsed: flo
 
 def build_agents(stream: bool = True):
     m, t, s = config.MODELS, config.TEMPERATURES, config.SEED
-    # Each role gets its own seed so same-model agents don't produce identical
-    # token streams; the whole set is still reproducible from config.SEED.
+    # Per-role seed offsets keep same-model agents distinct and still reproducible.
     prover = Agent("Prover", m["prover"], orch.PROVER_SYSTEM, t["prover"], seed=s, stream=stream)
-    critic = Agent("Critic", m["critic"], orch.CRITIC_SYSTEM, t["critic"], seed=s + 1, stream=stream)
-    prover_b = Agent("Prover-B", m["critic"], orch.PROVER_SYSTEM, t["prover_b"], seed=s + 2, stream=stream)
+    critic = Agent(
+        "Critic", m["critic"], orch.CRITIC_SYSTEM, t["critic"], seed=s + 1, stream=stream
+    )
+    prover_b = Agent(
+        "Prover-B", m["critic"], orch.PROVER_SYSTEM, t["prover_b"], seed=s + 2, stream=stream
+    )
     judge = Agent("Judge", m["judge"], orch.JUDGE_SYSTEM, t["judge"], seed=s + 3, stream=stream)
     return prover, critic, prover_b, judge
 
@@ -119,7 +105,9 @@ def main() -> None:
     )
     ap.add_argument("--rounds", type=int, default=2, help="verify: revision rounds")
     ap.add_argument("--samples", type=int, default=5, help="vote/planted: samples")
-    ap.add_argument("--no-stream", action="store_true", help="buffer output instead of streaming live")
+    ap.add_argument(
+        "--no-stream", action="store_true", help="buffer output instead of streaming live"
+    )
     ap.add_argument("--list", action="store_true", help="list problems and exit")
     args = ap.parse_args()
 
@@ -169,8 +157,10 @@ def main() -> None:
 
     if scored is not None:
         if scored.get("metric") == "catch_rate":
-            print(f"\n[catch rate: {scored['caught']}/{scored['samples']} "
-                  f"({scored['catch_rate']:.0%})  -> {'CAUGHT' if scored['correct'] else 'MISSED'}]")
+            print(
+                f"\n[catch rate: {scored['caught']}/{scored['samples']} "
+                f"({scored['catch_rate']:.0%})  -> {'CAUGHT' if scored['correct'] else 'MISSED'}]"
+            )
         else:
             mark = "CORRECT" if scored["correct"] else "INCORRECT"
             print(f"\n[score: {mark}  expected '{scored['expected']}', got '{scored['got']}']")

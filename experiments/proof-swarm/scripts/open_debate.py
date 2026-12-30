@@ -1,28 +1,5 @@
 #!/usr/bin/env python3
-"""Debate -> synthesize -> pass through all agents -> debate -> finish.
-
-A staged pipeline over the paper's answerless open questions (imported from
-open_questions.py). There is no ground truth, so nothing is scored; the output
-is the reasoning trail and the closing position each stage commits to.
-
-Concurrency: several qwen workers run at once (a thread pool over the single
-external Ollama daemon on 11434, which serves parallel requests via its own
-model runners). We do NOT hand-spawn Ollama servers on new ports - that would
-be repo-owned tracked processes and would have to go through ataegina. These
-are just concurrent client requests to the shared daemon.
-
-    uv run python scripts/open_debate.py                 # 3 workers
-    uv run python scripts/open_debate.py --workers 2
-
-Stages:
-  1. DEBATE   - for each open question, two arguers take positions, a judge
-                picks the more defensible one. (3 questions run concurrently.)
-  2. SYNTHESIS- the three winning positions are assembled into one synthesis,
-                then run once through all three roles at once (proposer sharpens
-                it, critic attacks it, judge weighs it).
-  3. FINAL    - one closing debate on whether the synthesis stays within the
-                evidence or overreaches; the judge issues the final ruling.
-"""
+"""Debate, synthesize, then a final debate over the open questions; nothing is scored."""
 
 from __future__ import annotations
 
@@ -31,10 +8,10 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
+from open_questions import OPEN_QUESTIONS
+
 from proofswarm import config
 from proofswarm.llm import Agent
-
-from open_questions import OPEN_QUESTIONS
 from run import save_run
 
 MODEL = config.MODELS["prover"]
@@ -72,10 +49,7 @@ CRITIC_SYSTEM = (
     "to fix."
 )
 
-# The three analytical laws derived earlier, stated as established results. When
-# injected (--laws, default on) this preamble is prepended to every reasoning
-# prompt so the agents can tie the open questions back to the v/c ceiling - the
-# link they conspicuously failed to make when reasoning without it.
+# Established analytical laws, prepended to every reasoning prompt unless --no-laws.
 LAWS_CONTEXT = (
     "Established analytical results from the same paper (derived and confirmed in "
     "simulation) that you may use in your reasoning:\n"
@@ -103,16 +77,20 @@ def _with_laws(message: str, laws: str) -> str:
     return f"{laws}{message}" if laws else message
 
 
-def debate_open(key: str, question: str, q_index: int,
-                temp_low: float, temp_high: float, laws: str) -> dict:
-    """Two arguers take positions; a judge picks the more defensible. Sequential
-    within one debate; whole debates run concurrently across questions. The two
-    arguers sit at opposite ends of the temperature spread so they explore
-    genuinely different positions rather than collapsing to one hedge."""
+def debate_open(
+    key: str, question: str, q_index: int, temp_low: float, temp_high: float, laws: str
+) -> dict:
+    """Two arguers at opposite temperatures take positions; a judge picks the more defensible."""
     off = q_index * 10  # keep each question's seeds distinct but reproducible
-    arguer_a = Agent("Arguer-A", MODEL, ARGUER_SYSTEM, temperature=temp_low, seed=SEED + off, stream=False)
-    arguer_b = Agent("Arguer-B", MODEL, ARGUER_SYSTEM, temperature=temp_high, seed=SEED + off + 2, stream=False)
-    judge = Agent("Judge", MODEL, OPEN_JUDGE_SYSTEM, temperature=0.2, seed=SEED + off + 3, stream=False)
+    arguer_a = Agent(
+        "Arguer-A", MODEL, ARGUER_SYSTEM, temperature=temp_low, seed=SEED + off, stream=False
+    )
+    arguer_b = Agent(
+        "Arguer-B", MODEL, ARGUER_SYSTEM, temperature=temp_high, seed=SEED + off + 2, stream=False
+    )
+    judge = Agent(
+        "Judge", MODEL, OPEN_JUDGE_SYSTEM, temperature=0.2, seed=SEED + off + 3, stream=False
+    )
 
     prompt = _with_laws(question, laws)
     pos_a = _run(arguer_a, prompt)
@@ -123,9 +101,17 @@ def debate_open(key: str, question: str, q_index: int,
     )
     up = ruling.upper()
     winner = "A" if "WINNER: A" in up else "B" if "WINNER: B" in up else "NEITHER"
-    chosen = pos_a if winner == "A" else pos_b if winner == "B" else "(judge found neither adequate)"
-    return {"key": key, "position_a": pos_a, "position_b": pos_b,
-            "ruling": ruling, "winner": winner, "chosen": chosen}
+    chosen = (
+        pos_a if winner == "A" else pos_b if winner == "B" else "(judge found neither adequate)"
+    )
+    return {
+        "key": key,
+        "position_a": pos_a,
+        "position_b": pos_b,
+        "ruling": ruling,
+        "winner": winner,
+        "chosen": chosen,
+    }
 
 
 def concurrently(fn, jobs: list, workers: int) -> list:
@@ -136,8 +122,10 @@ def concurrently(fn, jobs: list, workers: int) -> list:
 
 def build_synthesis(debates: list[dict]) -> str:
     """Assemble the three winning positions into one synthesis document."""
-    parts = ["Synthesis of debated positions on three open questions from the "
-             "light-delay swarm paper (no ground truth exists for any of them):\n"]
+    parts = [
+        "Synthesis of debated positions on three open questions from the "
+        "light-delay swarm paper (no ground truth exists for any of them):\n"
+    ]
     for d in debates:
         parts.append(f"[{d['key']}]  (judge chose position {d['winner']})\n{d['chosen'].strip()}\n")
     return "\n".join(parts)
@@ -146,23 +134,30 @@ def build_synthesis(debates: list[dict]) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Debate -> synthesize -> all-agents -> debate.")
     ap.add_argument("--workers", type=int, default=3, help="concurrent qwen workers")
-    ap.add_argument("--no-laws", action="store_true",
-                    help="do NOT inject the derived analytical laws (v/c ceiling etc.)")
+    ap.add_argument(
+        "--no-laws",
+        action="store_true",
+        help="do NOT inject the derived analytical laws (v/c ceiling etc.)",
+    )
     ap.add_argument("--temp-low", type=float, default=0.2, help="low-temperature arguer")
     ap.add_argument("--temp-high", type=float, default=1.2, help="high-temperature arguer")
     args = ap.parse_args()
 
     laws = "" if args.no_laws else LAWS_CONTEXT
-    print(f"Pipeline: model={MODEL}  seed={SEED}  workers={args.workers}  "
-          f"laws_injected={not args.no_laws}  temps=({args.temp_low}, {args.temp_high})\n")
+    print(
+        f"Pipeline: model={MODEL}  seed={SEED}  workers={args.workers}  "
+        f"laws_injected={not args.no_laws}  temps=({args.temp_low}, {args.temp_high})\n"
+    )
     overall_start = time.monotonic()
 
     # --- Stage 1: DEBATE each open question, concurrently ----------------------
     print("=" * 70)
     print("STAGE 1 - DEBATE (concurrent across questions)")
     print("=" * 70)
-    jobs = [(k, q, i, args.temp_low, args.temp_high, laws)
-            for i, (k, q) in enumerate(OPEN_QUESTIONS.items())]
+    jobs = [
+        (k, q, i, args.temp_low, args.temp_high, laws)
+        for i, (k, q) in enumerate(OPEN_QUESTIONS.items())
+    ]
     t = time.monotonic()
     debates = concurrently(debate_open, jobs, args.workers)
     print(f"[stage 1 done in {time.monotonic() - t:.0f}s]\n")
@@ -184,11 +179,26 @@ def main() -> None:
     passes = concurrently(
         _run,
         [
-            (proposer, _with_laws(f"Synthesis:\n{synthesis}\n\nWrite the tightest defensible combined conclusion.", laws)),
-            (critic, _with_laws(f"Synthesis:\n{synthesis}\n\nName its weakest and most overreaching claims.", laws)),
-            (judge, f"Synthesis to assess for overreach vs. evidence:\n{synthesis}\n\n"
-                    "Position A = 'the synthesis stays within the evidence'. "
-                    "Position B = 'the synthesis overreaches'. Rule which is more defensible."),
+            (
+                proposer,
+                _with_laws(
+                    f"Synthesis:\n{synthesis}\n\nWrite the tightest defensible combined conclusion.",
+                    laws,
+                ),
+            ),
+            (
+                critic,
+                _with_laws(
+                    f"Synthesis:\n{synthesis}\n\nName its weakest and most overreaching claims.",
+                    laws,
+                ),
+            ),
+            (
+                judge,
+                f"Synthesis to assess for overreach vs. evidence:\n{synthesis}\n\n"
+                "Position A = 'the synthesis stays within the evidence'. "
+                "Position B = 'the synthesis overreaches'. Rule which is more defensible.",
+            ),
         ],
         args.workers,
     )
@@ -200,14 +210,35 @@ def main() -> None:
     print("\n" + "=" * 70)
     print("STAGE 3 - FINAL DEBATE (proposer's conclusion vs. critic's overreach)")
     print("=" * 70)
-    final_a = Agent("Final-A", MODEL, ARGUER_SYSTEM, temperature=args.temp_low, seed=SEED + 100, stream=False)
-    final_b = Agent("Final-B", MODEL, ARGUER_SYSTEM, temperature=args.temp_high, seed=SEED + 102, stream=False)
-    final_judge = Agent("Final-Judge", MODEL, OPEN_JUDGE_SYSTEM, temperature=0.2, seed=SEED + 103, stream=False)
+    final_a = Agent(
+        "Final-A", MODEL, ARGUER_SYSTEM, temperature=args.temp_low, seed=SEED + 100, stream=False
+    )
+    final_b = Agent(
+        "Final-B", MODEL, ARGUER_SYSTEM, temperature=args.temp_high, seed=SEED + 102, stream=False
+    )
+    final_judge = Agent(
+        "Final-Judge", MODEL, OPEN_JUDGE_SYSTEM, temperature=0.2, seed=SEED + 103, stream=False
+    )
 
-    thesis = (f"Proposed combined conclusion:\n{proposer_out.strip()}\n\n"
-              f"Critic's objection:\n{critic_out.strip()}")
-    fa = _run(final_a, _with_laws(thesis + "\n\nArgue that the combined conclusion is well-supported and should stand.", laws))
-    fb = _run(final_b, _with_laws(thesis + "\n\nArgue that it overreaches beyond the measured evidence and must be narrowed.", laws))
+    thesis = (
+        f"Proposed combined conclusion:\n{proposer_out.strip()}\n\n"
+        f"Critic's objection:\n{critic_out.strip()}"
+    )
+    fa = _run(
+        final_a,
+        _with_laws(
+            thesis + "\n\nArgue that the combined conclusion is well-supported and should stand.",
+            laws,
+        ),
+    )
+    fb = _run(
+        final_b,
+        _with_laws(
+            thesis
+            + "\n\nArgue that it overreaches beyond the measured evidence and must be narrowed.",
+            laws,
+        ),
+    )
     final_ruling = _run(
         final_judge,
         f"The question: does the combined conclusion stand as-is, or must it be narrowed?\n\n"
@@ -230,8 +261,10 @@ def main() -> None:
         "final_b": fb,
         "final_ruling": final_ruling,
     }
-    problem = {"statement": "Debate+synthesis pipeline over the paper's open questions",
-               "note": "answerless pipeline, no ground truth"}
+    problem = {
+        "statement": "Debate+synthesis pipeline over the paper's open questions",
+        "note": "answerless pipeline, no ground truth",
+    }
     run_args = SimpleNamespace(mode="open_debate", rounds=1, samples=len(OPEN_QUESTIONS))
     save_run("open_debate_pipeline", problem, run_args, result, None, elapsed)
     print(f"\n########## PIPELINE COMPLETE ({elapsed:.0f}s) ##########")

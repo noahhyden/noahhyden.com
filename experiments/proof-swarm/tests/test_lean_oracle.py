@@ -1,9 +1,4 @@
-"""Tests for the Lean formal oracle - written before the implementation.
-
-These are offline: the real `lake env lean` subprocess is injected as a `runner`
-so every branch of the oracle's logic is exercised without a Lean toolchain.
-The real runner is the one uncovered seam (marked pragma in the module).
-"""
+"""Offline tests for the Lean oracle, with the subprocess runner injected."""
 
 import json
 import sys
@@ -77,8 +72,7 @@ def test_rejects_sorry_warning_in_kernel_output():
 
 
 def test_rejects_error_in_output_even_when_exit_zero():
-    # Some Lean diagnostics report an error without a nonzero exit; the word
-    # 'error' in output must still fail. Kills the "error" string mutant.
+    # 'error' in the output must fail even on exit 0; kills the "error" string mutant.
     def runner(_s, _t):
         return (0, "foo.lean:1:0: error: type mismatch")
 

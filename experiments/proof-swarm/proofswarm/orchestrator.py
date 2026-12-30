@@ -1,13 +1,4 @@
-"""The multi-agent reasoning patterns.
-
-Each pattern function takes a `problem` dict (see problems/problems.json) and
-returns its final artifact. The point of this file is to be *read*: every
-pattern is a short, explicit choreography of who says what to whom.
-
-Output goes through `_say`, which prints a `[Role] label:` header and then the
-reply. When an agent streams (the default), the reply is printed live as the
-model generates it, so you watch the reasoning happen in real time.
-"""
+"""The multi-agent reasoning patterns: who says what to whom."""
 
 from __future__ import annotations
 
@@ -62,6 +53,7 @@ def _caught_bug(verdict: str) -> bool:
 
 
 # --- Patterns ------------------------------------------------------------------
+
 
 def single(problem: dict, prover: Agent) -> str:
     """Baseline: one model, one attempt."""
@@ -128,8 +120,7 @@ def vote(problem: dict, prover: Agent, samples: int = 5) -> str:
     base_seed = prover.seed
     answers, proofs = [], []
     for i in range(samples):
-        # Derive each sample's seed from the base (base_seed + i), never from
-        # the mutated field, so the whole vote is reproducible from one seed.
+        # Derive each seed from the base, never the mutated field, so a vote replays from one seed.
         prover.seed = base_seed + i
         proof = _say(prover, f"sample {i + 1}", _problem_prompt(problem))
         proofs.append(proof)
@@ -142,15 +133,7 @@ def vote(problem: dict, prover: Agent, samples: int = 5) -> str:
 
 
 def planted(problem: dict, critic: Agent, samples: int = 5) -> dict:
-    """Feed the critic a known-flawed proof and measure how often it catches it.
-
-    This is the real test of whether a critic verifies or just rubber-stamps:
-    the proof has a deliberate error (`problem['flawed_proof']` / `['bug']`), so
-    the *correct* behavior is VERDICT: NEEDS WORK. We run the critic `samples`
-    times with varied seeds and report the catch rate. Auto-detection only sees
-    the verdict; read the transcript to confirm it caught THIS bug, not just
-    nitpicked style.
-    """
+    """Measure how often the critic catches a known-flawed proof; only the verdict is auto-detected."""
     flawed = problem["flawed_proof"]
     bug = problem["bug"]
     print(f"\n[planted bug] {bug}")

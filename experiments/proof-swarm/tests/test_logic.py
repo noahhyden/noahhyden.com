@@ -1,8 +1,4 @@
-"""Offline tests for the pure logic - no model or Ollama needed.
-
-Run:  uv run pytest -q
-  or: uv run python tests/test_logic.py
-"""
+"""Offline tests for the pure logic; no model or Ollama needed."""
 
 import json
 import sys
@@ -47,8 +43,7 @@ def test_caught_bug_detects_verdict():
 
 
 def test_planted_problems_are_well_formed():
-    # Any problem that offers a planted bug must carry both a flawed proof and
-    # a description of the bug, or planted mode has nothing to score.
+    # A planted bug needs both a flawed proof and a bug description.
     problems_path = Path(__file__).resolve().parent.parent / "problems" / "problems.json"
     if not problems_path.exists():
         import pytest

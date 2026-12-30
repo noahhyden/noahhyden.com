@@ -1,14 +1,4 @@
-"""Score a proof attempt against a problem's ground-truth answer.
-
-This is intentionally simple and transparent: it normalizes text and checks
-whether the known answer's key tokens appear in the model's stated ANSWER line.
-It does NOT judge whether the *proof* is rigorous - only whether the final
-claim matches. (Judging rigor is what the `verify`/`debate` modes explore.)
-
-Why it exists: an experiment repo without ground truth accumulates runs you can
-never score. Capturing correctness at run time is cheap; reconstructing it later
-means re-running everything.
-"""
+"""Score the stated answer against ground truth; does not judge whether the proof is rigorous."""
 
 from __future__ import annotations
 
@@ -26,12 +16,7 @@ def extract_answer(text: str) -> str:
 
 
 def score(proof_text: str, expected_answer: str) -> dict:
-    """Return {correct, expected, got} for a single proof attempt.
-
-    `expected_answer` is a short phrase whose tokens must all appear in the
-    model's stated answer (order-independent). Keep expected answers terse so
-    this stays robust to phrasing differences.
-    """
+    """Return {correct, expected, got}; every token of `expected_answer` must appear in the answer."""
     got = extract_answer(proof_text)
     got_norm = set(_normalize(got).split())
     expected_tokens = [t for t in _normalize(expected_answer).split() if t]

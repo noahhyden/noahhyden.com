@@ -1,38 +1,18 @@
 #!/usr/bin/env python3
-"""Manual experiment: pose the paper's NON-analytic findings as open questions.
-
-The analytic laws (Lambda = v/c, tax = v/c) have clean derivations and a known
-answer. This script does the opposite: it takes the empirical, simulation-only
-results from the light-delay swarm paper - the ones the paper deliberately does
-*not* extrapolate - and asks the swarm to reason about them anyway. There is no
-ground truth here, so nothing is scored (build_scored returns None without an
-"answer" key). The point is to *synthesize what the models say*, and to see how
-much they agree with each other, not whether they are right.
-
-These questions are kept OUT of problems/problems.json on purpose: that suite is
-the scoreable one, and CLAUDE.md binds every entry there to a ground-truth
-answer. This is a live-model experiment, seeded and written to runs/ like any
-other, but answerless by design.
-
-    uv run python scripts/open_questions.py            # sample, buffered
-    uv run python scripts/open_questions.py --stream   # watch each sample live
-"""
+"""Pose the paper's simulation-only findings to the models as open questions; nothing is scored."""
 
 from __future__ import annotations
 
 import argparse
 import time
-from collections import Counter
 from types import SimpleNamespace
 
 from proofswarm import config
 from proofswarm.llm import Agent
 from proofswarm.scoring import extract_answer
-
 from run import save_run
 
-# An open-question framing, NOT the prover's "prove this" framing. We want a
-# reasoned position with an explicit committed answer, so votes are comparable.
+# Open-question framing with a committed ANSWER line, so samples are comparable.
 OPEN_SYSTEM = (
     "You are a thoughtful researcher reasoning about a simulation result whose "
     "true answer is unknown. You will be given what a study measured and an open "
@@ -42,8 +22,7 @@ OPEN_SYSTEM = (
     "your best single-sentence answer to the open question."
 )
 
-# Faithful paraphrases of the paper's simulated findings, each ending in a
-# question the paper explicitly leaves open.
+# Paraphrases of the paper's simulated findings, each ending in a question it leaves open.
 OPEN_QUESTIONS = {
     "galactic_extrapolation": (
         "A simulation measured a 'coordination tax' (extra wasted probe journeys "
@@ -92,8 +71,10 @@ def main() -> None:
     ap.add_argument("--stream", action="store_true", help="stream each sample live")
     args = ap.parse_args()
 
-    print(f"Open-question synthesis: model={config.MODELS['prover']}  "
-          f"seed={config.SEED}  samples={args.samples}\n")
+    print(
+        f"Open-question synthesis: model={config.MODELS['prover']}  "
+        f"seed={config.SEED}  samples={args.samples}\n"
+    )
 
     for key, question in OPEN_QUESTIONS.items():
         print("=" * 70)
@@ -101,15 +82,19 @@ def main() -> None:
         print("=" * 70)
         print(question)
 
-        # Self-consistency style: sample the same question several times with
-        # per-sample seeds derived from the base, at raised temperature for
-        # diversity, and collect the committed ANSWER lines.
+        # Per-sample seeds derived from the base, at raised temperature for diversity.
         base_seed = config.SEED
         answers, samples = [], []
         start = time.monotonic()
         for i in range(args.samples):
-            agent = Agent("Researcher", config.MODELS["prover"], OPEN_SYSTEM,
-                          temperature=0.8, seed=base_seed + i, stream=args.stream)
+            agent = Agent(
+                "Researcher",
+                config.MODELS["prover"],
+                OPEN_SYSTEM,
+                temperature=0.8,
+                seed=base_seed + i,
+                stream=args.stream,
+            )
             print(f"\n[sample {i + 1}]")
             reply = agent.ask(question)
             if not args.stream:
@@ -123,16 +108,13 @@ def main() -> None:
         for i, a in enumerate(answers):
             print(f"  [{i + 1}] {a}")
 
-        # There is no correct answer, so we do not vote a winner; we record the
-        # spread. Identical strings are rare for open prose, so this mostly
-        # reports "how many distinct positions did the model take".
+        # No correct answer exists, so record the spread instead of voting a winner.
         distinct = len(set(answers))
         print(f"\n[{distinct} distinct answer(s) across {args.samples} samples]")
 
         problem = {"statement": question, "note": "open question, no ground truth"}
         run_args = SimpleNamespace(mode="open", rounds=0, samples=args.samples)
-        result = {"open_question": key, "samples": samples,
-                  "distinct_answers": distinct}
+        result = {"open_question": key, "samples": samples, "distinct_answers": distinct}
         save_run(key, problem, run_args, result, None, elapsed)
 
     print("\n########## OPEN-QUESTION SYNTHESIS COMPLETE ##########")

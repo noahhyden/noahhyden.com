@@ -1,10 +1,4 @@
-"""Thin wrapper around a local Ollama model.
-
-Every model in proof-swarm is an `Agent`: a name, a model id, and a system
-prompt describing its role. Talking to a model is just `agent.ask(...)`.
-Nothing is hidden - read this file and you've read the whole interface. This is
-also the seam to swap Ollama for another backend later: change only this file.
-"""
+"""Thin wrapper around a local Ollama model; the only seam to swap backends."""
 
 from __future__ import annotations
 
@@ -32,13 +26,7 @@ class Agent:
     transcript: list[dict] = field(default_factory=list)
 
     def ask(self, user_message: str, remember: bool = False) -> str:
-        """Send a message, return the reply text.
-
-        If `self.stream` is True the reply is printed to stdout token-by-token
-        as it is generated (real-time view). If `remember` is True the exchange
-        is appended to this agent's transcript so follow-up calls continue the
-        conversation.
-        """
+        """Send a message and return the reply; `remember` keeps the exchange in the transcript."""
         messages = [{"role": "system", "content": self.system}]
         messages.extend(self.transcript)
         messages.append({"role": "user", "content": user_message})
@@ -55,9 +43,7 @@ class Agent:
             print()  # final newline after the streamed reply
             reply = "".join(parts)
         else:
-            response = _client.chat(
-                model=self.model, messages=messages, options=options
-            )
+            response = _client.chat(model=self.model, messages=messages, options=options)
             reply = response["message"]["content"]
 
         if remember:
