@@ -12,6 +12,8 @@ review_after_days: 180
 exclude:
   - path: .github
     reason: GitHub shows .github/README.md as the repository front page in place of the root README.
+  - path: packages/pimas
+    reason: Its README.md is the npm page of pimas-ui, so it follows npm, not this standard.
 
 # Exempt by name, wherever the directory is.
 exclude_names:
