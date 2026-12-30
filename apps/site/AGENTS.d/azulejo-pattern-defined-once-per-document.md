@@ -1,7 +1,7 @@
 ---
 applies_to:
-  - "site/src/components/Azulejo.tsx"
-  - "site/src/components/Shell.tsx"
+  - "apps/site/src/components/Azulejo.tsx"
+  - "apps/site/src/components/Shell.tsx"
 ---
 ## Azulejo pattern is defined once per document
 

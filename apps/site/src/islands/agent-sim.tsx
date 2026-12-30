@@ -1,4 +1,4 @@
-/** agent-sim: live /pimas/ demo, a real pimas graph and createAgentBridge; see AGENTS.d/120-island-modules-are-pure.md. */
+/** agent-sim: live /pimas/ demo, a real pimas graph and createAgentBridge; see AGENTS.d/island-modules-are-pure.md. */
 import { createSignal, createMemo, createEffect, untrack, isSpeculating } from "pimas-ui";
 import { createStore } from "pimas-ui/store";
 import { createAgentBridge } from "pimas-ui/agent";
@@ -25,7 +25,7 @@ interface ExposedRow { unit: string; rank: number; score: number; }
 export default function AgentSim(): Child {
   const [w, setW] = createStore<Record<string, number>>({ innovation: 1, governance: 1, sustainability: 1 });
 
-  // Plain non-reactive recompute ledgers; see AGENTS.d/121-graph-highlights-come-from-real-ledgers.md.
+  // Plain non-reactive recompute ledgers; see AGENTS.d/graph-highlights-come-from-real-ledgers.md.
   type NodeId = "scores" | "ranking" | "maxScore" | "leader" | "franceRank";
   const NODE_IDS: NodeId[] = ["scores", "ranking", "maxScore", "leader", "franceRank"];
   const zero = (): Record<NodeId, number> => ({ scores: 0, ranking: 0, maxScore: 0, leader: 0, franceRank: 0 });
@@ -123,7 +123,7 @@ export default function AgentSim(): Child {
   const predGoalRank = () => predicted().find((r) => r.unit === GOAL_UNIT)?.rank ?? 99;
   const dirty = () => draftWeight() !== w[draftPillar()];
 
-  // Graph-viz state read off the real ledgers by effects (AGENTS.d/121-graph-highlights-come-from-real-ledgers.md).
+  // Graph-viz state read off the real ledgers by effects (AGENTS.d/graph-highlights-come-from-real-ledgers.md).
   const [counts, setCounts] = createSignal<Record<NodeId, number>>({ ...rc });
   const [hot, setHot] = createSignal<Record<NodeId, boolean>>({} as Record<NodeId, boolean>);
   const [hotW, setHotW] = createSignal<Record<string, boolean>>({});

@@ -1,6 +1,6 @@
 ---
 applies_to:
-  - "site/src/components/Footer.tsx"
+  - "apps/site/src/components/Footer.tsx"
 ---
 ## The metrics band reports only defensible numbers
 

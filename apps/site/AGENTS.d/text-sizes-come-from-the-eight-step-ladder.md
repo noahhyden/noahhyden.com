@@ -1,9 +1,9 @@
 ---
 applies_to:
-  - "site/src/design.ts"
-  - "site/src/pages/*.tsx"
-  - "site/src/components/*.tsx"
-  - "site/src/islands/*.tsx"
+  - "apps/site/src/design.ts"
+  - "apps/site/src/pages/*.tsx"
+  - "apps/site/src/components/*.tsx"
+  - "apps/site/src/islands/*.tsx"
 ---
 ## Text sizes come from the eight-step ladder
 

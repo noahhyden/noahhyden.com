@@ -1,6 +1,6 @@
 ---
 applies_to:
-  - "site/src/pages/index.tsx"
+  - "apps/site/src/pages/index.tsx"
 ---
 ## Upstream copy is sanitized for typography
 
