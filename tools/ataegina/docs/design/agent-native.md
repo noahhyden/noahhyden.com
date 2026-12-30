@@ -7,8 +7,8 @@ they need to know when a server is *actually reachable*, not merely spawned.
 This doc specs five additions that make the surface agent-native without
 changing the tool's identity (one bash file, no daemon, no deps).
 
-The features share one contract — a stable JSON object for a worktree's derived
-slot — so `ports`, `status`, `up`, and `list` all speak the same shape.
+The features share one contract - a stable JSON object for a worktree's derived
+slot - so `ports`, `status`, `up`, and `list` all speak the same shape.
 
 ## The shared slot object
 
@@ -34,7 +34,7 @@ no external JSON tool (consistent with the rest of the script).
 ## 1. `ports --json`
 
 `ataegina ports` gains a `--json` flag. Without it, unchanged human output. With
-it, prints exactly the shared slot object (single line or pretty — single line,
+it, prints exactly the shared slot object (single line or pretty - single line,
 so it is greppable and pipe-friendly) and nothing else on stdout. Read-only.
 
 ## 2. `up --wait[=SECONDS]`
@@ -50,7 +50,7 @@ launched is ready (or when nothing was launched, e.g. scope none).
 
 ## 3. `status [--json]`
 
-A new read-only command: "is this tree up, and where?" — the side-effect-free
+A new read-only command: "is this tree up, and where?" - the side-effect-free
 query agents need before acting. Human form prints a compact per-surface state;
 `--json` prints the slot object with `state` + `pid` folded into the
 frontend/backend sub-objects:
@@ -65,7 +65,7 @@ frontend/backend sub-objects:
 
 `state` is one of `running` (a live server we launched holds the port),
 `foreign` (something we did not launch holds it), `unknown` (the port is held
-but ownership can't be verified — often our own reparented daemon), or `stopped`
+but ownership can't be verified - often our own reparented daemon), or `stopped`
 (nothing on the port). `pid` is the holder's pid (integer) or `null` when
 nothing holds the port or the port backend can't map pids. `db` is the same
 non-probed object as the slot shape (status never connects to the database).
@@ -75,7 +75,7 @@ of state (state is data, not failure).
 ## 4. `up --json`
 
 `up` gains `--json`: after starting the resolved scope, print one slot object
-augmented with what this invocation did — a `started` array (`["backend",
+augmented with what this invocation did - a `started` array (`["backend",
 "frontend"]`) and, per surface it launched, a `ready` boolean (honoring
 `--wait`'s polling). Closes the "run up, then separately run ports to learn the
 slot" round-trip. Human output is suppressed to stderr under `--json` so stdout
@@ -105,7 +105,7 @@ human `[ok]`/`[warn]`/`[fail]` lines and the urls/hook chatter go to stderr):
 
 `status` mirrors the exit code (`fail` iff a hard `[fail]` occurred, else
 `pass`). The check helpers (`dok`/`dwarn`/`dfail`) record each row, so a
-config-defined `ate_doctor` hook that calls them is captured too — and a hook
+config-defined `ate_doctor` hook that calls them is captured too - and a hook
 that calls `dfail` flips `status` to `fail` and the exit code to nonzero. Still
 read-only; still a CI/agent gate.
 

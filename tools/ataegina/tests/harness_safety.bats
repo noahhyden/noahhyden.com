@@ -3,7 +3,7 @@
 # starts no processes, binds no ports). It exists because an earlier draft of the
 # fake-tool suite froze a laptop: a teardown reaped with `pkill -f "$TAG"` while
 # TAG was assigned only later in setup(), AFTER the skip guards. bats runs
-# teardown for skipped tests too, so on every skip the pattern was empty — and an
+# teardown for skipped tests too, so on every skip the pattern was empty - and an
 # empty `-f` pattern matches EVERY command line, SIGTERMing the user's whole
 # session. These checks make that class of bug fail CI instead of the machine.
 
@@ -24,7 +24,7 @@ load helper
     done < <(grep -v '^[[:space:]]*#' "$f")
   done
   if [ -n "$offenders" ]; then
-    echo "unguarded variable pattern-kill(s) — assign the tag at file scope, or reap via ate_reap_tag:$offenders"
+    echo "unguarded variable pattern-kill(s) - assign the tag at file scope, or reap via ate_reap_tag:$offenders"
     false
   fi
 }
@@ -46,7 +46,7 @@ load helper
 }
 
 # Rule: no test may use a `!`-prefixed command as an assertion. bats runs bodies
-# under set -e, but a `!`-prefixed command is EXEMPT from it — so `! grep ...`
+# under set -e, but a `!`-prefixed command is EXEMPT from it - so `! grep ...`
 # mid-body is a silent no-op that never fails the test. Negative assertions must go
 # through the gating helpers (refute / refute_output_has / refute_alive) instead.
 @test "harness safety: no test uses a set -e-exempt '!'-prefixed assertion" {

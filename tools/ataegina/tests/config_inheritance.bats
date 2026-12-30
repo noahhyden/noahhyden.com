@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 # Regression: a linked worktree must inherit the PRIMARY checkout's config. The config
-# carries machine-specific ports/commands, so it's naturally .gitignored — and git does
+# carries machine-specific ports/commands, so it's naturally .gitignored - and git does
 # not copy untracked files into a `git worktree add` tree. So a fresh worktree had NO
 # config and `up`/`db` there failed with "no backend/database configured", breaking the
 # per-worktree workflow the tool is built for. load_config now falls back to

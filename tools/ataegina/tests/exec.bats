@@ -1,9 +1,9 @@
 #!/usr/bin/env bats
-# `ataegina exec [--] CMD [args...]` — run CMD with this worktree's derived
+# `ataegina exec [--] CMD [args...]` - run CMD with this worktree's derived
 # environment injected (the same variables `up` gives your servers and `env`
 # prints), inheriting stdio and the current directory, exiting with CMD's status.
 #
-# Spec: this is the one-shot complement to `eval "$(ataegina env)"` — it runs a
+# Spec: this is the one-shot complement to `eval "$(ataegina env)"` - it runs a
 # command with ATE_INDEX / FRONTEND_PORT / BACKEND_PORT / the URLs / DEV_LOG_DIR
 # (and ATE_DB_NAME + the DB URL when configured) exported, without touching your
 # shell. An optional `--` separates ataegina's args from the command. No command

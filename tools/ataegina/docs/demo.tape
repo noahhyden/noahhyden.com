@@ -49,7 +49,7 @@ Sleep 600ms
 Type "ataegina ports" Enter
 Sleep 2.6s
 
-# Ports AND a database of its own — parallel work never shares schema or data.
+# Ports AND a database of its own - parallel work never shares schema or data.
 Type "ataegina db name" Enter
 Sleep 2.4s
 

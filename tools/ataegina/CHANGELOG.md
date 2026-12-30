@@ -18,7 +18,7 @@ line but were not separately git-tagged.
   same need explicitly. `ate_task_scope_field` and the `declared` branch are
   gone, and `RESOLVED_SCOPE_SOURCE` no longer takes that value.
 - **The `fuser` port backend.** It sat between `ss` and the `/proc/net/tcp`
-  parse and added no coverage either lacks — a box with psmisc effectively
+  parse and added no coverage either lacks - a box with psmisc effectively
   always has iproute2 or a readable `/proc`. `ATE_PORT_TOOL` now takes
   `lsof|ss|proc|none`; an unrecognised value still falls through to
   auto-detect rather than wedging the probe.
@@ -73,7 +73,7 @@ line but were not separately git-tagged.
   gem and a CI job to re-assert what `test`, `integration`, `macos-bash32` and
   `windows-gitbash` already cover.
 - **1381 lines of superseded design docs and dogfooding logs.**
-  `docs/design/agent-native.md` is kept — the test suite cites it as a spec.
+  `docs/design/agent-native.md` is kept - the test suite cites it as a spec.
 - **`CODE_OF_CONDUCT.md` and `SECURITY.md`.** Private vulnerability reporting
   is unaffected: it already ran through GitHub security advisories, which the
   issue-template config still links.
@@ -97,7 +97,7 @@ line but were not separately git-tagged.
 
 - **`lsof` port backend now counts only listeners, not connected clients.** With
   `lsof` as the port tool, `ate_port_listening` / `ate_port_pids` ran
-  `lsof -ti tcp:PORT`, which also matches ESTABLISHED sockets — so any client
+  `lsof -ti tcp:PORT`, which also matches ESTABLISHED sockets - so any client
   *connected* to a dev-server port (a browser hitting it, a peer's inbound
   connection) was reported as the port's holder. In the worst case `ataegina down`
   mistook such a client for the server and **refused to reap a process ataegina
@@ -125,20 +125,20 @@ compatible (the JSON output is strictly opt-in via `--json`).
   sees *which* check failed rather than only the exit code. `status` mirrors the
   exit code; a config-defined `ate_doctor` hook that calls the check helpers is
   captured in the report, and a hook calling `dfail` flips `status` to `fail`.
-- **`ataegina list --json`.** Emits the registry as a JSON array — the slot shape
+- **`ataegina list --json`.** Emits the registry as a JSON array - the slot shape
   per worktree (primary first) plus `stale` (its directory is gone) and `live` (a
-  coarse best-effort "a derived port is listening") — the fleet view a supervising
+  coarse best-effort "a derived port is listening") - the fleet view a supervising
   agent uses to see all its parallel workers at once. Human `list` output is
   unchanged. Completes the agent-native surface in `docs/design/agent-native.md`.
-- **`ataegina up --json`.** Prints one machine-readable slot object on stdout —
+- **`ataegina up --json`.** Prints one machine-readable slot object on stdout -
   the `ports --json` shape plus `started` (the surfaces this invocation launched)
-  and a per-surface `ready` boolean — while routing all human log/hook output to
+  and a per-surface `ready` boolean - while routing all human log/hook output to
   stderr, so an agent learns the slot and readiness in a single call with no
   scraping. Combine with `--wait` for a truthful `ready` (a plain `--json` does a
   single immediate check); the exit code still follows `--wait` (0, or 75 on a
   not-ready deadline). `restart --json` works too. See `docs/design/agent-native.md`.
 - **`ataegina status [--json]`.** A read-only command answering "is my stack up,
-  and where?" without side effects — the query an agent runs before acting. Per
+  and where?" without side effects - the query an agent runs before acting. Per
   surface it reports `running` (a live server ataegina launched holds the port),
   `foreign` (something ataegina did not launch holds it), `unknown` (held but
   ownership unverifiable), or `stopped`. Starts/stops nothing, opens no database
@@ -158,38 +158,38 @@ compatible (the JSON output is strictly opt-in via `--json`).
   per-worktree database name+url when configured) instead of the human table, so
   coding agents and scripts can parse it directly. `db` is `null` when no database
   is configured; `db.url` is `null` when `DB_NAME` is set without a
-  `DB_URL_TEMPLATE`. The first of a set of agent-native additions — see
+  `DB_URL_TEMPLATE`. The first of a set of agent-native additions - see
   `docs/design/agent-native.md`.
 - **`ataegina open [frontend|backend]`.** Opens this worktree's derived URL in a
   browser (default `frontend`). Opener resolution: `$BROWSER` (scriptable, may
   carry its own flags), else `xdg-open` (Linux), else `open` (macOS); with none
   available it prints the URL to open manually.
 - **`ataegina completion <bash|zsh>`.** Prints a self-contained shell completion
-  script (subcommands plus one level of common arguments — mode words, `--scope`,
+  script (subcommands plus one level of common arguments - mode words, `--scope`,
   `db` / `config` subcommands) for `ataegina` and the `ate` alias. Load it with
   `source <(ataegina completion bash)` (or `zsh`); it needs no worktree, so it
   runs from a shell rc file anywhere.
 - **`ataegina restart [both|backend|frontend] [--scope X]`.** Bounces this
-  worktree's dev servers — a `down` followed by an `up`. Arguments forward to
+  worktree's dev servers - a `down` followed by an `up`. Arguments forward to
   `up` (which resolves the final scope and owns the exit status); the stop phase
   mirrors a leading mode word (default both), so `restart backend` bounces only
   the backend and leaves a running frontend alone.
 - **`ataegina exec [--] CMD [args...]`.** Runs `CMD` with this worktree's derived
-  environment injected — the same variables `up` gives your servers and `env`
-  prints — inheriting stdio and the current directory, exiting with `CMD`'s
+  environment injected - the same variables `up` gives your servers and `env`
+  prints - inheriting stdio and the current directory, exiting with `CMD`'s
   status. The one-shot complement to `eval "$(ataegina env)"` (e.g.
   `ataegina exec -- pytest`, `ataegina exec -- psql "$DATABASE_URL"`) that leaves
   your own shell untouched. An optional `--` guards a dash-named command; no
   command is an error.
-- **`ataegina env`.** Prints this worktree's derived environment — the same
+- **`ataegina env`.** Prints this worktree's derived environment - the same
   variables `up` injects into your dev servers (`ATE_INDEX`, `FRONTEND_PORT` /
   `BACKEND_PORT`, the URLs, `DEV_LOG_DIR`, and, when a database is configured,
-  `ATE_DB_NAME` plus the URL under `DB_URL_VAR`) — as single-quoted, eval-able
+  `ATE_DB_NAME` plus the URL under `DB_URL_VAR`) - as single-quoted, eval-able
   shell. `eval "$(ataegina env)"` reproduces that environment in your own shell
   and `ataegina env --no-export > .env` writes a sourceable file. Read-only:
   derives from the registry and config, starts nothing, touches no network.
 - **Line-coverage gate.** `scripts/coverage.sh` measures `ataegina`'s coverage
-  from the bats suite (per-file `bashcov` runs, unioned — a single
+  from the bats suite (per-file `bashcov` runs, unioned - a single
   `bashcov -- bats tests/` under-counts because bats' many bash processes race
   on SimpleCov's result file) and a CI `coverage` job fails the build below 99%.
   Current coverage is 99.07%; the push to reach it added ~780 lines of tests
@@ -204,12 +204,12 @@ compatible (the JSON output is strictly opt-in via `--json`).
 - **Foreign port-holder awareness in `up` and `down`.** A new ownership check
   maps a slot's port to its holding pid(s) and classifies them against ataegina's
   own start-time-verified launch record (`ours` / `foreign` / `unknown`). `up` no
-  longer claims a slot it never launched is "already up"/"ready" — it names the
+  longer claims a slot it never launched is "already up"/"ready" - it names the
   foreign holder and declines to launch on top of it. `down` leaves a
   positively-foreign holder alone (previously it killed whatever held the port);
   `down --force` (or `ATE_DOWN_FORCE=1`) still clears the slot on demand.
-  Ambiguous holders — unmappable pids, or a daemonize-style server of ours that
-  reparented to init — stay `unknown` and behave exactly as before, so nothing we
+  Ambiguous holders - unmappable pids, or a daemonize-style server of ours that
+  reparented to init - stay `unknown` and behave exactly as before, so nothing we
   own is spared teardown or falsely accused.
 - **More stacks detected by `init`.** Backends: Go now emits a runnable
   `go run .` default (with a `PORT` env) instead of a bare TODO; Rust
@@ -228,7 +228,7 @@ compatible (the JSON output is strictly opt-in via `--json`).
 
 - **`down` no longer leaks worker/child processes (the "processes pile up"
   drain).** Teardown killed only the recorded launch pid and, when a port tool
-  was present, the single port holder — so a dev server's worker/helper children
+  was present, the single port holder - so a dev server's worker/helper children
   (uvicorn `--reload`, vite/esbuild, webpack/turbopack workers, a supervisor
   above the port holder) were orphaned and kept their memory, leaking one per
   up/down cycle; on hosts without lsof/ss/fuser *nothing but the wrapper* was
@@ -243,7 +243,7 @@ compatible (the JSON output is strictly opt-in via `--json`).
 - **A repo path containing a space no longer costs the primary its index 0.**
   `PRIMARY` was parsed with `awk '{print $2}'`, truncating a spaced path at the
   first space, so the primary checkout was misidentified and assigned a nonzero
-  index (nonzero ports, and — with a DB configured — a suffixed DB instead of the
+  index (nonzero ports, and - with a DB configured - a suffixed DB instead of the
   shared one). Parsed with `sed` now. `tests/spaces_in_path.bats`.
 - **Linked worktrees inherit the primary checkout's config.** The (naturally
   `.gitignore`d) config is not copied into a `git worktree add` tree, so a fresh
@@ -256,7 +256,7 @@ compatible (the JSON output is strictly opt-in via `--json`).
 - **`up` distinguishes a dead server from a slow one.** The readiness report said
   "still starting (first run can be slow)" even when the launched process had
   already died (bad command, missing dependency, crash); it now reports
-  "FAILED to start — see &lt;log&gt;" for a dead pid. `tests/up_diagnostics.bats`.
+  "FAILED to start - see &lt;log&gt;" for a dead pid. `tests/up_diagnostics.bats`.
 - **`move`/`up` refuse an index whose derived port exceeds 65535** instead of
   assigning a slot whose servers can never bind. `tests/port_bounds.bats`.
 - **`down` won't kill a recycled pid.** `up` records the launched pid's start-time;
@@ -264,7 +264,7 @@ compatible (the JSON output is strictly opt-in via `--json`).
   for an unrelated process). `tests/pid_reuse.bats`.
 - **`move` frees the old slot's servers itself.** It told you to run `down` to free
   the old ports, but `down` resolves the *new* index after the move and never reached
-  them — orphaning the old servers on the old ports. `move` now stops the old slot
+  them - orphaning the old servers on the old ports. `move` now stops the old slot
   before rewriting the registry (old index/ports/log dir are still in scope). Covered
   by `tests/move_real.bats`.
 - `ataegina down` is no longer silent on success: each side now reports
@@ -275,7 +275,7 @@ compatible (the JSON output is strictly opt-in via `--json`).
 ### Testing
 
 - The suite grew from 44 to 98 tests, adding the first coverage that starts real
-  processes and runs concurrently — real `up`/`down` lifecycle (python and node
+  processes and runs concurrently - real `up`/`down` lifecycle (python and node
   backends), a full two-worktree end-to-end (distinct ports + own databases,
   simultaneously), real frontend-scope borrow of the shared backend, real `logs`,
   and docker-gated integration against live **postgres** and **mysql** engines

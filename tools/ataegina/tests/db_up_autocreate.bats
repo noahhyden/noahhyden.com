@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # Real integration of `up` with per-worktree DB auto-create: bringing a worktree up
 # (DB_AUTO_CREATE=1) must run ate_db_ensure and actually create that worktree's
-# database in the live engine BEFORE the backend starts — the flagship "each worktree
+# database in the live engine BEFORE the backend starts - the flagship "each worktree
 # boots against its own DB" behavior, via the `up` path (db_postgres.bats drives
 # `db create` directly; this drives `up`). Docker-gated; skips cleanly without docker.
 

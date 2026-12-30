@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # Real `move`: relocating a RUNNING worktree must free its old slot's servers (not
 # leave them orphaned on the old ports), then the new slot must come up. Before the
-# fix, `move` told you to run `down` to free the old ports — but `down` resolves the
+# fix, `move` told you to run `down` to free the old ports - but `down` resolves the
 # NEW index after the move and never reached the old servers, leaking them.
 
 load helper

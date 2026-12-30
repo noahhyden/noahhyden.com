@@ -6,7 +6,7 @@ a copy of the License in the LICENSE file in this repository, or at:
 
     http://www.apache.org/licenses/LICENSE-2.0
 
-Releases published before the move to Apache 2.0 — up to and including v1.0.1 —
+Releases published before the move to Apache 2.0 - up to and including v1.0.1 -
 shipped under the MIT License and keep the terms they were released under.
 Every contribution to this repository to date is the work of the copyright
 holder named above.
@@ -27,5 +27,5 @@ implying endorsement is not.
 
 See TRADEMARKS.md for what is permitted without asking and what needs
 permission. A fork distributed under a different name remains fully permitted
-by the Apache License, Version 2.0 — this reservation restricts use of the
+by the Apache License, Version 2.0 - this reservation restricts use of the
 names and logos only, never the code.

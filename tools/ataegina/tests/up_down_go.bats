@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
-# Real up/down with a Go backend. `go run .` is a compile-then-exec tree — a `go`
+# Real up/down with a Go backend. `go run .` is a compile-then-exec tree - a `go`
 # parent plus the compiled binary (a grandchild of the launch wrapper) that actually
-# holds the port — so this also exercises the whole-tree teardown against a real
+# holds the port - so this also exercises the whole-tree teardown against a real
 # multi-level process, with a different runtime than python/node.
 
 load helper

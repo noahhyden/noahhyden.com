@@ -1,11 +1,11 @@
 #!/usr/bin/env bats
-# `ataegina doctor --json` — structured, machine-readable diagnostics.
+# `ataegina doctor --json` - structured, machine-readable diagnostics.
 #
 # Spec (docs/design/agent-native.md): --json emits {status, summary:{ok,warn,fail},
 # checks:[{level,message}]} on stdout, with all human [ok]/[warn]/[fail] lines and
 # urls/hook chatter routed to stderr. `status` mirrors the exit code (fail iff a
 # hard [fail] occurred). The dok/dwarn/dfail helpers record each row, so a
-# config-defined ate_doctor hook is captured too — and a hook calling dfail flips
+# config-defined ate_doctor hook is captured too - and a hook calling dfail flips
 # status to fail and the exit code nonzero. Read-only; still a CI/agent gate.
 #
 # Hermetic: ATE_PORT_TOOL=none, temp registry. python3 validates the JSON when

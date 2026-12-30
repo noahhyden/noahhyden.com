@@ -280,7 +280,7 @@ ate_port_listening() {
   tool="$(ate_port_tool)"
   case "$tool" in
     lsof)
-      # -sTCP:LISTEN is required: without it lsof matches connected CLIENTS, so `down` mistakes a client for the holder (AGENTS.d/100).
+      # -sTCP:LISTEN is required: without it lsof matches connected CLIENTS, so `down` mistakes a client for the holder (AGENTS.d/lsof-must-restrict-to-listen-sockets).
       lsof -ti tcp:"$port" -sTCP:LISTEN >/dev/null 2>&1
       ;;
     ss)
@@ -305,7 +305,7 @@ ate_port_pids() {
   tool="$(ate_port_tool)"
   case "$tool" in
     lsof)
-      # -sTCP:LISTEN: report the server pid, never a connected client (AGENTS.d/100).
+      # -sTCP:LISTEN: report the server pid, never a connected client (AGENTS.d/lsof-must-restrict-to-listen-sockets).
       lsof -ti tcp:"$port" -sTCP:LISTEN 2>/dev/null || true
       ;;
     ss)
@@ -335,7 +335,7 @@ ate_port_proc_desc() {
   fi
 }
 
-# Default hooks consume *_DIR/CMD/ENV and precede config so it can override them (AGENTS.d/107); _ate_launch_in_progress closes the double-launch window (AGENTS.d/103).
+# Default hooks consume *_DIR/CMD/ENV and precede config so it can override them (AGENTS.d/default-hooks-are-defined-before-the-config-is-sourced); _ate_launch_in_progress closes the double-launch window (AGENTS.d/up-must-not-double-launch-in-the-boot-window).
 _ate_launch_in_progress() {
   local label="$1"
   local pidfile="${DEV_LOG_DIR:-}/$label.pid" startfile="${DEV_LOG_DIR:-}/$label.pidstart" lpid want got
@@ -350,7 +350,7 @@ _ate_launch_in_progress() {
   return 1
 }
 
-# _ate_port_ownership LABEL PORT -> ours | foreign | unknown; only a verified launch tree is ours, only no launch record is foreign (AGENTS.d/104).
+# _ate_port_ownership LABEL PORT -> ours | foreign | unknown; only a verified launch tree is ours, only no launch record is foreign (AGENTS.d/never-kill-a-port-holder-we-did-not-launch).
 _ate_port_ownership() {
   local label="$1" port="$2" holders h
   holders="$(ate_port_pids "$port" | tr '\n' ' ')"
@@ -386,7 +386,7 @@ _ate_start_surface() {  # label port cmd dir env url
   cd "$REPO_ROOT/$dir" || return 1
   if ate_port_listening "$port"; then
     if [ "$(_ate_port_ownership "$label" "$port")" = foreign ]; then
-      echo "$pad :$port is held by a process ataegina did not start ($(ate_port_proc_desc "$port")) — not launching (free it, or 'ataegina move N' to a clear slot)" >&2
+      echo "$pad :$port is held by a process ataegina did not start ($(ate_port_proc_desc "$port")) - not launching (free it, or 'ataegina move N' to a clear slot)" >&2
     else
       echo "$pad already up on :$port"
     fi
@@ -407,9 +407,9 @@ _ate_start_surface() {  # label port cmd dir env url
 ate_start_backend()  { _ate_start_surface backend  "${BACKEND_PORT:-}"  "${BACKEND_CMD:-}"  "${BACKEND_DIR:-.}"  "${BACKEND_ENV:-}"  "${BACKEND_URL:-}"; }
 ate_start_frontend() { _ate_start_surface frontend "${FRONTEND_PORT:-}" "${FRONTEND_CMD:-}" "${FRONTEND_DIR:-.}" "${FRONTEND_ENV:-}" "http://localhost:${FRONTEND_PORT:-}"; }
 
-# Print PID plus every descendant from a SINGLE ps snapshot, via iterative BFS that is bash-3.2- and set -e-safe; down reaps the whole tree (AGENTS.d/102).
+# Print PID plus every descendant from a SINGLE ps snapshot, via iterative BFS that is bash-3.2- and set -e-safe; down reaps the whole tree (AGENTS.d/down-reaps-the-whole-process-tree).
 ate_pid_starttime() {
-  # A dead pid makes `ps -p` fail under pipefail and set -e would abort `down`; tolerate it and yield an empty string (AGENTS.d/105).
+  # A dead pid makes `ps -p` fail under pipefail and set -e would abort `down`; tolerate it and yield an empty string (AGENTS.d/a-dead-pid-must-not-abort-the-pipeline).
   { ps -o lstart= -p "$1" 2>/dev/null || true; } | sed 's/^ *//;s/ *$//'
 }
 
@@ -428,25 +428,25 @@ ate_pid_tree() {
   printf '%s\n' $out | grep -E '^[0-9]+$' | sort -un || true
 }
 
-# Kill a side's port holder, recorded launch pid and the ENTIRE tree under each, enumerating trees BEFORE any kill (AGENTS.d/102); SIGTERM, grace, SIGKILL.
+# Kill a side's port holder, recorded launch pid and the ENTIRE tree under each, enumerating trees BEFORE any kill (AGENTS.d/down-reaps-the-whole-process-tree); SIGTERM, grace, SIGKILL.
 _ate_stop_port() {
   local label="$1" port="$2" stopped=0 roots="" pid targets
-  # Do not reap a positively-foreign port holder unless ATE_DOWN_FORCE=1 or `down --force`; ambiguous cases fall through (AGENTS.d/104).
+  # Do not reap a positively-foreign port holder unless ATE_DOWN_FORCE=1 or `down --force`; ambiguous cases fall through (AGENTS.d/never-kill-a-port-holder-we-did-not-launch).
   if [ "${ATE_DOWN_FORCE:-0}" != 1 ] && [ "$(_ate_port_ownership "$label" "$port")" = foreign ]; then
-    echo "$label: :$port is held by a process ataegina did not start ($(ate_port_proc_desc "$port")) — leaving it alone (use 'ataegina down $label --force' to kill it)" >&2
+    echo "$label: :$port is held by a process ataegina did not start ($(ate_port_proc_desc "$port")) - leaving it alone (use 'ataegina down $label --force' to kill it)" >&2
     return 0
   fi
   roots="$(ate_port_pids "$port" | tr '\n' ' ')"
   local pidfile="${DEV_LOG_DIR:-}/$label.pid" startfile="${DEV_LOG_DIR:-}/$label.pidstart" lpid
   if [ -n "${DEV_LOG_DIR:-}" ] && [ -f "$pidfile" ]; then
     lpid="$(cat "$pidfile" 2>/dev/null || true)"
-    # PID-reuse guard: skip a live recorded pid whose start-time no longer matches, it is an unrelated process (AGENTS.d/101).
+    # PID-reuse guard: skip a live recorded pid whose start-time no longer matches, it is an unrelated process (AGENTS.d/a-recorded-pid-needs-its-start-time-checked).
     if [ -n "$lpid" ] && [ -f "$startfile" ]; then
       local want got
       want="$(cat "$startfile" 2>/dev/null || true)"
       got="$(ate_pid_starttime "$lpid")"
       if [ -n "$want" ] && [ -n "$got" ] && [ "$want" != "$got" ]; then
-        echo "$label: recorded pid $lpid was recycled by another process — not touching it" >&2
+        echo "$label: recorded pid $lpid was recycled by another process - not touching it" >&2
         lpid=""
       fi
     fi
@@ -521,16 +521,16 @@ _ate_poll_ready() {  # label port url timeout strict
         sleep 0.2 2>/dev/null || sleep 1
         g=$((g + 1))
       done
-      log "  $label FAILED to start (process exited) — see ${DEV_LOG_DIR:-?}/$label.log"
+      log "  $label FAILED to start (process exited) - see ${DEV_LOG_DIR:-?}/$label.log"
       return 0
     fi
     sleep 1; i=$((i + 1))
   done
   if [ "$strict" = 1 ]; then
-    log "  $label NOT ready after ${timeout}s on :$port — see ${DEV_LOG_DIR:-?}/$label.log" >&2
+    log "  $label NOT ready after ${timeout}s on :$port - see ${DEV_LOG_DIR:-?}/$label.log" >&2
     return 1
   fi
-  log "  $label still starting on :$port (first run can be slow) — tail: ${DEV_LOG_DIR:-?}/$label.log"
+  log "  $label still starting on :$port (first run can be slow) - tail: ${DEV_LOG_DIR:-?}/$label.log"
   return 0
 }
 
@@ -571,11 +571,11 @@ ate_db_ensure() {
   if ate_db_create >/dev/null 2>&1; then
     log "  db ready -> $ATE_DB_NAME"
   else
-    log "  db $ATE_DB_NAME (exists, or create skipped — run: ataegina db create)"
+    log "  db $ATE_DB_NAME (exists, or create skipped - run: ataegina db create)"
   fi
 }
 
-# `ataegina db [name|url|create|drop]` — inspect/manage THIS worktree's database.
+# `ataegina db [name|url|create|drop]` - inspect/manage THIS worktree's database.
 cmd_db() {
   [ -n "${DB_NAME:-}" ] || { echo "ataegina: no database configured (set DB_NAME in ataegina.config.sh)" >&2; exit 1; }
   local sub="${1:-name}"
@@ -588,7 +588,7 @@ cmd_db() {
       log "creating db $ATE_DB_NAME  (#$N, $DB_KIND)"
       ate_db_create ;;
     drop)
-      [ "$N" != 0 ] || { echo "ataegina db drop: refusing to drop the PRIMARY's database ($ATE_DB_NAME) — that's your shared dev DB. Drop it by hand if you really mean to." >&2; exit 1; }
+      [ "$N" != 0 ] || { echo "ataegina db drop: refusing to drop the PRIMARY's database ($ATE_DB_NAME) - that's your shared dev DB. Drop it by hand if you really mean to." >&2; exit 1; }
       log "dropping db $ATE_DB_NAME  (#$N, $DB_KIND)"
       ate_db_drop ;;
     *) echo "ataegina db: unknown subcommand '$sub' (name|url|create|drop)" >&2; exit 2 ;;
@@ -615,17 +615,17 @@ cmd_logs() {
   local files=""
   case "$target" in
     backend)
-      [ -f "$be_log" ] || { echo "ataegina: no backend log yet ($be_log) — run: ataegina up" >&2; exit 1; }
+      [ -f "$be_log" ] || { echo "ataegina: no backend log yet ($be_log) - run: ataegina up" >&2; exit 1; }
       files="$be_log"
       ;;
     frontend)
-      [ -f "$fe_log" ] || { echo "ataegina: no frontend log yet ($fe_log) — run: ataegina up" >&2; exit 1; }
+      [ -f "$fe_log" ] || { echo "ataegina: no frontend log yet ($fe_log) - run: ataegina up" >&2; exit 1; }
       files="$fe_log"
       ;;
     both)
       [ -f "$be_log" ] && files="$be_log"
       [ -f "$fe_log" ] && files="$files${files:+ }$fe_log"
-      [ -n "$files" ] || { echo "ataegina: no logs yet for worktree #$N ($LOG_DIR) — run: ataegina up" >&2; exit 1; }
+      [ -n "$files" ] || { echo "ataegina: no logs yet for worktree #$N ($LOG_DIR) - run: ataegina up" >&2; exit 1; }
       ;;
   esac
   log "tailing #$N  ${files}  $([ "$follow" = 1 ] && echo '(Ctrl-C to stop)')"
@@ -721,7 +721,7 @@ ate_scope_base() {
 # Load config: $ATE_CONFIG, the repo root, then the registry dir; first hit wins and the file is sourced.
 load_config() {
   local tree="$1" candidate
-  # Search order: $ATE_CONFIG, this worktree, the PRIMARY checkout (untracked configs are not copied into linked worktrees), then $REGISTRY_DIR (AGENTS.d/106).
+  # Search order: $ATE_CONFIG, this worktree, the PRIMARY checkout (untracked configs are not copied into linked worktrees), then $REGISTRY_DIR (AGENTS.d/a-worktree-with-no-config-falls-back-to-the-primary).
   for candidate in \
     "${ATE_CONFIG:-}" \
     "$tree/ataegina.config.sh" \
@@ -879,7 +879,7 @@ detect_backend() {
       # `go run .` is a sane single-main default; most go apps read $PORT, which we export.
       BE_CMD='go run .'
       BE_ENV='PORT=$BACKEND_PORT'
-      BE_NOTE="go (go run .; PORT env carries the slot — edit if main is under ./cmd/...)"
+      BE_NOTE="go (go run .; PORT env carries the slot - edit if main is under ./cmd/...)"
       ;;
     rust)
       # `cargo run` runs the default binary; most frameworks read the bind port from $PORT, which we export.
@@ -948,7 +948,7 @@ EOF
     echo '# BACKEND_CMD='\''your-server --port $BACKEND_PORT'\'''
     echo '# BACKEND_ENV='\''EXTRA_KEY=value'\'''
   fi
-  # The block above can end on a falsy test; this explicit success stops set -e aborting cmd_init (AGENTS.d/040).
+  # The block above can end on a falsy test; this explicit success stops set -e aborting cmd_init (AGENTS.d/a-falsy-last-statement-aborts-the-caller-under-set-e).
   return 0
 }
 
@@ -1001,7 +1001,7 @@ cmd_init() {
   log "  review it, then: ataegina up"
 }
 
-# config: get/set/list/unset/path, whitelisted scalar keys only so `config set` never injects bash into the sourced file (AGENTS.d/108).
+# config: get/set/list/unset/path, whitelisted scalar keys only so `config set` never injects bash into the sourced file (AGENTS.d/config-set-is-limited-to-a-key-whitelist).
 
 # The settable keys, space-separated. Keep in sync with usage() and the example.
 ATE_CONFIG_KEYS="FRONT_PORT_BASE BACK_PORT_BASE LOG_DIR_BASE REGISTRY_DIR FRONTEND_DIR FRONTEND_CMD FRONTEND_ENV BACKEND_DIR BACKEND_CMD BACKEND_ENV DB_NAME DB_KIND DB_SUFFIX DB_URL_VAR DB_URL_TEMPLATE DB_AUTO_CREATE DB_CREATE_CMD DB_DROP_CMD ATE_BASE_BRANCH ATE_SCOPE_AUTO ATE_PORT_TOOL"

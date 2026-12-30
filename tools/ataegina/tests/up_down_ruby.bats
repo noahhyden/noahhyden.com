@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# Real up/down with a Ruby backend — a fourth runtime beyond python/node/go. Confirms
+# Real up/down with a Ruby backend - a fourth runtime beyond python/node/go. Confirms
 # the launcher is genuinely stack-agnostic: `up` starts `ruby server.rb` on the derived
 # port and `down` reaps it.
 

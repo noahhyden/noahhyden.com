@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# `ataegina open [frontend|backend]` — open this worktree's derived URL in a
+# `ataegina open [frontend|backend]` - open this worktree's derived URL in a
 # browser. Opener resolution: $BROWSER (scriptable), else xdg-open, else open.
 #
 # Spec: default target is the frontend (the thing you look at); `backend` opens
@@ -8,7 +8,7 @@
 # so you can open it yourself.
 #
 # Hermetic: $BROWSER (or a fake xdg-open on PATH) points at a stub that records
-# the URL it was handed — no real browser is launched. ATE_PORT_TOOL=none.
+# the URL it was handed - no real browser is launched. ATE_PORT_TOOL=none.
 
 load helper
 

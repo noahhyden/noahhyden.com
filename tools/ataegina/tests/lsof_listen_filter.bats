@@ -2,11 +2,11 @@
 # Regression: the `lsof` port backend must count only LISTENERS, not connected
 # clients. `lsof -ti tcp:PORT` (no state filter) also matches ESTABLISHED sockets,
 # so a browser/peer merely CONNECTED to a dev-server port would be reported as the
-# port's holder — which made `ataegina down` mistake a client (chrome, gnome-shell)
+# port's holder - which made `ataegina down` mistake a client (chrome, gnome-shell)
 # for the server and refuse to reap ataegina's own process. The fix adds
 # `-sTCP:LISTEN`, matching the `ss -l` branch. (Found dogfooding on a real repo.)
 #
-# Hermetic: a fake `lsof` on PATH emulates real lsof — it reveals a client pid ONLY
+# Hermetic: a fake `lsof` on PATH emulates real lsof - it reveals a client pid ONLY
 # when called without -sTCP:LISTEN, and a listener pid either way. Driven through
 # `status`/`doctor`, which run the whole ate_port_listening / ate_port_pids chain.
 

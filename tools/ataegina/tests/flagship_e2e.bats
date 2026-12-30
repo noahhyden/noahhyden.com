@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # The whole promise, end to end, with REAL everything: two worktrees each run a real
 # backend process, on DISTINCT derived ports, SIMULTANEOUSLY, each connected to its
-# OWN per-worktree database (a real sqlite engine via python stdlib) — no port
+# OWN per-worktree database (a real sqlite engine via python stdlib) - no port
 # collision, no shared DB. This is the collision-free guarantee the tool exists for,
 # exercised as a user would hit it, not asserted piecemeal.
 

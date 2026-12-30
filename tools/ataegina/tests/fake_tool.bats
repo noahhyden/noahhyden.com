@@ -15,7 +15,7 @@ MOCK="$BATS_TEST_DIRNAME/fake/mockserver.sh"
 setup() {
   # CRITICAL: assign the unique tag FIRST, before any `skip` can return early.
   # bats runs teardown() even for skipped tests, and teardown reaps by $TAG. If
-  # TAG were still empty there, `pkill -f "$TAG"` becomes `pkill -f ""` — an empty
+  # TAG were still empty there, `pkill -f "$TAG"` becomes `pkill -f ""` - an empty
   # pattern matches EVERY command line, so it would SIGTERM every process the user
   # owns (shell, editor, desktop session). That is a machine-freezing footgun; the
   # tag must exist before the first skip, and teardown must refuse an empty tag.
@@ -33,7 +33,7 @@ setup() {
 teardown() {
   # Reap only THIS test's tree via the guarded helper, which refuses an empty or
   # short tag (so a session-killing `pkill -f ""` can never happen). No test file
-  # calls pkill/pgrep directly — harness_safety.bats enforces that.
+  # calls pkill/pgrep directly - harness_safety.bats enforces that.
   ate_reap_tag "${TAG:-}"
   common_teardown
 }
@@ -130,7 +130,7 @@ mock_repo() {
 
 # --- idempotency ------------------------------------------------------------
 
-@test "fake: re-up is idempotent — a second 'up' says already-up and spawns no duplicate" {
+@test "fake: re-up is idempotent - a second 'up' says already-up and spawns no duplicate" {
   local repo="$ATE_TMP/repo"
   mock_repo "$repo" "MOCK_TAG=$TAG"
   cd "$repo"

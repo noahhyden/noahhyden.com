@@ -1,17 +1,17 @@
 # Trademarks
 
-**ataegina** — the name of the project and of this repository
-(`ataegina-cli`), and any logo or wordmark — and the name **Noah Hyden** are
+**ataegina** - the name of the project and of this repository
+(`ataegina-cli`), and any logo or wordmark - and the name **Noah Hyden** are
 trademarks of Noah Hyden.
 
 The code is licensed under the [Apache License 2.0](LICENSE). **That licence
-grants rights to the code, not to the name or the logo** — Apache 2.0 grants no
+grants rights to the code, not to the name or the logo** - Apache 2.0 grants no
 trademark rights at all (section 6).
 
 ## Fine, no permission needed
 
 - Saying your project "works with ataegina", is "built on ataegina", or is
-  "compatible with ataegina" — accurate, nominative use.
+  "compatible with ataegina" - accurate, nominative use.
 - Using the name to refer to this project in docs, blog posts, talks and
   comparisons.
 - Forking the code under its licence and running it, including commercially.
@@ -33,7 +33,7 @@ trademark rights at all (section 6).
 ## Why this exists
 
 Trademark is separate from the code licence. Anyone may run, modify and
-redistribute the code within Apache 2.0 — **fork it freely, just give your fork
+redistribute the code within Apache 2.0 - **fork it freely, just give your fork
 its own name.** Only the real thing gets to be called ataegina.
 
 Questions, or want a usage grant for an integration? Open an issue, or contact

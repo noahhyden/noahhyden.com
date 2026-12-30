@@ -8,7 +8,7 @@ verifies will abort with a checksum mismatch.
 
 ## Checklist
 
-Run from the repo root, working tree clean.
+Run from `tools/ataegina`, working tree clean.
 
 1. **Bump the version.** Edit `VERSION="X.Y.Z"` near the top of `ataegina`.
    This is the single source of truth: `--version` prints it, and the
@@ -57,7 +57,7 @@ Run from the repo root, working tree clean.
 6. **The Homebrew formula bumps itself.** A `Bump ataegina` workflow *in the tap
    repo* polls this repo's public releases API on a schedule, rewrites
    `Formula/ataegina.rb`'s `url`, `sha256` and `version`, and pushes to its own
-   repo with the built-in `GITHUB_TOKEN`. **No PAT is involved** — the previous
+   repo with the built-in `GITHUB_TOKEN`. **No PAT is involved** - the previous
    design pushed from here into the tap, which needed a cross-repo token that
    expired silently and broke the v1.1.0 release.
 

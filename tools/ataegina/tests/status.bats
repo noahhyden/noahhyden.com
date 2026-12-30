@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# `ataegina status [--json]` — READ-ONLY per-surface liveness for this worktree.
+# `ataegina status [--json]` - READ-ONLY per-surface liveness for this worktree.
 #
 # Spec (docs/design/agent-native.md): the side-effect-free "is my stack up, and
 # where?" query. Per surface: running (a live server we launched holds the port),

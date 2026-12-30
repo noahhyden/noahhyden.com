@@ -1,8 +1,8 @@
 #!/usr/bin/env bats
-# `ataegina up --json` — one machine-readable slot object + what this invocation did.
+# `ataegina up --json` - one machine-readable slot object + what this invocation did.
 #
 # Spec (docs/design/agent-native.md): after starting the resolved scope, print ONE
-# JSON line on stdout — the slot shape plus `started` (surfaces we launched) and
+# JSON line on stdout - the slot shape plus `started` (surfaces we launched) and
 # per-surface `ready` (honoring --wait's polling; a plain --json does a single
 # immediate check). All human log/hook output goes to stderr, so stdout is pure
 # JSON. Exit 0 without --wait (fire-and-forget); with --wait, 75 if a launched
@@ -11,7 +11,7 @@
 # Hermetic: `true` backends/frontends, ATE_PORT_TOOL=none (nothing binds -> ready
 # false). The ready=true path uses a fake `ss` reporting the derived backend port
 # LISTEN. We capture stdout and stderr into separate variables (portable across
-# bats versions — no `run --separate-stderr`) to prove stdout stays pure JSON.
+# bats versions - no `run --separate-stderr`) to prove stdout stays pure JSON.
 
 load helper
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bats
-# `ataegina ports --json` — the machine-readable slot object for agents.
+# `ataegina ports --json` - the machine-readable slot object for agents.
 #
 # Spec (docs/design/agent-native.md): `ports --json` prints ONE line of JSON on
-# stdout — the shared slot object {index, repo_root, frontend{port,url},
-# backend{port,url}, log_dir, db} — and nothing else (no [ate] log prefix). `db`
+# stdout - the shared slot object {index, repo_root, frontend{port,url},
+# backend{port,url}, log_dir, db} - and nothing else (no [ate] log prefix). `db`
 # is null when no database is configured; db.url is null when DB_NAME is set but
 # DB_URL_TEMPLATE is not. Plain `ports` (no flag) keeps its human output.
 #

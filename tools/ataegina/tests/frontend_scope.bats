@@ -2,7 +2,7 @@
 # Real scope-aware startup: a frontend-only worktree must start ONLY its frontend and
 # point it at the SHARED backend on the base port (served by the primary), not spin up
 # its own backend. Exercised with real processes + real port detection + real env
-# injection — the borrow-the-shared-backend path the README advertises.
+# injection - the borrow-the-shared-backend path the README advertises.
 
 load helper
 

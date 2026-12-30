@@ -2,7 +2,7 @@
 # Regression for the set -e + falsy-last-statement trap in cmd_up: `up` must exit 0
 # on a successful start even when NO frontend is launched (scope backend / none),
 # where cmd_up's last statement `[ "$did_fe" = 1 ] && ...` is false. Before the fix
-# cmd_up returned that 1 and set -e aborted `up` with exit 1 despite success — which
+# cmd_up returned that 1 and set -e aborted `up` with exit 1 despite success - which
 # breaks `ate up backend && ...` and any CI/script gating on the exit code. Portable
 # (no port tool or real server needed): runs under the suite default ATE_PORT_TOOL=none.
 

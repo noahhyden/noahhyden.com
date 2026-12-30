@@ -2,7 +2,7 @@
 # Breadth coverage: `init` stack detection across many frontends and backends, and
 # per-worktree DB derivation across every DB_KIND. Detection is exercised via
 # `init --dry-run` (writes nothing); DB derivation via `db name`/`db url`; sqlite/
-# custom create+drop are exercised for real (file-based / echo — no DB server).
+# custom create+drop are exercised for real (file-based / echo - no DB server).
 
 load helper
 

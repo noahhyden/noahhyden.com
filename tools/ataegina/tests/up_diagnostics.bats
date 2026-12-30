@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # Regression for the dead-vs-slow diagnosability gap: `up`'s readiness report used to
 # say "still starting (first run can be slow)" for EVERY server that wasn't listening
-# yet — including one that had already died (bad command, missing dep, crash). It now
+# yet - including one that had already died (bad command, missing dep, crash). It now
 # checks whether the launched pid is still alive and reports "FAILED to start" for a
 # dead one, while a slow-but-alive server still reads "still starting". Portable
 # (default ATE_PORT_TOOL=none; the pid-liveness check is independent of the port tool).

@@ -1,10 +1,10 @@
 #!/usr/bin/env bats
-# `ataegina list --json` — the fleet view: every registered worktree as a JSON array.
+# `ataegina list --json` - the fleet view: every registered worktree as a JSON array.
 #
 # Spec (docs/design/agent-native.md): a JSON array (primary at index 0 first, then
 # each registry entry) of the shared slot shape plus two list-only fields: `stale`
 # (the worktree directory is gone) and `live` (coarse best-effort: any derived port
-# is listening — always false under ATE_PORT_TOOL=none). The view a supervising
+# is listening - always false under ATE_PORT_TOOL=none). The view a supervising
 # agent uses to see all its workers at once. Human `list` output is unchanged.
 #
 # Hermetic. Indices are assigned by running a read command in each worktree. `live`

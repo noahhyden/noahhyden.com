@@ -1,12 +1,12 @@
 #!/usr/bin/env bats
-# `ataegina env` — print this worktree's derived environment as eval-able shell.
+# `ataegina env` - print this worktree's derived environment as eval-able shell.
 #
 # Spec: `env` emits, one assignment per line, the SAME variables `up` injects into
-# your dev servers (index, ports, URLs, log dir, and — when a DB is configured —
+# your dev servers (index, ports, URLs, log dir, and - when a DB is configured -
 # the per-worktree DB name + URL), so `eval "$(ataegina env)"` reproduces that
 # environment in your own shell, and `ataegina env --no-export > .env` writes a
 # sourceable file. Values are single-quoted so paths with spaces/quotes survive a
-# round-trip. No servers, no network — purely derived from the registry + config.
+# round-trip. No servers, no network - purely derived from the registry + config.
 #
 # Hermetic: ATE_PORT_TOOL=none, temp registry, LOG_DIR_BASE under $ATE_TMP. Default
 # port bases are FRONT_PORT_BASE=5173, BACK_PORT_BASE=8000, so index 0 -> 5173/8000
@@ -116,7 +116,7 @@ teardown() { common_teardown; }
   # Eval must succeed despite the space (single-quoting), and the spaced path must
   # survive intact. Assert on the suffix, not full equality: on macOS the temp dir
   # resolves through a /var -> /private/var symlink, so `git rev-parse` (REPO_ROOT)
-  # differs from the mktemp path — the same reason spaces_in_path.bats substring-matches.
+  # differs from the mktemp path - the same reason spaces_in_path.bats substring-matches.
   REPO_ROOT=""
   eval "$output"
   [ -n "$REPO_ROOT" ]

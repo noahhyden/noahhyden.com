@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 # `up`'s per-worktree DB auto-create path (ate_db_ensure), driven HERMETICALLY via a
-# fake DB CLI (tests/fake/mockdb.sh) — no engine, no docker, no network. This covers
+# fake DB CLI (tests/fake/mockdb.sh) - no engine, no docker, no network. This covers
 # what db_up_autocreate.bats (docker-gated) and db.bats (drives `db create` directly)
 # do not: the NON-FATAL guarantee (a failing DB engine must NOT block the dev stack)
 # and the primary-skip. The backend is a trivial `true` so only the DB path matters;

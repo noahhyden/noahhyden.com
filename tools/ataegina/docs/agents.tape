@@ -36,12 +36,12 @@ Sleep 700ms
 Type "ataegina up --wait --json > slot.json && echo '# ready -> agent can proceed'" Enter
 Sleep 4s
 
-# That JSON is what the agent parses — note ready.backend / ready.frontend:
+# That JSON is what the agent parses - note ready.backend / ready.frontend:
 Type "python3 -m json.tool slot.json" Enter
 Sleep 3.5s
 Type "clear" Sleep 300ms Enter
 
-# The whole fleet in one array — each worktree's ports, db, and live state:
+# The whole fleet in one array - each worktree's ports, db, and live state:
 Type "ataegina list --json | python3 -m json.tool" Enter
 Sleep 4s
 

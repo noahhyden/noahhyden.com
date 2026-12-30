@@ -4,7 +4,7 @@
 # that never hold the listening socket (uvicorn --reload worker, vite/esbuild, webpack
 # workers, a supervisor). The old teardown killed only the recorded pid (and, when a
 # port tool was present, the single port holder), so those children were orphaned and
-# kept their memory — every up/down cycle leaked one. These tests run with the suite's
+# kept their memory - every up/down cycle leaked one. These tests run with the suite's
 # default ATE_PORT_TOOL=none (no port tool at all), the hardest case: teardown must
 # still reap the tree via the recorded pid's descendants.
 
@@ -35,7 +35,7 @@ teardown() {
 
   ate down backend >/dev/null 2>&1 || true
   sleep 1
-  # After down the worker must be gone — the tree was reaped despite no port tool.
+  # After down the worker must be gone - the tree was reaped despite no port tool.
   run pgrep -f "$SENTINEL"
   [ -z "$output" ]
 }

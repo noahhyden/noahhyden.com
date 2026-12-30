@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# `ataegina logs` — full branch coverage of cmd_logs, driven hermetically: the log
+# `ataegina logs` - full branch coverage of cmd_logs, driven hermetically: the log
 # files are the source of truth (up runs servers detached), so we just create them
 # under this tree's log dir and follow/tail. No real servers. `--no-follow` keeps
 # `exec tail` finite; one follow case uses `timeout` to exercise the `-f` path.

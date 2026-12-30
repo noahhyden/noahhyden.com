@@ -2,7 +2,7 @@
 # Regression: a repo whose path contains a SPACE must still be detected as its own
 # primary (index 0). `git worktree list --porcelain` prints the path unquoted, so
 # parsing it with `awk '{print $2}'` truncated it at the first space, making
-# TREE != PRIMARY even in the primary checkout — the primary then lost index 0
+# TREE != PRIMARY even in the primary checkout - the primary then lost index 0
 # (and, with a DB configured, its shared unsuffixed database + base ports).
 
 load helper

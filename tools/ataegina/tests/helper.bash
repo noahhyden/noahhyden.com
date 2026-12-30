@@ -22,8 +22,8 @@ ate() {
 }
 
 # Gates for the tests that go beyond the hermetic unit suite. The default
-# `bats tests/` (what CI's fast unit jobs run) stays true to the project ethos —
-# no servers, databases, or network — by skipping these unless explicitly enabled:
+# `bats tests/` (what CI's fast unit jobs run) stays true to the project ethos -
+# no servers, databases, or network - by skipping these unless explicitly enabled:
 #
 #   ATE_TEST_INTEGRATION=1  run tests that start REAL processes (python/node/go
 #                           dev servers, real up/down lifecycle). No network.
@@ -31,11 +31,11 @@ ate() {
 #                           (postgres/mysql containers). Implies network.
 integration_only() {
   [ "${ATE_TEST_INTEGRATION:-0}" = "1" ] \
-    || skip "integration test (real processes) — set ATE_TEST_INTEGRATION=1 to run"
+    || skip "integration test (real processes) - set ATE_TEST_INTEGRATION=1 to run"
 }
 docker_only() {
   [ "${ATE_TEST_DOCKER:-0}" = "1" ] \
-    || skip "docker integration test — set ATE_TEST_DOCKER=1 to run"
+    || skip "docker integration test - set ATE_TEST_DOCKER=1 to run"
 }
 
 # Make a fresh, isolated temp dir for the test and point the registry at it.
@@ -89,17 +89,17 @@ write_config() {
 #
 # Tests that start REAL processes must reap them, but pattern-based killing is a
 # session-killing footgun: `pkill -f "$tag"` with an EMPTY tag becomes
-# `pkill -f ""`, whose empty pattern matches EVERY command line — it SIGTERMs
+# `pkill -f ""`, whose empty pattern matches EVERY command line - it SIGTERMs
 # every process the user owns (shell, editor, desktop). That is exactly how an
 # earlier draft of the fake-tool suite froze a laptop.
 #
 # So ALL reaping/counting goes through these two guarded helpers, and no .bats
 # file is allowed to call pkill/pgrep by pattern directly (enforced by
 # harness_safety.bats). Both REFUSE an empty or too-short tag, and both target a
-# SPECIFIC, unique tag only — never a broad pattern.
+# SPECIFIC, unique tag only - never a broad pattern.
 
 # Gating negative assertions for bats. bats runs test bodies under `set -e`, but a
-# `!`-prefixed command is EXEMPT from set -e — so a bare `! grep ...` / `! kill -0 ...`
+# `!`-prefixed command is EXEMPT from set -e - so a bare `! grep ...` / `! kill -0 ...`
 # in the MIDDLE of a test never fails it (it only gates when it happens to be the
 # last line, via the return status). That silent false-pass hid a real bug here.
 # These return non-zero as NON-negated commands, so set -e turns a violated
@@ -113,7 +113,7 @@ refute()            { if "$@"; then return 1; fi; return 0; }
 ate_reap_tag() {
   local tag="${1:-}" pid
   if [ -z "$tag" ] || [ "${#tag}" -lt 8 ]; then
-    echo "ate_reap_tag: refusing unsafe tag '$tag' (empty/short) — not killing anything" >&2
+    echo "ate_reap_tag: refusing unsafe tag '$tag' (empty/short) - not killing anything" >&2
     return 0
   fi
   for pid in $(pgrep -f "$tag" 2>/dev/null || true); do

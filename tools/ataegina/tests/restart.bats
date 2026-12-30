@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# `ataegina restart [both|backend|frontend] [--scope X]` — stop this worktree's
+# `ataegina restart [both|backend|frontend] [--scope X]` - stop this worktree's
 # servers, then start them again (a `down` followed by `up`).
 #
 # Spec: restart forwards all its arguments to `up` (which resolves the final
@@ -7,7 +7,7 @@
 # `restart backend` bounces only the backend. Exit status is `up`'s.
 #
 # Hermetic (like up_coverage.bats): FRONTEND_CMD/BACKEND_CMD are `true`, so the
-# start hooks exit immediately and nothing real is launched — we exercise the
+# start hooks exit immediately and nothing real is launched - we exercise the
 # control flow (stop-then-start, mode/scope forwarding) only. ATE_PORT_TOOL=none.
 
 load helper

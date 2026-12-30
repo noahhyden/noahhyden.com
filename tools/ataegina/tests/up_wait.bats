@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# `ataegina up --wait[=SECONDS]` — the readiness CONTRACT for agents.
+# `ataegina up --wait[=SECONDS]` - the readiness CONTRACT for agents.
 #
 # Spec (docs/design/agent-native.md): with --wait, `up` blocks until every server
 # it launched is accepting connections (up to SECONDS, default 60 / ATE_UP_WAIT),
@@ -9,7 +9,7 @@
 # `ataegina up --wait && curl "$BACKEND_URL/health"` with no hand-rolled poll.
 #
 # Hermetic. The not-ready path runs under ATE_PORT_TOOL=none (nothing ever binds),
-# with a `true` backend (instant exit — no lingering process). The ready path uses
+# with a `true` backend (instant exit - no lingering process). The ready path uses
 # a fake `ss` on PATH that reports the derived backend port as LISTEN, so no real
 # socket is opened. Fixed high port bases so the fake tool has a known port.
 

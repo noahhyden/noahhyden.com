@@ -1,9 +1,9 @@
 #!/usr/bin/env bats
-# `ataegina completion <bash|zsh>` — print a shell completion script to stdout.
+# `ataegina completion <bash|zsh>` - print a shell completion script to stdout.
 #
 # Spec: prints a self-contained completion script for the requested shell that
 # completes ataegina's subcommands (and one level of common arguments). It needs
-# no git worktree — you source it from a shell rc file anywhere — so it must work
+# no git worktree - you source it from a shell rc file anywhere - so it must work
 # outside a repo. An unknown or missing shell name is an error (exit 2).
 #
 # Hermetic: pure stdout, no registry/config/network. We validate the emitted

@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # Real `up` with the default `both` scope: frontend AND backend come up together on
 # distinct derived ports. Plus idempotency: re-running `up` must NOT start a second
-# copy — the already-listening server is detected and left as-is (same pid).
+# copy - the already-listening server is detected and left as-is (same pid).
 
 load helper
 
@@ -60,7 +60,7 @@ PY
   fe1="$(holder 46000)"; be1="$(holder 47000)"
   [ -n "$fe1" ] && [ -n "$be1" ]
 
-  # Re-run up: must be idempotent — same pids still hold the ports (no second copy).
+  # Re-run up: must be idempotent - same pids still hold the ports (no second copy).
   run ate up both
   [ "$status" -eq 0 ]
   echo "$output" | grep -qi "already up"
