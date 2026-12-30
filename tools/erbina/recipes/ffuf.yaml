@@ -1,0 +1,37 @@
+id: ffuf
+kind: cli-tool
+title: "ffuf - fast web fuzzer written in Go"
+description: >
+  ffuf (Fuzz Faster U Fool) is a fast web fuzzer for content discovery,
+  parameter fuzzing and virtual-host discovery, widely used in web
+  security testing. https://github.com/ffuf/ffuf
+
+detect:
+  command: "ffuf -V"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ffuf"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id ffuf.ffuf --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "ffuf -V"
+
+version:
+  current: "ffuf -V"
+  latest: { github: ffuf/ffuf }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ffuf"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id ffuf.ffuf --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: security

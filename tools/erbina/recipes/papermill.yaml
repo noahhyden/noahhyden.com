@@ -1,0 +1,31 @@
+id: papermill
+kind: cli-tool
+title: "papermill - parameterize, execute and analyze Jupyter notebooks"
+description: >
+  papermill is a tool for parameterizing, executing and analyzing Jupyter
+  notebooks, enabling notebooks to be run as reusable, parameterized
+  reports. https://github.com/nteract/papermill
+
+detect:
+  command: "papermill --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install papermill"
+
+verify:
+  - command: "papermill --version"
+
+version:
+  current: "papermill --version"
+  latest: { github: nteract/papermill }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade papermill"
+
+category: data

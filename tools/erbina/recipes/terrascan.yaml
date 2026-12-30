@@ -1,0 +1,31 @@
+id: terrascan
+kind: cli-tool
+title: "terrascan - detect compliance and security violations across infrastructure as code"
+description: >
+  Terrascan detects compliance and security violations across
+  infrastructure-as-code to mitigate risk before provisioning cloud-native
+  infrastructure. https://github.com/tenable/terrascan
+
+detect:
+  command: "terrascan version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install terrascan"
+
+verify:
+  - command: "terrascan version"
+
+version:
+  current: "terrascan version"
+  latest: { github: tenable/terrascan }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade terrascan"
+
+category: cloud

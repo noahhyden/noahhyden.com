@@ -1,0 +1,37 @@
+id: cookiecutter
+kind: cli-tool
+title: "cookiecutter - a command-line utility that creates projects from templates"
+description: >
+  Cookiecutter creates projects from cookiecutters (project templates),
+  letting you scaffold consistent Python and non-Python projects from a
+  prompt. https://github.com/cookiecutter/cookiecutter
+
+detect:
+  command: "cookiecutter --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install cookiecutter"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install cookiecutter"
+
+verify:
+  - command: "cookiecutter --version"
+
+version:
+  current: "cookiecutter --version"
+  latest: { github: cookiecutter/cookiecutter }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade cookiecutter"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade cookiecutter"
+
+category: shells

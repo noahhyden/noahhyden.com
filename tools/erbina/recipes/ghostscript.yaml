@@ -1,0 +1,27 @@
+id: ghostscript
+kind: cli-tool
+title: "ghostscript - an interpreter for PostScript and PDF (`gs`)"
+description: >
+  Ghostscript is an interpreter for the PostScript language and PDF files;
+  the gs command renders, converts and manipulates these documents.
+  https://www.ghostscript.com/
+
+detect:
+  command: "gs --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ghostscript"
+
+verify:
+  - command: "gs --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ghostscript"
+
+category: media

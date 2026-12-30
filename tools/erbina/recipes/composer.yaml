@@ -1,0 +1,31 @@
+id: composer
+kind: cli-tool
+title: "composer - dependency manager for PHP"
+description: >
+  Composer is a tool for dependency management in PHP, letting you declare
+  the libraries your project depends on and installing and updating them
+  for you. https://github.com/composer/composer
+
+detect:
+  command: "composer --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install composer"
+
+verify:
+  - command: "composer --version"
+
+version:
+  current: "composer --version"
+  latest: { github: composer/composer }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade composer"
+
+category: packaging

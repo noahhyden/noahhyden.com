@@ -1,0 +1,37 @@
+id: minikube
+kind: cli-tool
+title: "minikube - run Kubernetes locally"
+description: >
+  minikube quickly sets up a local Kubernetes cluster on macOS, Linux and
+  Windows for learning and development, supporting many drivers and
+  add-ons. https://github.com/kubernetes/minikube
+
+detect:
+  command: "minikube version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install minikube"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Kubernetes.minikube --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "minikube version"
+
+version:
+  current: "minikube version"
+  latest: { github: kubernetes/minikube }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade minikube"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Kubernetes.minikube --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: kubernetes

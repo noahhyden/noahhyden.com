@@ -1,0 +1,39 @@
+name: pimas CI
+
+on:
+  pull_request:
+    paths:
+      - 'packages/pimas/**'
+      - '.github/workflows/pimas-ci.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/pimas
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: packages/pimas/package-lock.json
+
+      - run: npm ci
+      - run: node scripts/check-package.mjs
+      - run: npm run typecheck
+      - run: npm run coverage
+      - run: npm run size
+      - run: npm run build

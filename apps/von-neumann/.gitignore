@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Agent tooling (never commit local settings, paths, or scheduled-task state)
+.claude/
+
+# Rust build artifacts (issue #33, swarm/rust/ pyo3 extension). Cargo.lock is
+# committed for reproducible builds; target/ is derived and huge.
+target/
+
+# Generated agent navigation maps (source of truth is each AGENTS.d/; see CLAUDE.md).
+AGENTS.md
+
+# Live run status written by vn-run (local only, never committed).
+.vn-runs/

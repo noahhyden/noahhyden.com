@@ -1,0 +1,31 @@
+id: yamllint
+kind: cli-tool
+title: "yamllint - a linter for YAML files"
+description: >
+  yamllint is a linter for YAML files that checks for syntax validity plus
+  cosmetic problems like line length, trailing spaces and indentation
+  consistency. https://github.com/adrienverge/yamllint
+
+detect:
+  command: "yamllint --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install yamllint"
+
+verify:
+  - command: "yamllint --version"
+
+version:
+  current: "yamllint --version"
+  latest: { github: adrienverge/yamllint }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade yamllint"
+
+category: data

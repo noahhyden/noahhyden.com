@@ -1,0 +1,31 @@
+id: jupytext
+kind: cli-tool
+title: "jupytext - Jupyter notebooks as markdown documents, Julia, Python or R scripts"
+description: >
+  Jupytext lets you edit Jupyter notebooks as markdown or scripts and keep
+  them in sync, making notebooks diff-friendly and
+  version-control-friendly. https://github.com/mwouts/jupytext
+
+detect:
+  command: "jupytext --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install jupytext"
+
+verify:
+  - command: "jupytext --version"
+
+version:
+  current: "jupytext --version"
+  latest: { github: mwouts/jupytext }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade jupytext"
+
+category: docs

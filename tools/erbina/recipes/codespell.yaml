@@ -1,0 +1,31 @@
+id: codespell
+kind: cli-tool
+title: "codespell - fix common misspellings in text files and source code"
+description: >
+  codespell checks text files and source code for common misspellings,
+  focusing on a curated dictionary to keep false positives low in
+  codebases. https://github.com/codespell-project/codespell
+
+detect:
+  command: "codespell --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install codespell"
+
+verify:
+  - command: "codespell --version"
+
+version:
+  current: "codespell --version"
+  latest: { github: codespell-project/codespell }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade codespell"
+
+category: files

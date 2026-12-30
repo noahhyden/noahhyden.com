@@ -2,7 +2,7 @@ import type { Child } from "pimas-ui/dom";
 import type { PageMeta } from "../design.js";
 import { Shell } from "../components/Shell.js";
 import { ArrowIcon } from "../components/icons.js";
-import { Band, Scrim, Eyebrow, PageTitle, SectionTitle, Card, Button, BuildFetchError } from "../components/primitives.js";
+import { Band, Scrim, Eyebrow, PageTitle, SectionTitle, Card, Button } from "../components/primitives.js";
 import { ghHeaders } from "../gh.js";
 
 export const meta: PageMeta = {
@@ -78,90 +78,82 @@ function clean(s: string): string {
     .trim();
 }
 
-async function getRepos(): Promise<{ repos: Repo[]; error: boolean }> {
-  try {
-    const res = await fetch(
-      "https://api.github.com/users/noahhyden/repos?per_page=100&sort=updated",
-      { headers: ghHeaders() },
-    );
-    if (!res.ok) throw new Error("status " + res.status);
-    const raw = await res.json();
-    const repos: Repo[] = (Array.isArray(raw) ? raw : [])
-      .filter((r) => !r.fork && !r.archived)
-      .sort((a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime())
-      .map((r) => ({
-        name: r.name,
-        // Sanitize upstream copy to the repo's typography rules (no em-dashes).
-        desc: (r.description || "No description provided.").replace(/\u2014/g, "-"),
-        lang: r.language || "",
-        langColor: LANG_COLOR[r.language] || "#716f65",
-        stars: r.stargazers_count,
-        hasStars: r.stargazers_count > 0,
-        updated: "updated " + relDate(r.pushed_at),
-        url: r.html_url,
-        pinned: PINNED.includes(r.name),
-      }));
-    return { repos, error: false };
-  } catch (e) {
-    console.error("home: repos GitHub fetch failed -", e instanceof Error ? e.message : e);
-    return { repos: [], error: true };
-  }
+async function getRepos(): Promise<Repo[]> {
+  const res = await fetch(
+    "https://api.github.com/users/noahhyden/repos?per_page=100&sort=updated",
+    { headers: ghHeaders() },
+  );
+  if (!res.ok) throw new Error("home: repos fetch: status " + res.status);
+  const raw = await res.json();
+  const repos: Repo[] = (Array.isArray(raw) ? raw : [])
+    .filter((r) => !r.fork && !r.archived)
+    .sort((a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime())
+    .map((r) => ({
+      name: r.name,
+      // Sanitize upstream copy to the repo's typography rules (no em-dashes).
+      desc: (r.description || "No description provided.").replace(/\u2014/g, "-"),
+      lang: r.language || "",
+      langColor: LANG_COLOR[r.language] || "#716f65",
+      stars: r.stargazers_count,
+      hasStars: r.stargazers_count > 0,
+      updated: "updated " + relDate(r.pushed_at),
+      url: r.html_url,
+      pinned: PINNED.includes(r.name),
+    }));
+  return repos;
 }
 
-async function getPapers(): Promise<{ papers: Paper[]; error: boolean }> {
-  try {
-    const listRes = await fetch(
-      "https://api.github.com/repos/noahhyden/von-neumann/contents/papers",
-      { headers: ghHeaders() },
-    );
-    if (!listRes.ok) throw new Error("contents status " + listRes.status);
-    const entries = await listRes.json();
-    const slugs: string[] = (Array.isArray(entries) ? entries : [])
-      .filter((e) => e.type === "dir" && e.name !== "scripts" && e.name !== "node_modules")
-      .map((e) => e.name);
+async function getPapers(): Promise<Paper[]> {
+  const listRes = await fetch(
+    "https://api.github.com/repos/noahhyden/von-neumann/contents/papers",
+    { headers: ghHeaders() },
+  );
+  if (!listRes.ok) throw new Error("home: papers fetch: status " + listRes.status);
+  const entries = await listRes.json();
+  const slugs: string[] = (Array.isArray(entries) ? entries : [])
+    .filter((e) => e.type === "dir" && e.name !== "scripts" && e.name !== "node_modules")
+    .map((e) => e.name);
 
-    const papers = (
-      await Promise.all(
-        slugs.map(async (slug) => {
-          const res = await fetch(
-            `https://raw.githubusercontent.com/noahhyden/von-neumann/main/papers/${slug}/paper.json`,
-            { headers: { "User-Agent": "noahhyden.com-build" } },
-          );
-          if (!res.ok) return null;
-          const p = await res.json();
-          if (!p || !p.title) return null; // scaffold-only dir, skip
-          if (p.draft) return null; // unpublished upstream; its PDF is not on the vn site
-          const paper: Paper = {
-            slug: p.slug || slug,
-            title: clean(p.title),
-            authors: (p.authors || []).map((a: Author) => ({
-              name: (a.name || "").trim(),
-              affiliation: (a.affiliation || "").trim(),
-              orcid: (a.orcid || "").trim(),
-            })),
-            abstract: clean(p.abstract || ""),
-            date: p.date || "",
-            keywords: (p.keywords || []).map((k: string) => k.trim()),
-            citeCount: Array.isArray(p.cites) ? p.cites.length : 0,
-            pdf: `${VN_SITE}/papers/${p.slug || slug}.pdf`,
-            source: `${VN_REPO}/tree/main/papers/${p.slug || slug}`,
-          };
-          return paper;
-        }),
-      )
-    ).filter((p): p is Paper => p !== null);
+  const papers = (
+    await Promise.all(
+      slugs.map(async (slug) => {
+        const res = await fetch(
+          `https://raw.githubusercontent.com/noahhyden/von-neumann/main/papers/${slug}/paper.json`,
+          { headers: { "User-Agent": "noahhyden.com-build" } },
+        );
+        if (res.status === 404) return null; // no paper.json in this directory
+        if (!res.ok) throw new Error(`home: paper ${slug} fetch: status ${res.status}`);
+        const p = await res.json();
+        if (!p || !p.title) return null; // scaffold-only dir, skip
+        if (p.draft) return null; // unpublished upstream; its PDF is not on the vn site
+        const paper: Paper = {
+          slug: p.slug || slug,
+          title: clean(p.title),
+          authors: (p.authors || []).map((a: Author) => ({
+            name: (a.name || "").trim(),
+            affiliation: (a.affiliation || "").trim(),
+            orcid: (a.orcid || "").trim(),
+          })),
+          abstract: clean(p.abstract || ""),
+          date: p.date || "",
+          keywords: (p.keywords || []).map((k: string) => k.trim()),
+          citeCount: Array.isArray(p.cites) ? p.cites.length : 0,
+          pdf: `${VN_SITE}/papers/${p.slug || slug}.pdf`,
+          source: `${VN_REPO}/tree/main/papers/${p.slug || slug}`,
+        };
+        return paper;
+      }),
+    )
+  ).filter((p): p is Paper => p !== null);
 
-    papers.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-    return { papers, error: false };
-  } catch (e) {
-    console.error("home: papers GitHub fetch failed -", e instanceof Error ? e.message : e);
-    return { papers: [], error: true };
-  }
+  papers.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return papers;
 }
 
-export async function getData(): Promise<{ repos: Repo[]; reposError: boolean; papers: Paper[]; papersError: boolean }> {
-  const [r, p] = await Promise.all([getRepos(), getPapers()]);
-  return { repos: r.repos, reposError: r.error, papers: p.papers, papersError: p.error };
+export async function getData(): Promise<{ repos: Repo[]; papers: Paper[] }> {
+  // A failed fetch throws and fails the build, so the last good page stays live.
+  const [repos, papers] = await Promise.all([getRepos(), getPapers()]);
+  return { repos, papers };
 }
 
 function Authors(props: { authors: Author[] }) {
@@ -363,15 +355,13 @@ const WorktreeIcon = () => (
   </svg>
 );
 
-export default function Home(props: { repos?: Repo[]; reposError?: boolean; papers?: Paper[]; papersError?: boolean }) {
+export default function Home(props: { repos?: Repo[]; papers?: Paper[] }) {
   const repos = props.repos ?? [];
-  const error = props.reposError ?? false;
   const papers = props.papers ?? [];
-  const papersError = props.papersError ?? false;
-  const hasPapers = !papersError && papers.length > 0;
-  const papersEmpty = !papersError && papers.length === 0;
-  const hasRepos = !error && repos.length > 0;
-  const isEmpty = !error && repos.length === 0;
+  const hasPapers = papers.length > 0;
+  const papersEmpty = papers.length === 0;
+  const hasRepos = repos.length > 0;
+  const isEmpty = repos.length === 0;
 
   const pinned = PINNED.map((name) => repos.find((r) => r.name === name)).filter(
     (r): r is Repo => r !== undefined,
@@ -394,7 +384,6 @@ export default function Home(props: { repos?: Repo[]; reposError?: boolean; pape
         <div style="max-width:1080px; margin:0 auto; padding:80px clamp(20px,5vw,40px);">
           <Scrim spread="md" style="width:fit-content; max-width:100%; padding:16px 40px; margin:2px -40px 48px;"><SectionTitle style="margin:0;"><span id="projects-title">Projects</span></SectionTitle></Scrim>
 
-          {error ? <BuildFetchError title="Couldn&rsquo;t reach GitHub at build time" body="The repository list usually bakes in at build. If it&rsquo;s being stubborn, the projects are all on my profile directly." href="https://github.com/noahhyden?tab=repositories" cta="Open my repositories" /> : null}
 
           {hasRepos && pinned.length > 0 ? (
             <section style="margin-bottom:56px;">
@@ -427,7 +416,6 @@ export default function Home(props: { repos?: Repo[]; reposError?: boolean; pape
       <Band id="papers" labelledBy="papers-title">
         <div style="max-width:1080px; margin:0 auto; padding:80px clamp(20px,5vw,40px);">
           <Scrim spread="md" style="width:fit-content; max-width:100%; padding:16px 40px; margin:-16px -40px 48px;"><SectionTitle style="margin:0;"><span id="papers-title">Papers</span></SectionTitle></Scrim>
-          {papersError ? <BuildFetchError title="Couldn&rsquo;t reach the von-neumann repo at build time" body="The paper list usually bakes in at build. The papers themselves are always live on the project site." href={`${VN_SITE}/#/papers`} cta="Open the papers on vn.noahhyden.com" /> : null}
           {hasPapers ? (
             <div>
               {papers.map((p) => <PaperArticle p={p} />)}

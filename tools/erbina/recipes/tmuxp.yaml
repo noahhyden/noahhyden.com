@@ -1,0 +1,31 @@
+id: tmuxp
+kind: cli-tool
+title: "tmuxp - a session manager for tmux"
+description: >
+  tmuxp is a session manager for tmux that lets you save and restore
+  session layouts from YAML or JSON configuration files.
+  https://github.com/tmux-python/tmuxp
+
+detect:
+  command: "tmuxp --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install tmuxp"
+
+verify:
+  - command: "tmuxp --version"
+
+version:
+  current: "tmuxp --version"
+  latest: { github: tmux-python/tmuxp }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade tmuxp"
+
+category: terminal

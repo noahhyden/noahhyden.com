@@ -21,7 +21,9 @@ Things with a URL, one directory each.
 It separates what ships from shared code, tools and experiments.
 
 <!-- BEGIN GENERATED:provenance -->
-Not recorded here. Provenance is filled in from git history once this directory is on `main`.
+`apps/` first appears **at this path** on **2026-12-30**, authored by **noahhyden**, in commit `97924b8d7883`.
+
+Derived from git history. This is the first time the path appeared, so a rename reads as new.
 <!-- END GENERATED:provenance -->
 
 ## 3. Decisions

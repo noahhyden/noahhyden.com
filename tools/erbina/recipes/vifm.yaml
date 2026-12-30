@@ -1,0 +1,27 @@
+id: vifm
+kind: cli-tool
+title: "vifm - a file manager with curses interface, providing Vi[m]-like environment"
+description: >
+  vifm is a curses-based file manager that brings a Vi/Vim-like keybinding
+  environment to file management, with two-panel navigation and a command
+  mode. https://vifm.info/
+
+detect:
+  command: "vifm --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install vifm"
+
+verify:
+  - command: "vifm --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade vifm"
+
+category: editors

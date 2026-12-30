@@ -1,0 +1,31 @@
+id: ranger
+kind: cli-tool
+title: "ranger - a VIM-inspired file manager for the console"
+description: >
+  ranger is a VIM-inspired file manager for the console with a minimalist
+  curses interface, directory preview and quick keyboard navigation.
+  https://github.com/ranger/ranger
+
+detect:
+  command: "ranger --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install ranger-fm"
+
+verify:
+  - command: "ranger --version"
+
+version:
+  current: "ranger --version"
+  latest: { github: ranger/ranger }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade ranger-fm"
+
+category: editors

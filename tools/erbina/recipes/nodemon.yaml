@@ -1,0 +1,31 @@
+id: nodemon
+kind: cli-tool
+title: "nodemon - monitor for changes and automatically restart your node app"
+description: >
+  nodemon is a tool that helps develop Node.js applications by
+  automatically restarting the process when file changes in the directory
+  are detected. https://github.com/remy/nodemon
+
+detect:
+  command: "nodemon --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g nodemon"
+
+verify:
+  - command: "nodemon --version"
+
+version:
+  current: "nodemon --version"
+  latest: { github: remy/nodemon }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g nodemon"
+
+category: monitoring

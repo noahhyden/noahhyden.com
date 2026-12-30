@@ -1,0 +1,37 @@
+id: broot
+kind: cli-tool
+title: "broot - a new way to see and navigate directory trees"
+description: >
+  broot lets you get an overview of a directory, even a big one, then
+  navigate, search, and act on files with a compact interactive tree.
+  https://github.com/Canop/broot
+
+detect:
+  command: "broot --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install broot"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install broot"
+
+verify:
+  - command: "broot --version"
+
+version:
+  current: "broot --version"
+  latest: { github: Canop/broot }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade broot"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install broot"
+
+category: search

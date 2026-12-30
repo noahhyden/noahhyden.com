@@ -1,0 +1,31 @@
+id: qsv
+kind: cli-tool
+title: "qsv - a blazing-fast CSV data-wrangling toolkit"
+description: >
+  qsv is a high-performance CSV data-wrangling toolkit (a supercharged
+  fork of xsv) with dozens of commands for cleaning, transforming,
+  validating and analyzing tabular data. https://github.com/dathere/qsv
+
+detect:
+  command: "qsv --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install qsv"
+
+verify:
+  - command: "qsv --version"
+
+version:
+  current: "qsv --version"
+  latest: { github: dathere/qsv }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade qsv"
+
+category: data

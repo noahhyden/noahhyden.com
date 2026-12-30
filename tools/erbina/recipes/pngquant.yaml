@@ -1,0 +1,27 @@
+id: pngquant
+kind: cli-tool
+title: "pngquant - a command-line utility to convert 24/32-bit PNGs to 8-bit paletted PNGs"
+description: >
+  pngquant is a command-line utility and library for lossy compression of
+  PNG images, dramatically reducing file size while preserving alpha
+  transparency. https://github.com/kornelski/pngquant
+
+detect:
+  command: "pngquant --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install pngquant"
+
+verify:
+  - command: "pngquant --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade pngquant"
+
+category: compression

@@ -1,0 +1,31 @@
+id: htop
+kind: cli-tool
+title: "htop - an interactive process viewer"
+description: >
+  htop is an interactive process viewer for Unix systems, a friendlier and
+  more capable alternative to top with scrolling, colors and tree view.
+  https://github.com/htop-dev/htop
+
+detect:
+  command: "htop --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install htop"
+
+verify:
+  - command: "htop --version"
+
+version:
+  current: "htop --version"
+  latest: { github: htop-dev/htop }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade htop"
+
+category: monitoring

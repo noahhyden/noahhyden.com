@@ -1,0 +1,31 @@
+id: lerna
+kind: cli-tool
+title: "lerna - a tool for managing JavaScript projects with multiple packages"
+description: >
+  Lerna is a fast, modern build system for managing and publishing
+  multiple JavaScript/TypeScript packages from the same monorepo.
+  https://github.com/lerna/lerna
+
+detect:
+  command: "lerna --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g lerna"
+
+verify:
+  - command: "lerna --version"
+
+version:
+  current: "lerna --version"
+  latest: { github: lerna/lerna }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g lerna"
+
+category: build

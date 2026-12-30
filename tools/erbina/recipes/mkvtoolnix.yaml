@@ -1,0 +1,33 @@
+id: mkvtoolnix
+kind: cli-tool
+title: "mkvtoolnix - tools to create, alter and inspect Matroska files (`mkvmerge`)"
+description: >
+  MKVToolNix is a set of tools to create, alter and inspect Matroska (MKV)
+  files; mkvmerge muxes and remuxes audio, video and subtitle tracks.
+  https://mkvtoolnix.download/
+
+detect:
+  command: "mkvmerge --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install mkvtoolnix"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id MoritzBunkus.MKVToolNix --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "mkvmerge --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade mkvtoolnix"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id MoritzBunkus.MKVToolNix --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: media

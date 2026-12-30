@@ -1,0 +1,31 @@
+id: goaccess
+kind: cli-tool
+title: "goaccess - a real-time web log analyzer and interactive viewer"
+description: >
+  GoAccess is an open-source real-time web log analyzer and interactive
+  viewer that runs in a terminal or produces an HTML report from your
+  access logs. https://github.com/allinurl/goaccess
+
+detect:
+  command: "goaccess --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install goaccess"
+
+verify:
+  - command: "goaccess --version"
+
+version:
+  current: "goaccess --version"
+  latest: { github: allinurl/goaccess }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade goaccess"
+
+category: data

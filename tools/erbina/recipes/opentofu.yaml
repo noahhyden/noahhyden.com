@@ -1,0 +1,31 @@
+id: opentofu
+kind: cli-tool
+title: "opentofu - an open-source Terraform-compatible infrastructure as code tool"
+description: >
+  OpenTofu is an open-source, community-driven fork of Terraform for
+  building infrastructure as code, compatible with existing Terraform
+  configurations and providers. https://github.com/opentofu/opentofu
+
+detect:
+  command: "tofu version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install opentofu"
+
+verify:
+  - command: "tofu version"
+
+version:
+  current: "tofu version"
+  latest: { github: opentofu/opentofu }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade opentofu"
+
+category: cloud

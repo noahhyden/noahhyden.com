@@ -1,0 +1,37 @@
+id: chafa
+kind: cli-tool
+title: "chafa - image-to-text converter for terminal graphics"
+description: >
+  Chafa is a command-line utility that converts image data, including
+  animated GIFs, into ANSI/Unicode character output that can be displayed
+  in a terminal. https://github.com/hpjansson/chafa
+
+detect:
+  command: "chafa --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install chafa"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id hpjansson.Chafa --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "chafa --version"
+
+version:
+  current: "chafa --version"
+  latest: { github: hpjansson/chafa }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade chafa"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id hpjansson.Chafa --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: media

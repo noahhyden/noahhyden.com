@@ -1,0 +1,27 @@
+id: vim
+kind: cli-tool
+title: "vim - the ubiquitous, highly configurable modal text editor"
+description: >
+  Vim is a highly configurable modal text editor built to make creating
+  and changing any kind of text very efficient, available on nearly every
+  platform. https://github.com/vim/vim
+
+detect:
+  command: "vim --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install vim"
+
+verify:
+  - command: "vim --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade vim"
+
+category: editors

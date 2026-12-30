@@ -1,0 +1,37 @@
+id: joshuto
+kind: cli-tool
+title: "joshuto - a ranger-like terminal file manager written in Rust"
+description: >
+  joshuto is a ranger-like terminal file manager written in Rust, with
+  fast multi-column navigation, bulk operations and configurable
+  keybindings. https://github.com/kamiyaa/joshuto
+
+detect:
+  command: "joshuto --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install joshuto"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install joshuto"
+
+verify:
+  - command: "joshuto --version"
+
+version:
+  current: "joshuto --version"
+  latest: { github: kamiyaa/joshuto }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade joshuto"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install joshuto"
+
+category: terminal

@@ -1,0 +1,27 @@
+id: maven
+kind: cli-tool
+title: "maven - a build automation and project management tool for Java (`mvn`)"
+description: >
+  Apache Maven is a build automation and project management tool primarily
+  for Java projects, managing builds, dependencies and releases from a POM
+  file. https://maven.apache.org/
+
+detect:
+  command: "mvn --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install maven"
+
+verify:
+  - command: "mvn --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade maven"
+
+category: build

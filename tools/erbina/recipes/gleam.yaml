@@ -1,0 +1,31 @@
+id: gleam
+kind: cli-tool
+title: "gleam - a friendly language for building type-safe systems that scale"
+description: >
+  Gleam is a friendly, type-safe language for building scalable systems
+  that run on the Erlang virtual machine (and JavaScript), with a powerful
+  type system. https://github.com/gleam-lang/gleam
+
+detect:
+  command: "gleam --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install gleam"
+
+verify:
+  - command: "gleam --version"
+
+version:
+  current: "gleam --version"
+  latest: { github: gleam-lang/gleam }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade gleam"
+
+category: languages

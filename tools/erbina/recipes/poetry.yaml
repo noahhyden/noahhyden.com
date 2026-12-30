@@ -1,0 +1,31 @@
+id: poetry
+kind: cli-tool
+title: "poetry - Python packaging and dependency management made easy"
+description: >
+  Poetry is a tool for dependency management and packaging in Python,
+  resolving and locking dependencies and building/publishing packages from
+  one config. https://github.com/python-poetry/poetry
+
+detect:
+  command: "poetry --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install poetry"
+
+verify:
+  - command: "poetry --version"
+
+version:
+  current: "poetry --version"
+  latest: { github: python-poetry/poetry }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade poetry"
+
+category: packaging

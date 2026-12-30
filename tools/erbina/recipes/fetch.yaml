@@ -1,0 +1,31 @@
+# erbina recipe - an mcp-server kind, to exercise scope-aware wiring.
+id: fetch
+kind: mcp-server
+title: "fetch - official MCP server for retrieving web content"
+description: >
+  The Model Context Protocol reference "fetch" server: lets an agent retrieve
+  and convert web pages to markdown. No API key. Runs via uvx, so there is no
+  separate package install - wiring it into a Claude Code scope is the work.
+
+detect:
+  command: "claude mcp get fetch"
+  needs_project_dir: true
+
+install:
+  methods:
+    - id: uvx
+      when: "command -v uvx"
+      run: "command -v uvx"
+
+configure:
+  steps:
+    - run: "claude mcp add fetch --scope ${scope} -- uvx mcp-server-fetch"
+      needs_project_dir: true
+
+# 4. VERIFY - Claude Code can see the server at the chosen scope.
+verify:
+  - command: "claude mcp get fetch"
+    needs_project_dir: true
+
+scope: project
+category: mcp-server

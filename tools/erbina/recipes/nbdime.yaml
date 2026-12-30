@@ -1,0 +1,31 @@
+id: nbdime
+kind: cli-tool
+title: "nbdime - tools for diffing and merging of Jupyter notebooks"
+description: >
+  nbdime provides tools for diffing and merging Jupyter notebooks in a
+  content-aware way, ignoring irrelevant metadata for cleaner reviews.
+  https://github.com/jupyter/nbdime
+
+detect:
+  command: "nbdime --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install nbdime"
+
+verify:
+  - command: "nbdime --version"
+
+version:
+  current: "nbdime --version"
+  latest: { github: jupyter/nbdime }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade nbdime"
+
+category: text

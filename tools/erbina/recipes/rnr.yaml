@@ -1,0 +1,37 @@
+id: rnr
+kind: cli-tool
+title: "rnr - a command-line tool to batch-rename files and directories"
+description: >
+  rnr is a command-line tool to batch-rename files and directories using
+  regular expressions, with a dry-run mode and undo support for safe
+  renaming. https://github.com/ismaelgv/rnr
+
+detect:
+  command: "rnr --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install rnr"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install rnr"
+
+verify:
+  - command: "rnr --version"
+
+version:
+  current: "rnr --version"
+  latest: { github: ismaelgv/rnr }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade rnr"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install rnr"
+
+category: files

@@ -1,0 +1,31 @@
+id: rollup
+kind: cli-tool
+title: "rollup - a module bundler for JavaScript"
+description: >
+  Rollup is a module bundler for JavaScript that compiles small pieces of
+  code into larger, more complex bundles, excelling at tree-shaken
+  ES-module libraries. https://github.com/rollup/rollup
+
+detect:
+  command: "rollup --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g rollup"
+
+verify:
+  - command: "rollup --version"
+
+version:
+  current: "rollup --version"
+  latest: { github: rollup/rollup }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g rollup"
+
+category: build

@@ -1,0 +1,37 @@
+id: vale
+kind: cli-tool
+title: "vale - a syntax-aware linter for prose"
+description: >
+  Vale is a command-line tool that brings code-like linting to prose,
+  enforcing style guides across Markdown, AsciiDoc, reStructuredText and
+  more. https://github.com/errata-ai/vale
+
+detect:
+  command: "vale --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install vale"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id errata-ai.Vale --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "vale --version"
+
+version:
+  current: "vale --version"
+  latest: { github: errata-ai/vale }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade vale"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id errata-ai.Vale --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: docs

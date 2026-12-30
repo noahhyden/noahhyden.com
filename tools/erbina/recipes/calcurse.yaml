@@ -1,0 +1,27 @@
+id: calcurse
+kind: cli-tool
+title: "calcurse - a text-based calendar and scheduling application"
+description: >
+  calcurse is a text-based calendar and scheduling application for the
+  terminal, combining an interactive interface with a command-line mode
+  for scripting. https://calcurse.org/
+
+detect:
+  command: "calcurse --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install calcurse"
+
+verify:
+  - command: "calcurse --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade calcurse"
+
+category: terminal

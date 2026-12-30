@@ -1,0 +1,31 @@
+id: release-it
+kind: cli-tool
+title: "release-it - automate versioning and package publishing"
+description: >
+  release-it automates versioning, changelog generation, git tagging and
+  package publishing so you can cut releases with a single command.
+  https://github.com/release-it/release-it
+
+detect:
+  command: "release-it --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g release-it"
+
+verify:
+  - command: "release-it --version"
+
+version:
+  current: "release-it --version"
+  latest: { github: release-it/release-it }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g release-it"
+
+category: git

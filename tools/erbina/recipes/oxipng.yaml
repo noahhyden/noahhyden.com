@@ -1,0 +1,43 @@
+id: oxipng
+kind: cli-tool
+title: "oxipng - a multithreaded lossless PNG compression optimizer"
+description: >
+  oxipng is a multithreaded lossless PNG compression optimizer written in
+  Rust that reduces PNG file size without changing the image.
+  https://github.com/shssoichiro/oxipng
+
+detect:
+  command: "oxipng --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install oxipng"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Shssoichiro.Oxipng --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install oxipng"
+
+verify:
+  - command: "oxipng --version"
+
+version:
+  current: "oxipng --version"
+  latest: { github: shssoichiro/oxipng }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade oxipng"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Shssoichiro.Oxipng --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install oxipng"
+
+category: compression

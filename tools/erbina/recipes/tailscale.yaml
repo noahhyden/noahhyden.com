@@ -1,0 +1,37 @@
+id: tailscale
+kind: cli-tool
+title: "tailscale - the easiest, most secure way to use WireGuard and 2FA"
+description: >
+  Tailscale is a zero-config mesh VPN built on WireGuard that connects
+  your devices and servers into a private network with SSO and access
+  controls. https://github.com/tailscale/tailscale
+
+detect:
+  command: "tailscale version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install tailscale"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id Tailscale.Tailscale --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "tailscale version"
+
+version:
+  current: "tailscale version"
+  latest: { github: tailscale/tailscale }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade tailscale"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id Tailscale.Tailscale --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: network

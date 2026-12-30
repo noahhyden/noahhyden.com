@@ -1,0 +1,31 @@
+id: ocrmypdf
+kind: cli-tool
+title: "ocrmypdf - adds an OCR text layer to scanned PDF files"
+description: >
+  OCRmyPDF adds an OCR text layer to scanned PDF files, making them
+  searchable and selectable while preserving the original page images.
+  https://github.com/ocrmypdf/OCRmyPDF
+
+detect:
+  command: "ocrmypdf --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install ocrmypdf"
+
+verify:
+  - command: "ocrmypdf --version"
+
+version:
+  current: "ocrmypdf --version"
+  latest: { github: ocrmypdf/OCRmyPDF }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade ocrmypdf"
+
+category: media

@@ -1,0 +1,31 @@
+id: pylint
+kind: cli-tool
+title: "pylint - a static code analyser for Python"
+description: >
+  Pylint is a static code analyser for Python that checks for errors,
+  enforces a coding standard, looks for code smells, and offers
+  refactoring suggestions. https://github.com/pylint-dev/pylint
+
+detect:
+  command: "pylint --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install pylint"
+
+verify:
+  - command: "pylint --version"
+
+version:
+  current: "pylint --version"
+  latest: { github: pylint-dev/pylint }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade pylint"
+
+category: text

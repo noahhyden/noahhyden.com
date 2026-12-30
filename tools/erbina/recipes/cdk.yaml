@@ -1,0 +1,31 @@
+id: cdk
+kind: cli-tool
+title: "aws-cdk - define cloud infrastructure using familiar programming languages (`cdk`)"
+description: >
+  The AWS Cloud Development Kit (CDK) lets you define cloud infrastructure
+  using familiar programming languages and provision it through
+  CloudFormation. https://github.com/aws/aws-cdk
+
+detect:
+  command: "cdk --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g aws-cdk"
+
+verify:
+  - command: "cdk --version"
+
+version:
+  current: "cdk --version"
+  latest: { github: aws/aws-cdk }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g aws-cdk"
+
+category: cloud

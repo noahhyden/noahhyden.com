@@ -1,0 +1,31 @@
+id: stylelint
+kind: cli-tool
+title: "stylelint - a mighty CSS linter that helps you avoid errors and enforce conventions"
+description: >
+  stylelint is a mighty, modern CSS linter that helps you avoid errors and
+  enforce conventions in your styles, supporting SCSS, Less and CSS-in-JS.
+  https://github.com/stylelint/stylelint
+
+detect:
+  command: "stylelint --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g stylelint"
+
+verify:
+  - command: "stylelint --version"
+
+version:
+  current: "stylelint --version"
+  latest: { github: stylelint/stylelint }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g stylelint"
+
+category: text

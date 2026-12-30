@@ -71,14 +71,16 @@ Build output lands in `dist/` (gitignored).
 
 Deploys are automatic. `.github/workflows/site-deploy.yml` builds the site on every push to `main` that touches `apps/site/` and uploads `dist/` to GitHub Pages with actions/deploy-pages; the Pages source is **GitHub Actions**, not a branch. A local `npm run build` is a preview only. The same workflow can be run by hand from the Actions tab (`workflow_dispatch`).
 
-The build fetches the GitHub API for the home page; if that fails, the page shows an error box in place of the list. The workflow sets `GH_BUILD_TOKEN` from the job's `GITHUB_TOKEN`, so the unauthenticated rate limit is not in play; the build reads only `GH_BUILD_TOKEN`, so a stray ambient token cannot break it.
+The build fetches the GitHub API for the home page; if that fails, the build fails and the last good page stays live. The workflow sets `GH_BUILD_TOKEN` from the job's `GITHUB_TOKEN`, so the unauthenticated rate limit is not in play; the build reads only `GH_BUILD_TOKEN`, so a stray ambient token cannot break it.
 
 ## 2. Why this exists
 
 It is the site served at noahhyden.com.
 
 <!-- BEGIN GENERATED:provenance -->
-Not recorded here. Provenance is filled in from git history once this directory is on `main`.
+`apps/site/` first appears **at this path** on **2026-12-30**, authored by **noahhyden**, in commit `97924b8d7883`.
+
+Derived from git history. This is the first time the path appeared, so a rename reads as new.
 <!-- END GENERATED:provenance -->
 
 ## 3. Decisions

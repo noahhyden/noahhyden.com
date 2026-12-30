@@ -1,0 +1,27 @@
+id: ncdu
+kind: cli-tool
+title: "ncdu - NCurses disk usage"
+description: >
+  ncdu is a disk usage analyzer with an ncurses interface, designed to
+  find wasted disk space quickly on remote servers over SSH.
+  https://code.blicky.net/yorhel/ncdu
+
+detect:
+  command: "ncdu --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install ncdu"
+
+verify:
+  - command: "ncdu --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade ncdu"
+
+category: files

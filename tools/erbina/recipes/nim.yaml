@@ -1,0 +1,31 @@
+id: nim
+kind: cli-tool
+title: "nim - an efficient, expressive, elegant statically typed compiled language"
+description: >
+  Nim is an efficient, expressive and elegant statically typed compiled
+  systems programming language that compiles to C, C++ and JavaScript.
+  https://github.com/nim-lang/Nim
+
+detect:
+  command: "nim --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install nim"
+
+verify:
+  - command: "nim --version"
+
+version:
+  current: "nim --version"
+  latest: { github: nim-lang/Nim }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade nim"
+
+category: languages

@@ -1,0 +1,37 @@
+id: fastmod
+kind: cli-tool
+title: "fastmod - a fast partial replacement for the codemod tool"
+description: >
+  fastmod is a fast, interactive partial replacement for the codemod tool
+  that helps you make large-scale, regex-based edits across a codebase.
+  https://github.com/facebookincubator/fastmod
+
+detect:
+  command: "fastmod --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install fastmod"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install fastmod"
+
+verify:
+  - command: "fastmod --version"
+
+version:
+  current: "fastmod --version"
+  latest: { github: facebookincubator/fastmod }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade fastmod"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install fastmod"
+
+category: text

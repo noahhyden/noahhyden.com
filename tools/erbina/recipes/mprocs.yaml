@@ -1,0 +1,43 @@
+id: mprocs
+kind: cli-tool
+title: "mprocs - run multiple commands in parallel with a TUI"
+description: >
+  mprocs runs multiple commands in parallel and shows each process in its
+  own pane in a TUI, a friendlier way to run a dev server, watcher and
+  worker together. https://github.com/pvolok/mprocs
+
+detect:
+  command: "mprocs --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install mprocs"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id pvolok.mprocs --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install mprocs"
+
+verify:
+  - command: "mprocs --version"
+
+version:
+  current: "mprocs --version"
+  latest: { github: pvolok/mprocs }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade mprocs"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id pvolok.mprocs --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install mprocs"
+
+category: terminal

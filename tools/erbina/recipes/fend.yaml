@@ -1,0 +1,43 @@
+id: fend
+kind: cli-tool
+title: "fend - an arbitrary-precision unit-aware calculator"
+description: >
+  fend is an arbitrary-precision unit-aware calculator that supports mixed
+  units, currencies, number bases and functions from an interactive or
+  one-shot CLI. https://github.com/printfn/fend
+
+detect:
+  command: "fend --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install fend"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id printfn.fend --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install fend"
+
+verify:
+  - command: "fend --version"
+
+version:
+  current: "fend --version"
+  latest: { github: printfn/fend }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade fend"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id printfn.fend --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install fend"
+
+category: misc

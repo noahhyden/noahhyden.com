@@ -1,0 +1,31 @@
+id: sops
+kind: cli-tool
+title: "sops - simple and flexible tool for managing secrets"
+description: >
+  sops is an editor of encrypted files that supports YAML, JSON, ENV, INI
+  and binary formats and encrypts with KMS, age, PGP and more.
+  https://github.com/getsops/sops
+
+detect:
+  command: "sops --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install sops"
+
+verify:
+  - command: "sops --version"
+
+version:
+  current: "sops --version"
+  latest: { github: getsops/sops }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade sops"
+
+category: security

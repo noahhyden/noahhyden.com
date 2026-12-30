@@ -1,0 +1,43 @@
+id: vivid
+kind: cli-tool
+title: "vivid - a generator for LS_COLORS with support for multiple color themes"
+description: >
+  vivid is a generator for the LS_COLORS environment variable, supporting
+  multiple themes and a database of file types for consistent colored
+  listings. https://github.com/sharkdp/vivid
+
+detect:
+  command: "vivid --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install vivid"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id sharkdp.vivid --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install vivid"
+
+verify:
+  - command: "vivid --version"
+
+version:
+  current: "vivid --version"
+  latest: { github: sharkdp/vivid }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade vivid"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id sharkdp.vivid --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install vivid"
+
+category: database

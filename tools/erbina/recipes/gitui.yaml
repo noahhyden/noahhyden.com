@@ -1,0 +1,43 @@
+id: gitui
+kind: cli-tool
+title: "gitui - blazing-fast terminal UI for git"
+description: >
+  GitUI provides a fast, keyboard-driven terminal interface to git, an
+  ergonomic alternative to the git CLI for staging, committing and
+  browsing. https://github.com/extrawurst/gitui
+
+detect:
+  command: "gitui --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install gitui"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id StephanDilly.gitui --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install gitui"
+
+verify:
+  - command: "gitui --version"
+
+version:
+  current: "gitui --version"
+  latest: { github: extrawurst/gitui }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade gitui"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id StephanDilly.gitui --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install gitui"
+
+category: git

@@ -1,0 +1,27 @@
+id: colordiff
+kind: cli-tool
+title: "colordiff - a tool to colorize diff output"
+description: >
+  colordiff is a Perl wrapper for diff that produces the same output but
+  with syntax highlighting, making added and removed lines easier to read.
+  https://www.colordiff.org/
+
+detect:
+  command: "colordiff --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install colordiff"
+
+verify:
+  - command: "colordiff --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade colordiff"
+
+category: text

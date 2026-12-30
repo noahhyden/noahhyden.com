@@ -1,0 +1,31 @@
+id: s-tui
+kind: cli-tool
+title: "s-tui - a terminal UI for monitoring your computer's CPU temperature, frequency, power and utilization"
+description: >
+  s-tui (Stress Terminal UI) is a terminal UI for monitoring your CPU's
+  temperature, frequency, power and utilization, with an optional
+  stress-test mode. https://github.com/amanusk/s-tui
+
+detect:
+  command: "s-tui --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install s-tui"
+
+verify:
+  - command: "s-tui --version"
+
+version:
+  current: "s-tui --version"
+  latest: { github: amanusk/s-tui }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade s-tui"
+
+category: benchmarking

@@ -1,0 +1,31 @@
+id: tilt
+kind: cli-tool
+title: "tilt - local Kubernetes development with no stress"
+description: >
+  Tilt powers a fast, smart development loop for teams building on
+  Kubernetes, watching your files and automatically rebuilding and
+  redeploying services. https://github.com/tilt-dev/tilt
+
+detect:
+  command: "tilt version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install tilt"
+
+verify:
+  - command: "tilt version"
+
+version:
+  current: "tilt version"
+  latest: { github: tilt-dev/tilt }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade tilt"
+
+category: kubernetes

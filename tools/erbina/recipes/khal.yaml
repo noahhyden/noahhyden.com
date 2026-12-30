@@ -1,0 +1,31 @@
+id: khal
+kind: cli-tool
+title: "khal - a standards-based CLI and terminal calendar program"
+description: >
+  khal is a standards-based command-line and terminal calendar program
+  that reads and writes iCalendar files, pairing with vdirsyncer for
+  CalDAV sync. https://github.com/pimutils/khal
+
+detect:
+  command: "khal --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install khal"
+
+verify:
+  - command: "khal --version"
+
+version:
+  current: "khal --version"
+  latest: { github: pimutils/khal }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade khal"
+
+category: terminal

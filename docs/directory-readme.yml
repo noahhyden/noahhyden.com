@@ -14,6 +14,12 @@ exclude:
     reason: GitHub shows .github/README.md as the repository front page in place of the root README.
   - path: tools/ataegina
     reason: Its README is the public page for the installer, so it keeps its own shape.
+  - path: tools/erbina
+    reason: Its README is the public MCP registry page, so it keeps its own shape.
+  - path: apps/von-neumann
+    reason: Its README.md is the front page of noahhyden/von-neumann, which vn.noahhyden.com is served from.
+  - path: packages/pimas
+    reason: Its README.md is the npm page of pimas-ui, so it follows npm, not this standard.
 
 # Exempt by name, wherever the directory is.
 exclude_names:

@@ -1,0 +1,40 @@
+id: magic-wormhole
+kind: cli-tool
+title: "magic-wormhole - get things from one computer to another, safely"
+description: >
+  magic-wormhole lets you securely transfer files and directories (and
+  short text) from one computer to another using a one-time,
+  human-pronounceable code.
+  https://github.com/magic-wormhole/magic-wormhole
+
+detect:
+  command: "wormhole --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install magic-wormhole"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id magic-wormhole.magic-wormhole --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install magic-wormhole"
+
+verify:
+  - command: "wormhole --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade magic-wormhole"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id magic-wormhole.magic-wormhole --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade magic-wormhole"
+
+category: network

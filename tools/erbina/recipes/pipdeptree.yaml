@@ -1,0 +1,31 @@
+id: pipdeptree
+kind: cli-tool
+title: "pipdeptree - display a dependency tree of installed Python packages"
+description: >
+  pipdeptree displays the dependency tree of installed Python packages,
+  helping you understand which package requires which and spot version
+  conflicts. https://github.com/tox-dev/pipdeptree
+
+detect:
+  command: "pipdeptree --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install pipdeptree"
+
+verify:
+  - command: "pipdeptree --version"
+
+version:
+  current: "pipdeptree --version"
+  latest: { github: tox-dev/pipdeptree }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade pipdeptree"
+
+category: packaging

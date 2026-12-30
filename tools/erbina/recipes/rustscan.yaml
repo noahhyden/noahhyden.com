@@ -1,0 +1,37 @@
+id: rustscan
+kind: cli-tool
+title: "rustscan - the modern port scanner"
+description: >
+  RustScan is a modern, extremely fast port scanner that finds open ports
+  in seconds and can hand them to nmap for deeper service detection.
+  https://github.com/RustScan/RustScan
+
+detect:
+  command: "rustscan --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install rustscan"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install rustscan"
+
+verify:
+  - command: "rustscan --version"
+
+version:
+  current: "rustscan --version"
+  latest: { github: RustScan/RustScan }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade rustscan"
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install rustscan"
+
+category: security

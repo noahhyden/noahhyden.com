@@ -1,0 +1,31 @@
+id: choose
+kind: cli-tool
+title: "choose - a human-friendly and fast alternative to cut and (sometimes) awk"
+description: >
+  choose is a human-friendly and fast alternative to cut (and sometimes
+  awk) for selecting fields from lines by index or range with intuitive
+  syntax. https://github.com/theryangeary/choose
+
+detect:
+  command: "choose --version"
+
+install:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install choose"
+
+verify:
+  - command: "choose --version"
+
+version:
+  current: "choose --version"
+  latest: { github: theryangeary/choose }
+
+update:
+  methods:
+    - id: cargo
+      when: "command -v cargo"
+      run: "cargo install choose"
+
+category: text

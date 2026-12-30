@@ -1,0 +1,31 @@
+id: degit
+kind: cli-tool
+title: "degit - straightforward project scaffolding"
+description: >
+  degit makes copies of git repositories without the history, a fast way
+  to scaffold a new project from a template repository or subdirectory.
+  https://github.com/Rich-Harris/degit
+
+detect:
+  command: "degit --version"
+
+install:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm install -g degit"
+
+verify:
+  - command: "degit --version"
+
+version:
+  current: "degit --version"
+  latest: { github: Rich-Harris/degit }
+
+update:
+  methods:
+    - id: npm
+      when: "command -v npm"
+      run: "npm update -g degit"
+
+category: git

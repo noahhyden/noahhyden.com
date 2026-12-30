@@ -1,0 +1,31 @@
+id: rbenv
+kind: cli-tool
+title: "rbenv - manage your app's Ruby environment"
+description: >
+  rbenv lets you pick a Ruby version per application and keeps it
+  consistent, using a lightweight shim approach without overriding shell
+  commands. https://github.com/rbenv/rbenv
+
+detect:
+  command: "rbenv --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install rbenv"
+
+verify:
+  - command: "rbenv --version"
+
+version:
+  current: "rbenv --version"
+  latest: { github: rbenv/rbenv }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade rbenv"
+
+category: languages

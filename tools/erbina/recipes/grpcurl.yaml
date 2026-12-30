@@ -1,0 +1,43 @@
+id: grpcurl
+kind: cli-tool
+title: "grpcurl - like cURL, but for gRPC"
+description: >
+  grpcurl is a command-line tool that lets you interact with gRPC servers,
+  much like curl does for HTTP, including reflection-based service
+  discovery. https://github.com/fullstorydev/grpcurl
+
+detect:
+  command: "grpcurl -version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install grpcurl"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id fullstorydev.grpcurl --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/fullstorydev/grpcurl/cmd/grpcurl@latest"
+
+verify:
+  - command: "grpcurl -version"
+
+version:
+  current: "grpcurl -version"
+  latest: { github: fullstorydev/grpcurl }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade grpcurl"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id fullstorydev.grpcurl --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+    - id: go
+      when: "command -v go"
+      run: "go install github.com/fullstorydev/grpcurl/cmd/grpcurl@latest"
+
+category: http

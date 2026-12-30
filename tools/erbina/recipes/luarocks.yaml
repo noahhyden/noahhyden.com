@@ -1,0 +1,33 @@
+id: luarocks
+kind: cli-tool
+title: "luarocks - the package manager for Lua modules"
+description: >
+  LuaRocks is the package manager for Lua modules, letting you create and
+  install Lua modules as self-contained packages called rocks.
+  https://luarocks.org/
+
+detect:
+  command: "luarocks --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install luarocks"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id DEVCOM.Lua --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "luarocks --version"
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade luarocks"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id DEVCOM.Lua --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: packaging

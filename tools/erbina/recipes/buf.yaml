@@ -1,0 +1,37 @@
+id: buf
+kind: cli-tool
+title: "buf - the best way to work with Protocol Buffers"
+description: >
+  Buf provides modern Protocol Buffers tooling: linting, breaking-change
+  detection, code generation and a schema registry, replacing fragile
+  protoc invocations. https://github.com/bufbuild/buf
+
+detect:
+  command: "buf --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install buf"
+    - id: winget
+      when: "winget --version"
+      run: "winget install -e --id bufbuild.buf --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+verify:
+  - command: "buf --version"
+
+version:
+  current: "buf --version"
+  latest: { github: bufbuild/buf }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade buf"
+    - id: winget
+      when: "winget --version"
+      run: "winget upgrade -e --id bufbuild.buf --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity"
+
+category: text

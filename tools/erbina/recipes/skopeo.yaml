@@ -1,0 +1,31 @@
+id: skopeo
+kind: cli-tool
+title: "skopeo - work with remote container images registries"
+description: >
+  skopeo performs operations on container images and image registries
+  without a daemon: inspect, copy, sign and delete images across
+  registries. https://github.com/containers/skopeo
+
+detect:
+  command: "skopeo --version"
+
+install:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew install skopeo"
+
+verify:
+  - command: "skopeo --version"
+
+version:
+  current: "skopeo --version"
+  latest: { github: containers/skopeo }
+
+update:
+  methods:
+    - id: homebrew
+      when: "command -v brew"
+      run: "brew upgrade skopeo"
+
+category: containers

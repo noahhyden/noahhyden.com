@@ -1,0 +1,31 @@
+id: pdm
+kind: cli-tool
+title: "pdm - a modern Python package and dependency manager supporting the latest PEP standards"
+description: >
+  PDM is a modern Python package and dependency manager supporting the
+  latest PEP standards, with PEP 582 support and a fast resolver, an
+  alternative to Poetry. https://github.com/pdm-project/pdm
+
+detect:
+  command: "pdm --version"
+
+install:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx install pdm"
+
+verify:
+  - command: "pdm --version"
+
+version:
+  current: "pdm --version"
+  latest: { github: pdm-project/pdm }
+
+update:
+  methods:
+    - id: pipx
+      when: "command -v pipx"
+      run: "pipx upgrade pdm"
+
+category: packaging
