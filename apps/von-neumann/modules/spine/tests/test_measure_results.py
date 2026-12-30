@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from experiments.measure import _dwell_fraction, _t100
 from spine.run import derive_settle_time_years
 from spine.scenario import SpineScenario
@@ -30,7 +29,9 @@ def test_copy_time_robustness_matches_fold() -> None:
     got = _dwell_fraction(cfg["policy"], nominal, n_stars=cfg["n_stars"], seed=cfg["seed"])
     assert got == pytest.approx(d["nominal"]["dwell_fraction"], rel=1e-9)
     for entry in d["sweep"][:3]:
-        f = _dwell_fraction(cfg["policy"], entry["settle_years"], n_stars=cfg["n_stars"], seed=cfg["seed"])
+        f = _dwell_fraction(
+            cfg["policy"], entry["settle_years"], n_stars=cfg["n_stars"], seed=cfg["seed"]
+        )
         assert f == pytest.approx(entry["dwell_fraction"], rel=1e-9), f"mult {entry['multiplier']}"
 
 

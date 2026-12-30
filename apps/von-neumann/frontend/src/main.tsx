@@ -1177,9 +1177,7 @@ function PapersSurface() {
                   </Note>
                 ) : null}
                 <p><a class="src-link" href={p.pdf} target="_blank" rel="noopener noreferrer">Read the latest typeset PDF ({p.pdf})</a></p>
-                {/* Every commit touching this paper is a version (issue #7). Each row
-                    links its archived PDF when one exists, else the frozen source on
-                    GitHub. The list is git-derived at build time (PAPER_VERSIONS). */}
+                {/* Every commit touching this paper is a version: its archived PDF, else the frozen source on GitHub. */}
                 <Show when={() => (PAPER_VERSIONS[p.slug] || []).length > 1}>
                   <Accordion title="Versions" count={() => (PAPER_VERSIONS[p.slug] || []).length}>
                     <For each={() => PAPER_VERSIONS[p.slug] || []}>

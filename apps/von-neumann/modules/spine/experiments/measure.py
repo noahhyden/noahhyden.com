@@ -7,11 +7,10 @@ import sys
 from pathlib import Path
 from statistics import median
 
-from swarm.models import SwarmParams
-from swarm.sim import simulate_swarm
-
 from spine.run import DAYS_PER_JULIAN_YEAR, derive_settle_time_years
 from spine.scenario import SpineScenario
+from swarm.models import SwarmParams
+from swarm.sim import simulate_swarm
 
 RESULTS = Path(__file__).resolve().parent / "results"
 
@@ -33,21 +32,19 @@ def _t100(
     offspring: int = 2,
 ) -> float | None:
     """Fill time (years to 100% settled) for one swarm run. Event mode is dt-independent."""
-    kw: dict[str, object] = dict(
-        n_stars=n_stars,
-        offspring_per_settlement=offspring,
-        settle_time_years=settle_years,
-        policy=policy,
-        stepping=stepping,
-    )
+    kw: dict[str, object] = {
+        "n_stars": n_stars,
+        "offspring_per_settlement": offspring,
+        "settle_time_years": settle_years,
+        "policy": policy,
+        "stepping": stepping,
+    }
     if stepping == "fixed":
         kw["dt_years"] = dt_years
     return simulate_swarm(SwarmParams(**kw), seed=seed).t100_years  # type: ignore[arg-type]
 
 
-def _dwell_fraction(
-    policy: str, settle_years: float, *, n_stars: int, seed: int
-) -> float | None:
+def _dwell_fraction(policy: str, settle_years: float, *, n_stars: int, seed: int) -> float | None:
     """One dwell as a fraction of the whole fill, event mode (the analytic separation)."""
     t100 = _t100(policy, settle_years, n_stars=n_stars, seed=seed)
     return (settle_years / t100) if (t100 and t100 > 0) else None
@@ -57,6 +54,7 @@ def _break_even_multiplier(
     policy: str, nominal_settle: float, *, n_stars: int, seed: int, bar: float = NEGLIGIBLE_BAR
 ) -> dict:
     """The copy-time multiplier at which the dwell fraction first reaches ``bar``."""
+
     def frac(mult: float) -> float:
         f = _dwell_fraction(policy, nominal_settle * mult, n_stars=n_stars, seed=seed)
         # If the fill never completes (dwell so large the front stalls under max_years), the dwell is by then a large share of exploration - treat as above the bar.
@@ -67,7 +65,12 @@ def _break_even_multiplier(
     while frac(hi) < bar and hi < 1e6:
         lo, hi = hi, hi * 10.0
     if frac(hi) < bar:
-        return {"reached": False, "multiplier": None, "copy_time_days": None, "fraction_at": frac(hi)}
+        return {
+            "reached": False,
+            "multiplier": None,
+            "copy_time_days": None,
+            "fraction_at": frac(hi),
+        }
     # Bisect in log space for the crossing.
     for _ in range(20):
         mid = (lo * hi) ** 0.5
@@ -148,7 +151,9 @@ def _quartiles(xs: list[float]) -> dict:
     return {"median": median(ys), "q25": q(0.25), "q75": q(0.75), "min": ys[0], "max": ys[-1]}
 
 
-def m_dwell_tax(sc: SpineScenario, *, n_stars: int | None = None, n_seeds: int = len(SEEDS)) -> dict:
+def m_dwell_tax(
+    sc: SpineScenario, *, n_stars: int | None = None, n_seeds: int = len(SEEDS)
+) -> dict:
     """The manufacturing dwell's galactic cost, measured A/B over a seed ensemble (C6)."""
     nominal = derive_settle_time_years(sc)
     n_stars = sc.tax_n_stars if n_stars is None else n_stars

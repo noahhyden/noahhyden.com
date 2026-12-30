@@ -74,18 +74,20 @@ def fig_margin() -> Path:
         xytext=(nominal["copy_time_days"] * 1.6, nominal["dwell_fraction"] * 6),
         fontsize=7,
         color="#333333",
-        arrowprops=dict(arrowstyle="-", color="#999999", lw=0.6),
+        arrowprops={"arrowstyle": "-", "color": "#999999", "lw": 0.6},
     )
 
     # break-even marker
-    ax.plot([be["copy_time_days"]], [be["fraction_at"]], "s", color="#b03a2e", markersize=4, zorder=4)
+    ax.plot(
+        [be["copy_time_days"]], [be["fraction_at"]], "s", color="#b03a2e", markersize=4, zorder=4
+    )
     ax.annotate(
         f"break-even\n{be['multiplier']:.0f}x nominal",
         xy=(be["copy_time_days"], be["fraction_at"]),
         xytext=(be["copy_time_days"] * 0.02, be["fraction_at"] * 0.18),
         fontsize=7,
         color="#b03a2e",
-        arrowprops=dict(arrowstyle="-", color="#b03a2e", lw=0.6),
+        arrowprops={"arrowstyle": "-", "color": "#b03a2e", "lw": 0.6},
     )
 
     ax.set_xlabel("copy time (days, log scale)")
@@ -106,9 +108,11 @@ def fig_dwell_tax() -> Path:
     fig, ax = plt.subplots(figsize=(COLW, COLW * GOLDEN))
     ax.axhline(0.0, color="#888888", linewidth=0.7, zorder=1)
 
-    for i, (key, label, color) in enumerate(order):
+    for i, (key, _, color) in enumerate(order):
         block = d["ensemble"][key]
-        taxes = [r["tax_fraction"] * 100 for r in block["per_seed"] if r["tax_fraction"] is not None]
+        taxes = [
+            r["tax_fraction"] * 100 for r in block["per_seed"] if r["tax_fraction"] is not None
+        ]
         stats = block["stats"]
         # jittered strip of per-seed points (deterministic jitter by index, no RNG)
         n = len(taxes)
@@ -126,7 +130,9 @@ def fig_dwell_tax() -> Path:
                 zorder=2,
             )
         )
-        ax.plot([i - 0.28, i + 0.28], [stats["median"] * 100] * 2, color=color, linewidth=1.6, zorder=4)
+        ax.plot(
+            [i - 0.28, i + 0.28], [stats["median"] * 100] * 2, color=color, linewidth=1.6, zorder=4
+        )
         ax.text(
             i,
             stats["max"] * 100 + 0.6,
