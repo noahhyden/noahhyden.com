@@ -132,16 +132,6 @@ async function bundlePage(page) {
   return import(pathToFileURL(join(CACHE, `${page}.mjs`)).href + `?t=${process.hrtime.bigint()}`);
 }
 
-// The only script a page ships: inline theme toggle in <head>, sets data-theme before first paint.
-const THEME_JS =
-  `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}` +
-  `document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('theme-toggle');if(!b)return;` +
-  `b.addEventListener('click',function(){var c=document.documentElement.getAttribute('data-theme');` +
-  `if(!c)c=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';var n=c==='dark'?'light':'dark';` +
-  `document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}})})})();`;
-const THEME_SCRIPT = `<script>${THEME_JS}</script>`;
-const THEME_KB = (Buffer.byteLength(THEME_JS) / 1024).toFixed(1);
-
 function sitemap(routes) {
   const urls = routes
     .map((r) => `  <url><loc>https://noahhyden.com${r.url}</loc></url>`)
@@ -161,7 +151,9 @@ async function main() {
     platform: "node",
     logLevel: "warning",
   });
-  const { headHTML, TOKENS } = await import(pathToFileURL(join(CACHE, "design.mjs")).href);
+  const { headHTML, THEME_JS, TOKENS } = await import(pathToFileURL(join(CACHE, "design.mjs")).href);
+  const THEME_SCRIPT = `<script>${THEME_JS}</script>`;
+  const THEME_KB = (Buffer.byteLength(THEME_JS) / 1024).toFixed(1);
 
   await rm(OUT, { recursive: true, force: true });
 

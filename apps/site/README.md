@@ -58,7 +58,7 @@ apps/site/
   build.mjs            the whole build (route loop, islands, fonts, sitemap)
   package.json         build/serve scripts; pimas-ui + fonts as deps
   src/
-    design.ts          colour/type tokens, base CSS, <head> builder, metric sentinels
+    design.ts          colour/type tokens, base CSS, theme script, <head> builder, metric sentinels; apps/von-neumann/frontend builds on it
     gh.ts              GitHub API request headers
     components/        Shell, Nav, Footer, Azulejo, icons
     pages/             one .tsx per route (export default + `export const meta`)

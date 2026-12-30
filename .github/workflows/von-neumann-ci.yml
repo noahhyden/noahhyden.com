@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'apps/von-neumann/**'
+      - 'apps/site/src/design.ts'
       - '.github/workflows/von-neumann-ci.yml'
   push:
     branches: [main]
     paths:
       - 'apps/von-neumann/**'
+      - 'apps/site/src/design.ts'
       - '.github/workflows/von-neumann-ci.yml'
   workflow_dispatch:
 
@@ -51,6 +53,7 @@ jobs:
               - '.github/workflows/von-neumann-ci.yml'
             frontend:
               - 'apps/von-neumann/frontend/**'
+              - 'apps/site/src/design.ts'
               - 'apps/von-neumann/papers/**'
               - '.github/workflows/von-neumann-ci.yml'
 
