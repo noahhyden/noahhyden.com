@@ -620,23 +620,24 @@ def _search_score(query: str, summary: dict[str, Any]) -> int:
     return score
 
 
-@mcp.tool
+@mcp.tool(
+    description="""Find recipes by keyword and/or filter, so you don't have to scan everything.
+
+`query` is matched (case-insensitively) against each recipe's id, title,
+and description, and results are ranked by relevance (id/title hits beat
+description hits). `category` restricts to one taxonomy bucket
+(e.g. "kubernetes", "search", "http" - see `CATEGORIES`); `kind` restricts to
+cli-tool|mcp-server|profile. With no query and no filters this returns every
+recipe in id order. `limit` caps the returned page;
+`count` is the total number of matches before truncation.
+"""
+)
 def search_recipes(
     query: str = "",
     category: str | None = None,
     kind: str | None = None,
     limit: int = 50,
 ) -> dict[str, Any]:
-    """Find recipes by keyword and/or filter, so you don't have to scan everything.
-
-    `query` is matched (case-insensitively) against each recipe's id, title,
-    and description, and results are ranked by relevance (id/title hits beat
-    description hits). `category` restricts to one taxonomy bucket
-    (e.g. "kubernetes", "search", "http" - see `CATEGORIES`); `kind` restricts to
-    cli-tool|mcp-server|profile. With no query and no filters this returns every
-    recipe in id order. `limit` caps the returned page;
-    `count` is the total number of matches before truncation.
-    """
     if category is not None and category not in CATEGORIES:
         return {"error": f"category must be one of {list(CATEGORIES)}"}
     if kind is not None and kind not in VALID_KINDS:
@@ -673,15 +674,16 @@ def search_recipes(
     }
 
 
-@mcp.tool
+@mcp.tool(
+    description="""A domain map of the registry: every category that has recipes, with how
+many and a few example ids. Call this to see what erbina COVERS at a glance
+(e.g. "kubernetes: 26, languages: 40, git: 29"), then drill into one with
+`search_recipes(category=...)`. Categories partition the registry - each
+recipe has exactly one - so the counts sum to the total recipe count. Sorted
+by count (descending), then category name.
+"""
+)
 def list_categories() -> dict[str, Any]:
-    """A domain map of the registry: every category that has recipes, with how
-    many and a few example ids. Call this to see what erbina COVERS at a glance
-    (e.g. "kubernetes: 26, languages: 40, git: 29"), then drill into one with
-    `search_recipes(category=...)`. Categories partition the registry - each
-    recipe has exactly one - so the counts sum to the total recipe count. Sorted
-    by count (descending), then category name.
-    """
     buckets: dict[str, list[str]] = {}
     for rid in _recipe_ids():
         try:
@@ -699,7 +701,22 @@ def list_categories() -> dict[str, Any]:
     return {"count": len(rows), "categories": rows}
 
 
-@mcp.tool
+@mcp.tool(
+    description="""Install + configure + verify a recipe, idempotently.
+
+If the recipe declares `requires: [<id>, …]`, each prerequisite is bootstrapped
+first (idempotently, depth-first; a shared prereq runs once; a cyclic one is
+skipped) and a failed prerequisite aborts before this recipe installs. Then
+phases: detect (skip install if already present) -> install (first method whose
+`when:` guard passes) -> configure (tool-specific wiring; skipped if already
+present unless force_configure) -> verify (commands that must exit 0).
+
+Set dry_run=true to get the full plan (including `requires`) without executing.
+`scope` (local|project|user) targets where an mcp-server recipe is wired.
+`project_dir` is the working dir for configure steps (e.g. where
+`ataegina init` runs).
+"""
+)
 def bootstrap(
     recipe_id: str,
     scope: str = "user",
@@ -707,21 +724,6 @@ def bootstrap(
     project_dir: str | None = None,
     force_configure: bool = False,
 ) -> dict[str, Any]:
-    """
-    Install + configure + verify a recipe, idempotently.
-
-    If the recipe declares `requires: [<id>, …]`, each prerequisite is bootstrapped
-    first (idempotently, depth-first; a shared prereq runs once; a cyclic one is
-    skipped) and a failed prerequisite aborts before this recipe installs. Then
-    phases: detect (skip install if already present) -> install (first method whose
-    `when:` guard passes) -> configure (tool-specific wiring; skipped if already
-    present unless force_configure) -> verify (commands that must exit 0).
-
-    Set dry_run=true to get the full plan (including `requires`) without executing.
-    `scope` (local|project|user) targets where an mcp-server recipe is wired.
-    `project_dir` is the working dir for configure steps (e.g. where
-    `ataegina init` runs).
-    """
     return _bootstrap_recipe(recipe_id, scope, dry_run, project_dir, force_configure, set(), ())
 
 
@@ -865,17 +867,17 @@ def _bootstrap_recipe(
     return report
 
 
-@mcp.tool
-def check_updates(recipe_id: str | None = None, project_dir: str | None = None) -> dict[str, Any]:
-    """
-    Report whether installed tools have newer versions available - read-only.
+@mcp.tool(
+    description="""Report whether installed tools have newer versions available - read-only.
 
-    For each recipe that declares a `version:` block (with `current` + `latest`
-    commands), erbina confirms the tool is installed (via `detect`), then runs the
-    two version commands and compares them. Pass a `recipe_id` to check one tool,
-    or omit it to check every recipe that supports update checks. Nothing is
-    installed or changed; to apply an update, re-run `bootstrap`.
-    """
+For each recipe that declares a `version:` block (with `current` + `latest`
+commands), erbina confirms the tool is installed (via `detect`), then runs the
+two version commands and compares them. Pass a `recipe_id` to check one tool,
+or omit it to check every recipe that supports update checks. Nothing is
+installed or changed; to apply an update, re-run `bootstrap`.
+"""
+)
+def check_updates(recipe_id: str | None = None, project_dir: str | None = None) -> dict[str, Any]:
     ids = [recipe_id] if recipe_id else _recipe_ids()
     checked: list[dict[str, Any]] = []
     for rid in ids:
@@ -969,7 +971,16 @@ def _run_verify(recipe: dict[str, Any], scope: str, project_dir: str | None) -> 
     return results, all_ok
 
 
-@mcp.tool
+@mcp.tool(
+    description="""Update an already-installed tool, then re-run its `verify` as a safety net.
+
+Runs the recipe's `update:` methods - the first whose `when:` guard
+passes - then re-runs `verify`. If verify fails, the update is reported failed
+and flagged (the tool may be broken). Set dry_run=true to see the exact
+command without executing. Only updates a tool that is already installed; run
+`bootstrap` first otherwise. A pinned tool is refused unless force=true.
+"""
+)
 def update(
     recipe_id: str,
     scope: str = "user",
@@ -977,15 +988,6 @@ def update(
     project_dir: str | None = None,
     force: bool = False,
 ) -> dict[str, Any]:
-    """
-    Update an already-installed tool, then re-run its `verify` as a safety net.
-
-    Runs the recipe's `update:` methods - the first whose `when:` guard
-    passes - then re-runs `verify`. If verify fails, the update is reported failed
-    and flagged (the tool may be broken). Set dry_run=true to see the exact
-    command without executing. Only updates a tool that is already installed; run
-    `bootstrap` first otherwise. A pinned tool is refused unless force=true.
-    """
     if scope not in VALID_SCOPES:
         return {"error": f"scope must be one of {VALID_SCOPES}"}
     recipe = _load_recipe(recipe_id)
@@ -1083,22 +1085,22 @@ def update(
     return report
 
 
-@mcp.tool
+@mcp.tool(
+    description="""Reverse an install: run the recipe's `uninstall:` methods, confirm the
+tool is actually gone (re-run detect), and forget it in the state manifest.
+
+Destructive - like bootstrap, show the user the command and confirm first; set
+dry_run=true to see the exact command without running it. Only recipes that
+declare an `uninstall:` block can be removed (erbina never guesses how to delete
+a tool). An mcp-server recipe is unwired from the scope that holds it (as `remove_mcp`). A tool that is already
+absent is reported so (and any stale state record is cleaned up).
+"""
+)
 def uninstall(
     recipe_id: str,
     dry_run: bool = False,
     project_dir: str | None = None,
 ) -> dict[str, Any]:
-    """
-    Reverse an install: run the recipe's `uninstall:` methods, confirm the
-    tool is actually gone (re-run detect), and forget it in the state manifest.
-
-    Destructive - like bootstrap, show the user the command and confirm first; set
-    dry_run=true to see the exact command without running it. Only recipes that
-    declare an `uninstall:` block can be removed (erbina never guesses how to delete
-    a tool). An mcp-server recipe is unwired from the scope that holds it (as `remove_mcp`). A tool that is already
-    absent is reported so (and any stale state record is cleaned up).
-    """
     recipe = _load_recipe(recipe_id)
     if recipe.get("kind") == "mcp-server":
         res = _remove_mcp(recipe_id, None, dry_run)
@@ -1164,16 +1166,16 @@ def uninstall(
     return report
 
 
-@mcp.tool
-def pin(recipe_id: str, pinned: bool = True) -> dict[str, Any]:
-    """
-    Pin (or unpin) a tool so automatic updates skip it.
+@mcp.tool(
+    description="""Pin (or unpin) a tool so automatic updates skip it.
 
-    A pinned tool is flagged by `check_updates` and excluded from its
-    `updates_available` list, and `update` refuses it unless called with
-    force=true. Call `pin(recipe_id, pinned=false)` to unpin. Pinning is recorded
-    in the state manifest and does not install or change the tool.
-    """
+A pinned tool is flagged by `check_updates` and excluded from its
+`updates_available` list, and `update` refuses it unless called with
+force=true. Call `pin(recipe_id, pinned=false)` to unpin. Pinning is recorded
+in the state manifest and does not install or change the tool.
+"""
+)
+def pin(recipe_id: str, pinned: bool = True) -> dict[str, Any]:
     if recipe_id not in _recipe_ids():
         return {"error": f"no recipe '{recipe_id}'. Available: {', '.join(_recipe_ids()) or '(none)'}"}
     state = _read_state()
@@ -1193,14 +1195,14 @@ def pin(recipe_id: str, pinned: bool = True) -> dict[str, Any]:
     }
 
 
-@mcp.tool
+@mcp.tool(
+    description="""Show where MCP servers are configured across Claude Code's scopes - one place
+that knows what's installed where. Reads user scope (~/.claude.json top-level),
+local scope (~/.claude.json per-project), and project scope (.mcp.json in
+project_dir or CWD). Read-only.
+"""
+)
 def audit_scopes(project_dir: str | None = None) -> dict[str, Any]:
-    """
-    Show where MCP servers are configured across Claude Code's scopes - one place
-    that knows what's installed where. Reads user scope (~/.claude.json top-level),
-    local scope (~/.claude.json per-project), and project scope (.mcp.json in
-    project_dir or CWD). Read-only.
-    """
     cj = _claude_json()
     proj_root = _resolve_project_root(project_dir)
     root_str = str(proj_root) if proj_root is not None else f"{project_dir!r} (could not be resolved)"
@@ -1233,14 +1235,14 @@ def audit_scopes(project_dir: str | None = None) -> dict[str, Any]:
     }
 
 
-@mcp.tool
+@mcp.tool(
+    description="""Health-check every configured MCP server (via `claude mcp list`) and report
+which ones fail to connect - stale/dead servers that are candidates for
+removal. Each result is annotated with the scope(s) it lives in, so removal
+knows where to delete it. Read-only.
+"""
+)
 def find_dead_mcps(project_dir: str | None = None) -> dict[str, Any]:
-    """
-    Health-check every configured MCP server (via `claude mcp list`) and report
-    which ones fail to connect - stale/dead servers that are candidates for
-    removal. Each result is annotated with the scope(s) it lives in, so removal
-    knows where to delete it. Read-only.
-    """
     servers = _parse_mcp_list(project_dir)
     smap = _scope_map(project_dir)
     for s in servers:
@@ -1259,16 +1261,16 @@ def find_dead_mcps(project_dir: str | None = None) -> dict[str, Any]:
     }
 
 
-@mcp.tool
+@mcp.tool(
+    description="""Health-check the CLI tools erbina has installed (from its state manifest):
+re-run each recorded tool's `detect` (is it still present?) and, when present,
+its `verify` (does it still run?), classifying each as healthy / missing /
+broken; an mcp-server record is healthy when it connects (via `claude mcp
+list`) and missing otherwise. Read-only - it runs only the recipe's own
+non-destructive detect/verify commands.
+"""
+)
 def doctor(project_dir: str | None = None) -> dict[str, Any]:
-    """
-    Health-check the CLI tools erbina has installed (from its state manifest):
-    re-run each recorded tool's `detect` (is it still present?) and, when present,
-    its `verify` (does it still run?), classifying each as healthy / missing /
-    broken; an mcp-server record is healthy when it connects (via `claude mcp
-    list`) and missing otherwise. Read-only - it runs only the recipe's own
-    non-destructive detect/verify commands.
-    """
     recorded = _read_state()["tools"]
     healthy: list[str] = []
     problems: list[dict[str, Any]] = []
@@ -1344,16 +1346,16 @@ def _remove_mcp(name: str, scope: str | None, dry_run: bool) -> dict[str, Any]:
     }
 
 
-@mcp.tool
-def remove_mcp(name: str, scope: str | None = None, dry_run: bool = False) -> dict[str, Any]:
-    """
-    Remove a configured MCP server by name (e.g. a dead one surfaced by
-    `find_dead_mcps`). If `scope` is omitted, erbina resolves which scope holds
-    it; pass it explicitly if the same name exists in more than one scope.
+@mcp.tool(
+    description="""Remove a configured MCP server by name (e.g. a dead one surfaced by
+`find_dead_mcps`). If `scope` is omitted, erbina resolves which scope holds
+it; pass it explicitly if the same name exists in more than one scope.
 
-    Destructive - run `find_dead_mcps` and confirm with the user first. Set
-    dry_run=true to see the exact `claude mcp remove` command without running it.
-    """
+Destructive - run `find_dead_mcps` and confirm with the user first. Set
+dry_run=true to see the exact `claude mcp remove` command without running it.
+"""
+)
+def remove_mcp(name: str, scope: str | None = None, dry_run: bool = False) -> dict[str, Any]:
     return _remove_mcp(name, scope, dry_run)
 
 

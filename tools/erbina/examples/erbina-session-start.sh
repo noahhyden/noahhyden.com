@@ -1,14 +1,5 @@
 #!/usr/bin/env bash
-# erbina - OPT-IN SessionStart hook.
-#
-# This script does NOT run erbina (erbina is an MCP server with no CLI). It only
-# prints a SessionStart hook payload whose `additionalContext` nudges the agent
-# to call erbina's `check_updates` tool at the start of a session and surface any
-# available tool updates for your confirmation. Nothing is installed or updated
-# automatically.
-#
-# Enable it by pointing a SessionStart hook at this file - see the README
-# ("Enabling automatic checks (opt-in)"). Remove the hook to turn it off.
+# Opt-in SessionStart hook: only nudges the agent to call check_updates, installs nothing (README).
 cat <<'JSON'
 {
   "hookSpecificOutput": {
