@@ -42,8 +42,17 @@ def guards_conclusion(branch: str, sha: str) -> str | None:
     deadline = time.monotonic() + WAIT_S
     while time.monotonic() < deadline:
         res = run(
-            "gh", "run", "list", "--workflow", GUARDS, "--branch", branch,
-            "--event", "workflow_dispatch", "--json", "headSha,status,conclusion",
+            "gh",
+            "run",
+            "list",
+            "--workflow",
+            GUARDS,
+            "--branch",
+            branch,
+            "--event",
+            "workflow_dispatch",
+            "--json",
+            "headSha,status,conclusion",
             check=False,
         )
         for found in json.loads(res.stdout) if res.returncode == 0 else []:
@@ -54,7 +63,19 @@ def guards_conclusion(branch: str, sha: str) -> str | None:
 
 
 def older_prs() -> list[int]:
-    res = run("gh", "pr", "list", "--base", BASE, "--state", "open", "--limit", "200", "--json", "number,headRefName")
+    res = run(
+        "gh",
+        "pr",
+        "list",
+        "--base",
+        BASE,
+        "--state",
+        "open",
+        "--limit",
+        "200",
+        "--json",
+        "number,headRefName",
+    )
     return [p["number"] for p in json.loads(res.stdout) if p["headRefName"].startswith(PREFIX)]
 
 
@@ -72,7 +93,9 @@ def main() -> int:
     sha = run("git", "rev-parse", "HEAD").stdout.strip()
     run("git", "push", "origin", branch)
     older = older_prs()
-    url = run("gh", "pr", "create", "--base", BASE, "--head", branch, "--title", TITLE, "--body", BODY).stdout.strip()
+    url = run(
+        "gh", "pr", "create", "--base", BASE, "--head", branch, "--title", TITLE, "--body", BODY
+    ).stdout.strip()
     # Closed only once the replacement is open, so a failure never leaves none.
     for number in older:
         if run("gh", "pr", "close", str(number), "--delete-branch", check=False).returncode:
@@ -81,7 +104,9 @@ def main() -> int:
     run("gh", "workflow", "run", GUARDS, "--ref", branch)
     conclusion = guards_conclusion(branch, sha)
     if conclusion != "success":
-        print(f"::error::{GUARDS} on {url} ended {conclusion or 'without a result in time'}; not merging")
+        print(
+            f"::error::{GUARDS} on {url} ended {conclusion or 'without a result in time'}; not merging"
+        )
         return 1
     run("gh", "pr", "merge", url, "--squash", "--delete-branch", "--match-head-commit", sha)
     return 0

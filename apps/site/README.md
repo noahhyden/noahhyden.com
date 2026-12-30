@@ -7,9 +7,21 @@ Source for [noahhyden.com](https://noahhyden.com), a personal site for Noah Hyde
 ## 1. What is here
 
 <!-- BEGIN GENERATED:inventory -->
+`apps/site/` has **2** immediate subdirectories and **5** tracked files of its own.
+
+| Subdirectory | Own README | Purpose |
+|---|---|---|
+| `AGENTS.d/` | exempt | - |
+| `src/` | not yet | - |
+
+- `.gitignore`
+- `build.mjs`
+- `package-lock.json`
+- `package.json`
+- `tsconfig.json`
 <!-- END GENERATED:inventory -->
 
-**What belongs here.** The site and everything only it uses. It is authored in [pimas](https://github.com/noahhyden/pimas) (a from-scratch reactive UI framework, published to npm as `pimas-ui`). The source of truth is `src/`. `build.mjs` renders it to `dist/`, and GitHub Actions uploads that to GitHub Pages on every push to `main`. No build output is committed.
+**What belongs here.** The site and everything only it uses. It is authored in [pimas](https://github.com/noahhyden/pimas) (a from-scratch reactive UI framework, published to npm as `pimas-ui`). The source of truth is `src/`. `build.mjs` renders it to `dist/`, and GitHub Actions uploads that to GitHub Pages. No build output is committed.
 
 ## Properties
 
@@ -57,23 +69,27 @@ Build output lands in `dist/` (gitignored).
 
 ## Deploy
 
-Deploys are automatic. `.github/workflows/site-deploy.yml` builds the site on every push to `main` and uploads `dist/` to GitHub Pages with actions/deploy-pages; the Pages source is **GitHub Actions**, not a branch. A local `npm run build` is a preview only. The same workflow can be run by hand from the Actions tab (`workflow_dispatch`).
+Deploys are automatic. `.github/workflows/site-deploy.yml` builds the site on every push to `main` that touches `apps/site/` and uploads `dist/` to GitHub Pages with actions/deploy-pages; the Pages source is **GitHub Actions**, not a branch. A local `npm run build` is a preview only. The same workflow can be run by hand from the Actions tab (`workflow_dispatch`).
 
-The build fetches the GitHub API for the home page. The workflow sets `GH_BUILD_TOKEN` from the job's `GITHUB_TOKEN`, so the unauthenticated rate limit is not in play; the build reads only `GH_BUILD_TOKEN`, so a stray ambient token cannot break it.
+The build fetches the GitHub API for the home page; if that fails, the page shows an error box in place of the list. The workflow sets `GH_BUILD_TOKEN` from the job's `GITHUB_TOKEN`, so the unauthenticated rate limit is not in play; the build reads only `GH_BUILD_TOKEN`, so a stray ambient token cannot break it.
 
 ## 2. Why this exists
 
 It is the site served at noahhyden.com.
 
 <!-- BEGIN GENERATED:provenance -->
+Not recorded here. Provenance is filled in from git history once this directory is on `main`.
 <!-- END GENERATED:provenance -->
 
 ## 3. Decisions
 
 <!-- BEGIN GENERATED:decisions -->
+No ADR names this directory in its `Affects` line. The log is [`docs/architecture/adr/`](/docs/architecture/adr/).
 <!-- END GENERATED:decisions -->
 
 ## Backlinks
 
 <!-- BEGIN GENERATED:backlinks -->
+- Up: [`apps/`](/apps/README.md)
+- Standard this file follows: [`docs/directory-readme-standard.md`](/docs/directory-readme-standard.md)
 <!-- END GENERATED:backlinks -->

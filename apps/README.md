@@ -2,28 +2,38 @@
 
 # `apps/`
 
-Things that are deployed or run, one directory each.
+Things with a URL, one directory each.
 
 ## 1. What is here
 
 <!-- BEGIN GENERATED:inventory -->
+`apps/` has **1** immediate subdirectory and **0** tracked files of its own.
+
+| Subdirectory | Own README | Purpose |
+|---|---|---|
+| `site/` | yes | Source for [noahhyden.com](https://noahhyden.com), a personal site for Noah Hyden, prerendered to static HTML |
 <!-- END GENERATED:inventory -->
 
-**What belongs here.** A project that is built and then deployed or run. Code that exists to be imported by other code is a package, not an app.
+**What belongs here.** A project that is built and published at an address of its own. Code that exists to be imported is a package, and a program people install is a tool.
 
 ## 2. Why this exists
 
 It separates what ships from shared code, tools and experiments.
 
 <!-- BEGIN GENERATED:provenance -->
+Not recorded here. Provenance is filled in from git history once this directory is on `main`.
 <!-- END GENERATED:provenance -->
 
 ## 3. Decisions
 
 <!-- BEGIN GENERATED:decisions -->
+No ADR names this directory in its `Affects` line. The log is [`docs/architecture/adr/`](/docs/architecture/adr/).
 <!-- END GENERATED:decisions -->
 
 ## Backlinks
 
 <!-- BEGIN GENERATED:backlinks -->
+- Up: [repository root](/README.md)
+- Down: [`site/`](/apps/site/README.md)
+- Standard this file follows: [`docs/directory-readme-standard.md`](/docs/directory-readme-standard.md)
 <!-- END GENERATED:backlinks -->

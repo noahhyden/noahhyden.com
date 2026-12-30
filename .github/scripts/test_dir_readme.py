@@ -32,7 +32,10 @@ class DirReadmeTests(unittest.TestCase):
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t")
         env.update(GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
-        for patch in (mock.patch.dict(os.environ, env, clear=True), mock.patch.object(dr, "REPO", self.root)):
+        for patch in (
+            mock.patch.dict(os.environ, env, clear=True),
+            mock.patch.object(dr, "REPO", self.root),
+        ):
             patch.start()
             self.addCleanup(patch.stop)
         for rel in ("apps/site/src/a.ts", ".github/workflows/w.yml", "AGENTS.d/r.md"):
@@ -59,7 +62,8 @@ class DirReadmeTests(unittest.TestCase):
 
     def test_required_directories_skip_exemptions_and_depth_three(self) -> None:
         self.assertEqual(
-            dr.required_dirs(dr.load_config(), dr.tracked_files()), [".", "apps", "docs", "apps/site"]
+            dr.required_dirs(dr.load_config(), dr.tracked_files()),
+            [".", "apps", "docs", "apps/site"],
         )
 
     def test_generate_converges_and_check_passes(self) -> None:

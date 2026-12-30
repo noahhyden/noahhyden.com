@@ -7,31 +7,31 @@ The source of [noahhyden.com](https://noahhyden.com) and the monorepo for Noah H
 ## 1. What is here
 
 <!-- BEGIN GENERATED:inventory -->
-The repository has **5** immediate subdirectories and **4** tracked files of its own.
+The repository has **4** immediate subdirectories and **5** tracked files of its own.
 
 | Subdirectory | Own README | Purpose |
 |---|---|---|
 | `.github/` | exempt | - |
 | `AGENTS.d/` | exempt | - |
-| `apps/` | yes | Things that are deployed or run, one directory each |
+| `apps/` | yes | Things with a URL, one directory each |
 | `docs/` | yes | Written records and repository standards |
-| `site/` | not yet | - |
 
 - `.gitignore`
-- `.nojekyll`
+- `.pre-commit-config.yaml`
 - `CLAUDE.md`
-- `CNAME`
+- `Makefile`
+- `pyproject.toml`
 <!-- END GENERATED:inventory -->
 
 **What belongs here.** The tree is organised by kind of thing:
 
 | Directory | For |
 |---|---|
-| apps | Things that are deployed or run, such as the site in `apps/site/` |
-| packages | Libraries that other code imports |
-| tools | Developer tools |
-| experiments | Trials and research that nothing else depends on |
-| docs | Written records and repository standards |
+| apps | Things with a URL, such as the site in `apps/site/` |
+| packages | Libraries that more than one thing imports, or that are published |
+| tools | Programs a person installs and runs on their own machine |
+| experiments | Work kept as a record, with no users and no releases |
+| docs | The written record: standards and decisions |
 
 A directory of a given type appears only once something lives in it.
 
@@ -58,7 +58,9 @@ Derived from git history. This is the first time the path appeared, so a rename 
 ## 3. Decisions
 
 <!-- BEGIN GENERATED:decisions -->
-No ADR names this directory in its `Affects` line. The log is [`docs/architecture/adr/`](/docs/architecture/adr/).
+| ADR | Decision | Status | Dated |
+|---|---|---|---|
+| [000](/docs/architecture/adr/ADR-000-one-monorepo.md) | One monorepo for the personal projects | Accepted | 2026-12-30 |
 <!-- END GENERATED:decisions -->
 
 ## Backlinks

@@ -131,7 +131,9 @@ def by_depth(dirs) -> list[str]:
 
 
 def required_dirs(cfg: dict, files: list[str]) -> list[str]:
-    return by_depth(d for d in all_dirs(files) if depth_of(d) <= cfg["depth"] and not exempt(d, cfg))
+    return by_depth(
+        d for d in all_dirs(files) if depth_of(d) <= cfg["depth"] and not exempt(d, cfg)
+    )
 
 
 def children_of(rel: str, files: list[str]) -> list[str]:
@@ -162,7 +164,8 @@ def load_adrs() -> list[dict]:
 def governs(adr: dict, rel: str) -> bool:
     """An ADR names this directory, something inside it, or a directory above it (`.` is root only)."""
     return any(
-        a == rel or (a and ROOT not in (a, rel) and (a.startswith(rel + "/") or rel.startswith(a + "/")))
+        a == rel
+        or (a and ROOT not in (a, rel) and (a.startswith(rel + "/") or rel.startswith(a + "/")))
         for a in adr["affects"]
     )
 
@@ -184,8 +187,7 @@ def block_errors(text: str, loc: str) -> list[str]:
     return [
         f"{loc}: needs exactly one `{name}` generated block"
         for name in BLOCKS
-        if len(block_re(name).findall(text)) != 1
-        or text.count(f"GENERATED:{name} -->") != 2
+        if len(block_re(name).findall(text)) != 1 or text.count(f"GENERATED:{name} -->") != 2
     ]
 
 
@@ -230,8 +232,14 @@ def render_inventory(rel: str, cfg: dict, files: list[str]) -> str:
 
 def render_provenance(rel: str, trunk: str) -> str:
     log = git(
-        "log", "--diff-filter=A", "--reverse", "--date=short", "--abbrev=12",
-        "--format=%H%x1f%h%x1f%ad%x1f%an%x1f%s", "--", rel,
+        "log",
+        "--diff-filter=A",
+        "--reverse",
+        "--date=short",
+        "--abbrev=12",
+        "--format=%H%x1f%h%x1f%ad%x1f%an%x1f%s",
+        "--",
+        rel,
     ).stdout.splitlines()
     if not log:
         return PENDING_PROVENANCE
@@ -309,7 +317,9 @@ def cmd_generate(args: argparse.Namespace) -> int:
             if args.write:
                 path.write_text(new, encoding="utf-8")
             print(f"dir_readme: {readme_of(rel)} {'rewritten' if args.write else 'is out of date'}")
-    print(f"dir_readme: {changed} file(s) {'rewritten' if args.write else 'out of date'} of {len(targets)}")
+    print(
+        f"dir_readme: {changed} file(s) {'rewritten' if args.write else 'out of date'} of {len(targets)}"
+    )
     for failure in failures:
         print(f"  - {failure}", file=sys.stderr)
     return 1 if failures or (changed and not args.write) else 0
@@ -319,8 +329,14 @@ def check_all(cfg: dict, files: list[str], today: dt.date) -> list[str]:
     """What an author can fix; block freshness belongs to the daily refresh, not to this."""
     dirs = all_dirs(files)
     names = {Path(d).name for d in dirs}
-    errors = [f"{CONFIG}: excludes `{p}`, which holds no tracked files" for p in cfg["exclude"] if p not in dirs]
-    errors += [f"{CONFIG}: no directory is named `{n}`" for n in cfg["exclude_names"] if n not in names]
+    errors = [
+        f"{CONFIG}: excludes `{p}`, which holds no tracked files"
+        for p in cfg["exclude"]
+        if p not in dirs
+    ]
+    errors += [
+        f"{CONFIG}: no directory is named `{n}`" for n in cfg["exclude_names"] if n not in names
+    ]
     for adr in load_adrs():
         if adr["affects"] == [""]:
             errors.append(f"{adr['path']}: no `- **Affects:**` line (use `.` for repo-wide)")
@@ -342,7 +358,9 @@ def check_all(cfg: dict, files: list[str], today: dt.date) -> list[str]:
         else:
             age = (today - dt.date.fromisoformat(marker[1])).days
             if not 0 <= age <= cfg["review_after_days"]:
-                errors.append(f"{loc}: verified_as_of is {age} days old; re-read the prose, then update it")
+                errors.append(
+                    f"{loc}: verified_as_of is {age} days old; re-read the prose, then update it"
+                )
         if len(text.splitlines()) > cfg["max_lines"]:
             errors.append(f"{loc}: over {cfg['max_lines']} lines")
         for cited in PATHISH_RE.findall(strip_generated(text)):

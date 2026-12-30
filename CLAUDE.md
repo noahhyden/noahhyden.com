@@ -183,9 +183,9 @@ Binding for every project here, in code, comments, copy, docs and commit message
 | Run the guards CI runs | `make guards` |
 | Regenerate the `AGENTS.md` files | `make agents` |
 
-The site build calls the GitHub API, and a failed call fails the build rather than
-publishing an empty page. Unauthenticated calls are limited per hour; set
-`GH_BUILD_TOKEN` if you hit that. The build reads no other token.
+The site build calls the GitHub API. Unauthenticated calls are limited per hour; set
+`GH_BUILD_TOKEN` if you hit that. The build reads no other token. A failed call does
+not fail the build: the home page then shows an error box in place of the list.
 
 > **What deploys on merge?** A push to `main` that touches `apps/site/**` builds the
 > site and publishes it to GitHub Pages (`site-deploy.yml`). Build output is never

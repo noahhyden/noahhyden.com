@@ -7,7 +7,11 @@ Written records and repository standards.
 ## 1. What is here
 
 <!-- BEGIN GENERATED:inventory -->
-`docs/` has **0** immediate subdirectories and **2** tracked files of its own.
+`docs/` has **1** immediate subdirectory and **2** tracked files of its own.
+
+| Subdirectory | Own README | Purpose |
+|---|---|---|
+| `architecture/` | yes | Decisions that shape the repository, kept as dated records |
 
 - `directory-readme-standard.md`
 - `directory-readme.yml`
@@ -33,5 +37,6 @@ No ADR names this directory in its `Affects` line. The log is [`docs/architectur
 
 <!-- BEGIN GENERATED:backlinks -->
 - Up: [repository root](/README.md)
+- Down: [`architecture/`](/docs/architecture/README.md)
 - Standard this file follows: [`docs/directory-readme-standard.md`](/docs/directory-readme-standard.md)
 <!-- END GENERATED:backlinks -->

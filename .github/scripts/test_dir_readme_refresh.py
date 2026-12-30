@@ -30,7 +30,12 @@ class RefreshTests(unittest.TestCase):
         os.chdir(self.repo)
         for name in ("README.md", "other.txt"):
             Path(name).write_text("old\n")
-        for args in (["checkout", "-qb", "main"], ["add", "."], ["commit", "-qm", "base"], ["push", "-q", "origin", "main"]):
+        for args in (
+            ["checkout", "-qb", "main"],
+            ["add", "."],
+            ["commit", "-qm", "base"],
+            ["push", "-q", "origin", "main"],
+        ):
             subprocess.run(["git", *args], check=True)
 
     def refresh(self, edits: tuple[str, ...], conclusion: str | None) -> tuple[int, list[str]]:
@@ -46,10 +51,14 @@ class RefreshTests(unittest.TestCase):
                 out = json.dumps([{"number": 3, "headRefName": f"{mod.PREFIX}old"}])
             if cmd[1:3] == ("run", "list"):
                 sha = real_run("git", "rev-parse", "HEAD").stdout.strip()
-                out = json.dumps([{"headSha": sha, "status": "completed", "conclusion": conclusion}])
+                out = json.dumps(
+                    [{"headSha": sha, "status": "completed", "conclusion": conclusion}]
+                )
             return subprocess.CompletedProcess(cmd, 0, out, "")
 
-        edit = lambda: [Path(n).write_text("new\n") for n in edits]
+        def edit():
+            return [Path(n).write_text("new\n") for n in edits]
+
         with mock.patch.object(mod, "run", run), mock.patch.object(mod, "regenerate", edit):
             return mod.main(), calls
 
@@ -59,7 +68,9 @@ class RefreshTests(unittest.TestCase):
     def test_green_guards_merge_only_the_readmes(self) -> None:
         rc, calls = self.refresh(("README.md", "other.txt"), "success")
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ["pr list", "pr create", "pr close", "workflow run", "run list", "pr merge"])
+        self.assertEqual(
+            calls, ["pr list", "pr create", "pr close", "workflow run", "run list", "pr merge"]
+        )
         diff = mod.run("git", "diff", "--name-only", "origin/main", "HEAD").stdout
         self.assertEqual(diff, "README.md\n")
 
