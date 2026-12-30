@@ -28,7 +28,7 @@ guards: agents ## Run every guard the required `PR guards` check runs.
 	python3 $(SCRIPTS)/check_no_emoji_emdash.py
 	uvx ruff@0.17.8 check .
 	uvx ruff@0.17.8 format --check .
-	uv run --no-project --with pytest --with pyyaml pytest $(SCRIPTS) -q
+	uv run --no-project --with pytest --with pyyaml python -m pytest $(SCRIPTS) -q
 
 help: ## Show this help.
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z0-9_-]+:.*?## / {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)

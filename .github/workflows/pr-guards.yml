@@ -59,17 +59,17 @@ jobs:
       - name: Guard tests
         id: tests
         continue-on-error: true
-        run: uv run --no-project --with pytest --with pyyaml pytest .github/scripts -q
+        run: uv run --no-project --with pytest --with pyyaml python -m pytest .github/scripts -q
 
       - name: Ruff check
         id: ruff_check
         continue-on-error: true
-        run: uvx ruff@0.15.11 check
+        run: uvx ruff@0.17.8 check
 
       - name: Ruff format
         id: ruff_format
         continue-on-error: true
-        run: uvx ruff@0.15.11 format --check
+        run: uvx ruff@0.17.8 format --check
 
       # Must stay the last step: it is what turns the required check red.
       - name: Aggregate guard results
