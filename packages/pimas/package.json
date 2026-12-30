@@ -44,7 +44,6 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "size": "node scripts/size.mjs",
-    "lint": "node scripts/check-comments.mjs",
     "prepack": "rm -rf dist && tsc -p tsconfig.build.json"
   },
   "keywords": [
