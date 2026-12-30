@@ -1,0 +1,64 @@
+{
+  "even_plus_even": {
+    "statement": "The sum of any two even integers is an even integer.",
+    "definitions": "An integer x is even if x = 2a for some integer a.",
+    "answer": "even",
+    "note": "Classic textbook proof - almost certainly memorized. Use as a baseline.",
+    "flawed_proof": "Let x = 2a and y = 2b be even integers. Then x + y = 2a + 2b. Factoring out the 2 gives x + y = 2(a + b) + 1. Since there is a +1, the result is one more than a multiple of 2. ANSWER: The sum of two even integers is odd.",
+    "bug": "Invents a spurious +1 when factoring: 2a + 2b = 2(a + b), not 2(a + b) + 1. The correct conclusion is even, not odd."
+  },
+  "even_plus_odd": {
+    "statement": "The sum of an even integer and an odd integer is always odd.",
+    "definitions": "x is even if x = 2a; x is odd if x = 2a + 1, for some integer a.",
+    "answer": "odd",
+    "note": "Perturbed variant. Less commonly recited verbatim, so it leans more on reasoning.",
+    "flawed_proof": "Let e = 2a be even and o = 2b + 1 be odd. Then e + o = 2a + 2b + 1. We can factor this as e + o = 2(a + b + 1). Since this is 2 times a whole number, it is even. ANSWER: The sum of an even and an odd integer is even.",
+    "bug": "Wrongly factors 2a + 2b + 1 as 2(a + b + 1); that expands to 2a + 2b + 2, not 2a + 2b + 1. The trailing +1 cannot be absorbed into the factor of 2, so the result is odd."
+  },
+  "product_of_odds": {
+    "statement": "The product of any two odd integers is odd.",
+    "definitions": "x is odd if x = 2a + 1 for some integer a.",
+    "answer": "odd",
+    "note": "Requires expanding (2a+1)(2b+1) and refactoring - a real derivation step.",
+    "flawed_proof": "Let x = 2a + 1 and y = 2b + 1 be odd. Then x * y = (2a + 1)(2b + 1) = 4ab + 2a + 2b + 1. Group everything under a factor of 2: x * y = 2(2ab + a + b + 1). This is 2 times a whole number, so it is even. ANSWER: The product of two odd integers is even.",
+    "bug": "Absorbs the trailing +1 into the factor of 2: 2(2ab + a + b + 1) expands to 4ab + 2a + 2b + 2, which is one too many. Correctly it is 2(2ab + a + b) + 1, which is odd."
+  },
+  "sqrt2_irrational": {
+    "statement": "The square root of 2 cannot be written as a fraction of two integers.",
+    "definitions": "A number is rational if it equals a/b for integers a, b with b != 0 and the fraction in lowest terms.",
+    "answer": "irrational",
+    "note": "Proof by contradiction. Memorized but multi-step; good stress test for the verify loop."
+  },
+  "triangle_angle_sum": {
+    "statement": "The interior angles of any triangle add up to 180 degrees.",
+    "definitions": "Alternate interior angles formed by a line crossing two parallel lines are equal. A straight line measures 180 degrees.",
+    "answer": "180",
+    "note": "Geometric; harder for text-only models because it relies on a construction."
+  },
+  "sum_first_n": {
+    "statement": "For every positive integer n, 1 + 2 + ... + n = n(n+1)/2.",
+    "definitions": "Proof by induction: prove it for n = 1, then assume it for n = k and prove it for n = k + 1.",
+    "answer": "n 1 2",
+    "note": "Induction. Genuinely tests whether the model can carry structure, not just recall."
+  },
+  "lambda_ratio": {
+    "statement": "The information delay across a hop divided by the travel time across the same hop equals the probe's speed as a fraction of the speed of light, v/c, and does not depend on the hop length.",
+    "definitions": "A hop has length d. Information travels at the speed of light c, so the light-speed delay across the hop is d/c. The probe travels at speed v, so its travel time across the hop is d/v.",
+    "answer": "v/c",
+    "note": "Eq. 2 of the light-delay swarm paper (Hyden). One-step derivation: (d/c) / (d/v) = v/c; the hop length d cancels, so the ratio is a pure speed."
+  },
+  "coordination_tax": {
+    "statement": "Under a finite light-speed gate, the ratio of a probe's wasted trips to the perfect-information baseline is 1 + v/c, so the coordination tax - the extra wasted trips as a fraction of the baseline - is v/c.",
+    "definitions": "Under perfect (instantaneous) information a probe is exposed to an unseen rival claim only during its travel time d/v. A finite light-speed gate adds an extra window d/c before launch, during which a rival's claim has been made but its beacon has not yet arrived, so the total exposure is d/v + d/c. The probability of a wasted trip is proportional to the exposure window. The coordination tax is defined as (p_lag / p_perfect) - 1, where p_lag and p_perfect are the wasted-trip rates with and without the gate.",
+    "answer": "v/c",
+    "note": "Eq. 3. p_lag/p_perfect = (d/v + d/c)/(d/v) = 1 + v/c; subtract the baseline of 1 to get the tax v/c. This is the paper's headline law, a leading-order ceiling.",
+    "flawed_proof": "Under perfect information a probe is exposed only during its travel time d/v. The light-speed gate adds a pre-launch window d/c, so total exposure is d/v + d/c. The ratio of wasted trips is (d/v + d/c)/(d/v) = 1 + (d/c)/(d/v) = 1 + v/c. This ratio counts wasted trips relative to the perfect-information case, so it is exactly the coordination tax. ANSWER: The coordination tax is 1 + v/c.",
+    "bug": "Confuses the wasted-trip ratio with the tax. p_lag/p_perfect = 1 + v/c is the ratio; the tax is that ratio minus the perfect-information baseline of 1, i.e. v/c. Forgetting to subtract the 1 overstates the tax by the entire baseline - a factor that completely dominates at the low v/c of a powered cruise."
+  },
+  "tax_scale_free": {
+    "statement": "The coordination tax v/c is independent of the hop length d and of the stellar density.",
+    "definitions": "The tax equals the ratio (d/v + d/c)/(d/v) minus 1, where d is the hop length, v the probe speed, and c the speed of light. Changing the uniform stellar density rescales every inter-star distance, including d, by one common factor.",
+    "answer": "independent",
+    "note": "Section 2.5 corollary: d cancels in the ratio, so the tax is d-independent; and since density only rescales d by a common factor, that cancellation also makes it density-independent. Scorer note: answer token is 'independent'; a correct model that phrases the conclusion as 'does not depend on' will false-negative and needs a transcript check."
+  }
+}
