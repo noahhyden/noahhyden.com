@@ -1,13 +1,14 @@
 """Drives each REAL kind: mcp-server recipe through bootstrap with stub `claude`/`uvx`/`npx` on PATH, offline; package resolution lives in the real-bootstrap CI."""
+
 from __future__ import annotations
 
 import os
 
 import pytest
-
-import server
 from helpers import call_tool
 from stubs import write_claude_stub
+
+import server
 
 # (recipe id -> the exact server launch command its configure step must register)
 REAL_MCP_RECIPES = {
@@ -61,8 +62,9 @@ def test_real_mcp_recipe_wires_and_verifies(rid, launch, stub_env, tmp_path, mon
 
 def test_all_registry_mcp_servers_are_covered():
     # Every mcp-server recipe on disk must appear above, so a new one cannot ship without a real-wiring assertion.
-    on_disk = {rid for rid in server._recipe_ids()
-               if server._load_recipe(rid).get("kind") == "mcp-server"}
+    on_disk = {
+        rid for rid in server._recipe_ids() if server._load_recipe(rid).get("kind") == "mcp-server"
+    }
     assert on_disk == set(REAL_MCP_RECIPES), (
         f"uncovered: {on_disk - set(REAL_MCP_RECIPES)}; stale: {set(REAL_MCP_RECIPES) - on_disk}"
     )

@@ -1,4 +1,5 @@
 """Tests for scripts/curl_candidates.py: a wrong installer runs the wrong software, so pin the `corroborate` confidence model and the gap/idempotency filters."""
+
 from __future__ import annotations
 
 import json
@@ -28,10 +29,10 @@ def test_is_linux_gapped_false_when_a_linux_method_exists():
 
 def test_rows_needing_curl_excludes_non_gapped_and_already_curl():
     tools = [
-        {"id": "deno", "brew": "deno"},                      # gapped, no curl -> included
+        {"id": "deno", "brew": "deno"},  # gapped, no curl -> included
         {"id": "atuin", "brew": "atuin", "cargo": "atuin"},  # not gapped -> excluded
-        {"id": "ollama", "brew": "ollama", "curl": "x"},     # already curl -> excluded (idempotent)
-        {"id": "empty", "brew": "e", "curl": ""},            # blank curl counts as missing -> included
+        {"id": "ollama", "brew": "ollama", "curl": "x"},  # already curl -> excluded (idempotent)
+        {"id": "empty", "brew": "e", "curl": ""},  # blank curl counts as missing -> included
     ]
     assert [t["id"] for t in cc.rows_needing_curl(tools)] == ["deno", "empty"]
 
@@ -49,8 +50,12 @@ def test_raw_githubusercontent_wrong_repo_is_not_high():
 
 
 def test_vanity_domain_matching_repo_is_high():
-    assert cc.corroborate("https://deno.land/install.sh", "denoland/deno") == "high"      # label deno == repo
-    assert cc.corroborate("https://get.volta.sh", "volta-cli/volta") == "high"            # label volta == repo
+    assert (
+        cc.corroborate("https://deno.land/install.sh", "denoland/deno") == "high"
+    )  # label deno == repo
+    assert (
+        cc.corroborate("https://get.volta.sh", "volta-cli/volta") == "high"
+    )  # label volta == repo
 
 
 def test_vanity_domain_matching_owner_is_high():
@@ -92,8 +97,9 @@ def test_resolve_sh_installer_omits_shell(monkeypatch):
 
 
 def test_resolve_bash_installer_carries_shell(monkeypatch):
-    monkeypatch.setitem(cc.KNOWN_INSTALLERS, "fakebash",
-                        {"url": "https://fakebash.dev/install.sh", "shell": "bash"})
+    monkeypatch.setitem(
+        cc.KNOWN_INSTALLERS, "fakebash", {"url": "https://fakebash.dev/install.sh", "shell": "bash"}
+    )
     p = cc.resolve({"id": "fakebash", "gh": "faker/fakebash"})
     assert p["curl_shell"] == "bash"
 
@@ -107,17 +113,27 @@ def test_shipped_allowlist_entries_are_wellformed():
 
 # resolve_all - threshold filtering, gap filter, ordering
 def test_resolve_all_respects_gap_and_min_confidence(monkeypatch):
-    monkeypatch.setattr(cc, "KNOWN_INSTALLERS", {
-        "hi":   {"url": "https://hi.dev/install.sh"},          # domain label hi == repo -> high
-        "med":  {"url": "https://vanity.example/install.sh"},  # no corroboration -> medium
-    })
+    monkeypatch.setattr(
+        cc,
+        "KNOWN_INSTALLERS",
+        {
+            "hi": {"url": "https://hi.dev/install.sh"},  # domain label hi == repo -> high
+            "med": {"url": "https://vanity.example/install.sh"},  # no corroboration -> medium
+        },
+    )
     tools = [
-        {"id": "hi", "brew": "hi", "gh": "acme/hi"},           # gapped, high
-        {"id": "med", "brew": "med", "gh": "acme/med"},        # gapped, medium
-        {"id": "hi-butlinux", "cargo": "hi", "gh": "acme/hi"}, # NOT gapped -> excluded even if listed
+        {"id": "hi", "brew": "hi", "gh": "acme/hi"},  # gapped, high
+        {"id": "med", "brew": "med", "gh": "acme/med"},  # gapped, medium
+        {
+            "id": "hi-butlinux",
+            "cargo": "hi",
+            "gh": "acme/hi",
+        },  # NOT gapped -> excluded even if listed
     ]
     # only 'hi-butlinux' is non-gapped; but it's a different id anyway. Add a gapped clone:
-    tools.append({"id": "hi", "cargo": "hi", "gh": "acme/hi"})  # duplicate id, but not gapped form filtered per-row
+    tools.append(
+        {"id": "hi", "cargo": "hi", "gh": "acme/hi"}
+    )  # duplicate id, but not gapped form filtered per-row
     high = cc.resolve_all(tools, min_confidence="high")
     assert [p["id"] for p in high] == ["hi"]
     med = cc.resolve_all(tools, min_confidence="medium")
@@ -125,10 +141,14 @@ def test_resolve_all_respects_gap_and_min_confidence(monkeypatch):
 
 
 def test_resolve_all_id_filter(monkeypatch):
-    monkeypatch.setattr(cc, "KNOWN_INSTALLERS", {
-        "a": {"url": "https://a.dev/install.sh"},
-        "b": {"url": "https://b.dev/install.sh"},
-    })
+    monkeypatch.setattr(
+        cc,
+        "KNOWN_INSTALLERS",
+        {
+            "a": {"url": "https://a.dev/install.sh"},
+            "b": {"url": "https://b.dev/install.sh"},
+        },
+    )
     tools = [{"id": "a", "brew": "a", "gh": "x/a"}, {"id": "b", "brew": "b", "gh": "x/b"}]
     got = cc.resolve_all(tools, min_confidence="high", ids={"b"})
     assert [p["id"] for p in got] == ["b"]
@@ -144,14 +164,18 @@ SRC = """TOOLS = [
 
 
 def test_apply_inserts_after_id_and_is_anchored_to_exact_id():
-    new, applied, missing = apply_keys(SRC, [{"id": "deno", "curl": "https://deno.land/install.sh"}], cc.CURL_KEYS)
+    new, applied, missing = apply_keys(
+        SRC, [{"id": "deno", "curl": "https://deno.land/install.sh"}], cc.CURL_KEYS
+    )
     assert applied == ["deno"] and missing == []
     assert '"id": "deno", "curl": "https://deno.land/install.sh"' in new
     assert '"id": "denox", "curl"' not in new  # exact-id anchoring, not prefix
 
 
 def test_apply_writes_curl_shell_when_present():
-    new, _, _ = apply_keys(SRC, [{"id": "deno", "curl": "https://x/install.sh", "curl_shell": "bash"}], cc.CURL_KEYS)
+    new, _, _ = apply_keys(
+        SRC, [{"id": "deno", "curl": "https://x/install.sh", "curl_shell": "bash"}], cc.CURL_KEYS
+    )
     assert '"curl": "https://x/install.sh", "curl_shell": "bash"' in new
 
 
@@ -167,7 +191,9 @@ def test_apply_reports_missing_ids():
 
 def test_apply_leaves_the_rest_of_the_file_byte_identical():
     commented = "# a section header the table leans on\n" + SRC
-    new, applied, _ = apply_keys(commented, [{"id": "deno", "curl": "https://deno.land/install.sh"}], cc.CURL_KEYS)
+    new, applied, _ = apply_keys(
+        commented, [{"id": "deno", "curl": "https://deno.land/install.sh"}], cc.CURL_KEYS
+    )
     assert applied == ["deno"]
     assert new.startswith("# a section header the table leans on\n")
     assert new.count("\n") == commented.count("\n")
@@ -177,10 +203,10 @@ def test_apply_leaves_the_rest_of_the_file_byte_identical():
 def _fixture_recipe_data(tmp_path):
     p = tmp_path / "recipe_data.py"
     p.write_text(
-        'TOOLS = [\n'
+        "TOOLS = [\n"
         '    {"id": "deno", "bin": "deno", "brew": "deno", "gh": "denoland/deno"},\n'
         '    {"id": "atuin", "bin": "atuin", "brew": "atuin", "cargo": "atuin", "gh": "atuinsh/atuin"},\n'
-        ']\n'
+        "]\n"
     )
     return p
 

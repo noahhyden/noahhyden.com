@@ -1,4 +1,5 @@
 """Tool surface driven through the in-memory FastMCP client as an agent would, on read-only/dry-run paths only: nothing installs, wires or removes."""
+
 from __future__ import annotations
 
 from helpers import call_tool, list_tool_names

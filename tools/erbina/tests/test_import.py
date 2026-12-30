@@ -1,4 +1,5 @@
 """Importing `server` must not start the MCP server: if `mcp.run()` leaves its `__main__` guard, stdio blocks forever and this hangs."""
+
 from __future__ import annotations
 
 import server

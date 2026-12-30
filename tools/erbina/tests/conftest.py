@@ -1,4 +1,5 @@
 """Puts the repo root and scripts/ on sys.path so `import server` and maintainer helpers work from any cwd."""
+
 from __future__ import annotations
 
 import sys

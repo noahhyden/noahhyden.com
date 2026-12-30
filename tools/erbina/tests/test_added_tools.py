@@ -1,4 +1,5 @@
 """Spec-lock for a curated batch of CLI tools: each must load, verify by RUNNING its own binary, and land in its intended category."""
+
 from __future__ import annotations
 
 import shlex

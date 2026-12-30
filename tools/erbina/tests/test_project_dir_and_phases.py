@@ -1,4 +1,5 @@
 """Live-bootstrap coverage of needs_project_dir across detect/configure/verify, proven by an improbable marker file that exists only inside project_dir."""
+
 from __future__ import annotations
 
 from helpers import call_tool
@@ -88,7 +89,7 @@ def test_nonoptional_configure_failure_gates_ok():
     recipe = cli_recipe(
         detect={"command": FALSE},
         configure={"steps": [{"run": FALSE}]},  # non-optional, fails
-        verify=[{"command": TRUE}],             # would pass, but must not run
+        verify=[{"command": TRUE}],  # would pass, but must not run
     )
     out = _boot(recipe)
     assert out["phases"]["configure"]["steps"][0]["status"] == "failed"

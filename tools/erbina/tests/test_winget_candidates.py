@@ -1,4 +1,5 @@
 """The winget-id harvester (scripts/winget_candidates.py), tested on a REAL in-memory SQLite index with the winget schema; each tier boundary is pinned because a wrong id installs the wrong software."""
+
 from __future__ import annotations
 
 import io
@@ -8,7 +9,6 @@ import zipfile
 from pathlib import Path
 
 import pytest
-
 import winget_candidates as wc
 from _harvest import apply_keys, parse_tools
 
@@ -17,21 +17,25 @@ from _harvest import apply_keys, parse_tools
 def build_conn(packages: list[tuple], commands: dict[str, list[str]]) -> sqlite3.Connection:
     """packages: list of (id, name, moniker); commands: {command: [package_id, ...]}."""
     conn = sqlite3.connect(":memory:")
-    conn.execute("CREATE TABLE packages (rowid INTEGER PRIMARY KEY, id TEXT, name TEXT, moniker TEXT)")
+    conn.execute(
+        "CREATE TABLE packages (rowid INTEGER PRIMARY KEY, id TEXT, name TEXT, moniker TEXT)"
+    )
     conn.execute("CREATE TABLE commands2 (rowid INTEGER PRIMARY KEY, command TEXT)")
     conn.execute("CREATE TABLE commands2_map (command INTEGER, package INTEGER)")
     id_to_row: dict[str, int] = {}
     for i, (pid, name, moniker) in enumerate(packages, start=1):
-        conn.execute("INSERT INTO packages (rowid, id, name, moniker) VALUES (?,?,?,?)",
-                     (i, pid, name, moniker))
+        conn.execute(
+            "INSERT INTO packages (rowid, id, name, moniker) VALUES (?,?,?,?)",
+            (i, pid, name, moniker),
+        )
         id_to_row[pid] = i
-    cmd_row = 0
-    for cmd, pids in commands.items():
-        cmd_row += 1
+    for cmd_row, (cmd, pids) in enumerate(commands.items(), start=1):
         conn.execute("INSERT INTO commands2 (rowid, command) VALUES (?,?)", (cmd_row, cmd))
         for pid in pids:
-            conn.execute("INSERT INTO commands2_map (command, package) VALUES (?,?)",
-                         (cmd_row, id_to_row[pid]))
+            conn.execute(
+                "INSERT INTO commands2_map (command, package) VALUES (?,?)",
+                (cmd_row, id_to_row[pid]),
+            )
     conn.commit()
     return conn
 
@@ -39,7 +43,11 @@ def build_conn(packages: list[tuple], commands: dict[str, list[str]]) -> sqlite3
 # Each package isolates one resolver path; the trailing note on each row names it.
 PACKAGES = [
     ("sharkdp.pastel", "pastel", None),  # gh-id-exact target, beats the moniker false-positive
-    ("Japplis.Pastel", "Japplis Pastel", "pastel"),  # moniker `pastel` false-positive (a different, wrong tool)
+    (
+        "Japplis.Pastel",
+        "Japplis Pastel",
+        "pastel",
+    ),  # moniker `pastel` false-positive (a different, wrong tool)
     ("Zellij.Zellij", "Zellij", None),  # command-unique, no publisher corroboration -> medium
     ("acme.watcli", "wat", None),  # command-unique, publisher==owner but repo!=pkg -> high
     ("BurntSushi.ripgrep.MSVC", "RipGrep MSVC", "rg"),  # moniker `rg`, publisher==owner -> high
@@ -66,14 +74,17 @@ def index():
 
 
 # norm
-@pytest.mark.parametrize("raw,expected", [
-    ("RipGrep", "ripgrep"),
-    ("dua-cli", "duacli"),
-    ("Hugo.Hugo", "hugohugo"),
-    ("  Spaces _ Under ", "spacesunder"),
-    (None, ""),
-    ("", ""),
-])
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("RipGrep", "ripgrep"),
+        ("dua-cli", "duacli"),
+        ("Hugo.Hugo", "hugohugo"),
+        ("  Spaces _ Under ", "spacesunder"),
+        (None, ""),
+        ("", ""),
+    ],
+)
 def test_norm(raw, expected):
     assert wc.norm(raw) == expected
 
@@ -81,10 +92,10 @@ def test_norm(raw, expected):
 # rows_missing_winget - truthy check, not just key presence
 def test_rows_missing_winget_treats_empty_string_as_missing():
     tools = [
-        {"id": "a", "winget": "Pub.A"},   # present -> excluded
-        {"id": "b"},                       # absent  -> included
-        {"id": "c", "winget": ""},         # blank   -> included (mutation guard)
-        {"id": "d", "winget": None},       # None    -> included
+        {"id": "a", "winget": "Pub.A"},  # present -> excluded
+        {"id": "b"},  # absent  -> included
+        {"id": "c", "winget": ""},  # blank   -> included (mutation guard)
+        {"id": "d", "winget": None},  # None    -> included
     ]
     assert [t["id"] for t in wc.rows_missing_winget(tools)] == ["b", "c", "d"]
 
@@ -112,8 +123,13 @@ def test_queries_return_empty_for_unknown(index):
 def test_gh_id_exact_is_high_and_beats_a_moniker_false_positive(index):
     # `pastel`'s moniker hit is the WRONG tool (Japplis.Pastel, a Windows color picker); the gh-derived exact id must win as sharkdp.pastel HIGH.
     p = wc.resolve({"id": "pastel", "bin": "pastel", "gh": "sharkdp/pastel"}, index)
-    assert p == {"id": "pastel", "winget": "sharkdp.pastel",
-                 "package_name": "pastel", "confidence": "high", "matched_by": "gh-id-exact"}
+    assert p == {
+        "id": "pastel",
+        "winget": "sharkdp.pastel",
+        "package_name": "pastel",
+        "confidence": "high",
+        "matched_by": "gh-id-exact",
+    }
 
 
 def test_command_unique_plus_publisher_is_high(index):
@@ -135,8 +151,13 @@ def test_ambiguous_command_disambiguated_by_publisher_is_high(index):
 def test_command_unique_without_publisher_is_medium(index):
     # zellij: unique command match, no gh corroboration -> medium (review).
     p = wc.resolve({"id": "zellij", "bin": "zellij"}, index)
-    assert p == {"id": "zellij", "winget": "Zellij.Zellij",
-                 "package_name": "Zellij", "confidence": "medium", "matched_by": "cmd-unique"}
+    assert p == {
+        "id": "zellij",
+        "winget": "Zellij.Zellij",
+        "package_name": "Zellij",
+        "confidence": "medium",
+        "matched_by": "cmd-unique",
+    }
 
 
 def test_moniker_plus_publisher_is_high(index):
@@ -180,9 +201,9 @@ def test_gh_id_exact_requires_full_owner_and_repo(index):
 def test_resolve_all_respects_min_confidence(index):
     tools = [
         {"id": "pastel", "bin": "pastel", "gh": "sharkdp/pastel"},  # high
-        {"id": "zellij", "bin": "zellij"},                          # medium
-        {"id": "task", "bin": "task"},                              # low
-        {"id": "ghost", "bin": "ghost"},                            # none
+        {"id": "zellij", "bin": "zellij"},  # medium
+        {"id": "task", "bin": "task"},  # low
+        {"id": "ghost", "bin": "ghost"},  # none
     ]
     high = wc.resolve_all(tools, index, min_confidence="high")
     assert [p["id"] for p in high] == ["pastel"]
@@ -244,7 +265,9 @@ def test_apply_multiple():
     new, applied, _ = apply_keys(SRC, proposals, ("winget",))
     assert sorted(applied) == ["fd", "fdupes"]
     assert {r["id"]: r.get("winget") for r in parse_tools(new)} == {
-        "fd": "sharkdp.fd", "fdupes": "Adrian.fdupes", "rg": "BurntSushi.ripgrep.MSVC",
+        "fd": "sharkdp.fd",
+        "fdupes": "Adrian.fdupes",
+        "rg": "BurntSushi.ripgrep.MSVC",
     }
 
 
@@ -281,22 +304,28 @@ def test_open_msix_extracts_and_queries(tmp_path):
 def _fixture_recipe_data(tmp_path: Path) -> Path:
     p = tmp_path / "recipe_data.py"
     p.write_text(
-        'TOOLS = [\n'
+        "TOOLS = [\n"
         '    {"id": "zellij", "bin": "zellij", "brew": "zellij"},\n'
         '    {"id": "ghost", "bin": "ghost", "brew": "ghost"},\n'
-        ']\n'
+        "]\n"
     )
     return p
 
 
 def test_main_writes_proposals_json(tmp_path):
     out = tmp_path / "proposals.json"
-    rc = wc.main([
-        "--msix", str(_make_msix(tmp_path)),
-        "--recipe-data", str(_fixture_recipe_data(tmp_path)),
-        "--out", str(out),
-        "--min-confidence", "medium",
-    ])
+    rc = wc.main(
+        [
+            "--msix",
+            str(_make_msix(tmp_path)),
+            "--recipe-data",
+            str(_fixture_recipe_data(tmp_path)),
+            "--out",
+            str(out),
+            "--min-confidence",
+            "medium",
+        ]
+    )
     assert rc == 0
     data = json.loads(out.read_text())
     assert [p["id"] for p in data] == ["zellij"]
@@ -305,13 +334,19 @@ def test_main_writes_proposals_json(tmp_path):
 
 def test_main_apply_writes_winget_key_into_recipe_data(tmp_path):
     rd = _fixture_recipe_data(tmp_path)
-    rc = wc.main([
-        "--msix", str(_make_msix(tmp_path)),
-        "--recipe-data", str(rd),
-        "--out", str(tmp_path / "p.json"),
-        "--min-confidence", "medium",
-        "--apply",
-    ])
+    rc = wc.main(
+        [
+            "--msix",
+            str(_make_msix(tmp_path)),
+            "--recipe-data",
+            str(rd),
+            "--out",
+            str(tmp_path / "p.json"),
+            "--min-confidence",
+            "medium",
+            "--apply",
+        ]
+    )
     assert rc == 0
     winget = {t["id"]: t.get("winget") for t in parse_tools(rd.read_text())}
     assert winget == {"zellij": "Zellij.Zellij", "ghost": None}

@@ -1,4 +1,5 @@
 """Behavioral tests for the LIVE bootstrap engine: detect gate, first eligible install method, configure skip, verify, on shell-builtin prototypes."""
+
 from __future__ import annotations
 
 from helpers import call_tool
@@ -30,10 +31,12 @@ def test_detect_absent_runs_install():
 def test_install_skips_ineligible_method_for_eligible_one():
     recipe = cli_recipe(
         detect={"command": FALSE},
-        install={"methods": [
-            {"id": "skipme", "when": FALSE, "run": TRUE},
-            {"id": "chosen", "when": TRUE, "run": TRUE},
-        ]},
+        install={
+            "methods": [
+                {"id": "skipme", "when": FALSE, "run": TRUE},
+                {"id": "chosen", "when": TRUE, "run": TRUE},
+            ]
+        },
     )
     out = _boot(recipe)
     assert out["phases"]["install"]["method"] == "chosen"
@@ -43,10 +46,12 @@ def test_install_picks_earliest_among_multiple_eligible_methods():
     # Both guards pass so ORDER must decide (brew over curl); a one-method test cannot tell 'first' from 'last'.
     recipe = cli_recipe(
         detect={"command": FALSE},
-        install={"methods": [
-            {"id": "first", "when": TRUE, "run": TRUE},
-            {"id": "second", "when": TRUE, "run": TRUE},
-        ]},
+        install={
+            "methods": [
+                {"id": "first", "when": TRUE, "run": TRUE},
+                {"id": "second", "when": TRUE, "run": TRUE},
+            ]
+        },
     )
     out = _boot(recipe)
     assert out["phases"]["install"]["method"] == "first"
@@ -56,10 +61,12 @@ def test_install_guard_that_errors_is_treated_as_ineligible():
     # A `when:` guard on a missing binary exits 127 so the method is skipped; never run a package manager the machine lacks.
     recipe = cli_recipe(
         detect={"command": FALSE},
-        install={"methods": [
-            {"id": "brewish", "when": "this_binary_does_not_exist_xyz", "run": TRUE},
-            {"id": "fallback", "when": TRUE, "run": TRUE},
-        ]},
+        install={
+            "methods": [
+                {"id": "brewish", "when": "this_binary_does_not_exist_xyz", "run": TRUE},
+                {"id": "fallback", "when": TRUE, "run": TRUE},
+            ]
+        },
     )
     out = _boot(recipe)
     assert out["phases"]["install"]["method"] == "fallback"
@@ -77,10 +84,12 @@ def test_install_method_without_guard_is_always_eligible():
 def test_install_fails_when_no_guard_passes():
     recipe = cli_recipe(
         detect={"command": FALSE},
-        install={"methods": [
-            {"id": "a", "when": FALSE, "run": TRUE},
-            {"id": "b", "when": FALSE, "run": TRUE},
-        ]},
+        install={
+            "methods": [
+                {"id": "a", "when": FALSE, "run": TRUE},
+                {"id": "b", "when": FALSE, "run": TRUE},
+            ]
+        },
     )
     out = _boot(recipe)
     assert out["phases"]["install"]["status"] == "failed"

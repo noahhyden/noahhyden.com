@@ -1,12 +1,13 @@
 """Property-style `validate_recipe` coverage on prototype factory recipes (valid by construction, so clean is a real assertion); each corruption adds ONE defect and must surface an error."""
+
 from __future__ import annotations
 
 import copy
 
 import pytest
+from prototype import cli_recipe, mcp_recipe
 
 import server
-from prototype import cli_recipe, mcp_recipe
 
 
 def _errs(recipe, stem=None):
@@ -31,29 +32,31 @@ def test_configure_absent_is_valid_for_cli_tool():
 def _drop(key):
     def f(r):
         r.pop(key, None)
+
     return f
 
 
 def _set(path_key, value):
     def f(r):
         r[path_key] = value
+
     return f
 
 
 CORRUPTIONS = [
-    ("missing id",            _drop("id"),                                   "id"),
-    ("bad kind",              _set("kind", "not-a-kind"),                    "kind"),
-    ("missing detect",        _drop("detect"),                               "detect"),
-    ("empty detect.command",  _set("detect", {"command": "  "}),             "command"),
-    ("missing install",       _drop("install"),                              "install"),
-    ("empty install.methods", _set("install", {"methods": []}),             "methods"),
-    ("method missing run",    _set("install", {"methods": [{"id": "m"}]}),  "run"),
-    ("method missing id",     _set("install", {"methods": [{"run": "x"}]}), "id"),
-    ("empty verify",          _set("verify", []),                            "verify"),
-    ("bad scope",             _set("scope", "nope"),                         "scope"),
-    ("unknown top key",       _set("bogus_key", 1),                          "unknown"),
-    ("placeholder typo",      _set("verify", [{"command": "x ${scopee}"}]),  "scopee"),
-    ("configure empty steps", _set("configure", {"steps": []}),              "steps"),
+    ("missing id", _drop("id"), "id"),
+    ("bad kind", _set("kind", "not-a-kind"), "kind"),
+    ("missing detect", _drop("detect"), "detect"),
+    ("empty detect.command", _set("detect", {"command": "  "}), "command"),
+    ("missing install", _drop("install"), "install"),
+    ("empty install.methods", _set("install", {"methods": []}), "methods"),
+    ("method missing run", _set("install", {"methods": [{"id": "m"}]}), "run"),
+    ("method missing id", _set("install", {"methods": [{"run": "x"}]}), "id"),
+    ("empty verify", _set("verify", []), "verify"),
+    ("bad scope", _set("scope", "nope"), "scope"),
+    ("unknown top key", _set("bogus_key", 1), "unknown"),
+    ("placeholder typo", _set("verify", [{"command": "x ${scopee}"}]), "scopee"),
+    ("configure empty steps", _set("configure", {"steps": []}), "steps"),
 ]
 
 
@@ -69,13 +72,16 @@ def test_single_defect_is_reported(label, mutate, needle):
 
 
 # WHITESPACE-only fields must be rejected like empty ones: dropping any `.strip()` in the non-empty checks survived mutation testing without this coverage.
-@pytest.mark.parametrize("mutate,needle", [
-    (lambda r: r.__setitem__("install", {"methods": [{"id": "  ", "run": "true"}]}), "id"),
-    (lambda r: r.__setitem__("install", {"methods": [{"id": "m", "run": "   "}]}), "run"),
-    (lambda r: r.__setitem__("configure", {"steps": [{"run": "\t"}]}), "run"),
-    (lambda r: r.__setitem__("verify", [{"command": "  "}]), "command"),
-    (lambda r: r.__setitem__("detect", {"command": "\n "}), "command"),
-])
+@pytest.mark.parametrize(
+    "mutate,needle",
+    [
+        (lambda r: r.__setitem__("install", {"methods": [{"id": "  ", "run": "true"}]}), "id"),
+        (lambda r: r.__setitem__("install", {"methods": [{"id": "m", "run": "   "}]}), "run"),
+        (lambda r: r.__setitem__("configure", {"steps": [{"run": "\t"}]}), "run"),
+        (lambda r: r.__setitem__("verify", [{"command": "  "}]), "command"),
+        (lambda r: r.__setitem__("detect", {"command": "\n "}), "command"),
+    ],
+)
 def test_whitespace_only_field_is_rejected_like_empty(mutate, needle):
     r = cli_recipe("t")
     mutate(r)
@@ -104,13 +110,16 @@ def test_valid_version_block_validates_clean():
     assert _errs(r) == []
 
 
-@pytest.mark.parametrize("version,needle", [
-    ("not-a-mapping", "version"),
-    ({"latest": {"github": "o/t"}}, "current"),          # missing current
-    ({"current": "t --version"}, "latest"),     # missing latest
-    ({"current": "  ", "latest": {"github": "o/t"}}, "current"),  # blank current
-    ({"current": "echo ${scopee}", "latest": {"github": "o/t"}}, "scopee"),  # bad placeholder
-])
+@pytest.mark.parametrize(
+    "version,needle",
+    [
+        ("not-a-mapping", "version"),
+        ({"latest": {"github": "o/t"}}, "current"),  # missing current
+        ({"current": "t --version"}, "latest"),  # missing latest
+        ({"current": "  ", "latest": {"github": "o/t"}}, "current"),  # blank current
+        ({"current": "echo ${scopee}", "latest": {"github": "o/t"}}, "scopee"),  # bad placeholder
+    ],
+)
 def test_bad_version_block_is_reported(version, needle):
     r = cli_recipe("t", version=version)
     errs = _errs(r)
@@ -124,13 +133,16 @@ def test_valid_update_block_validates_clean():
     assert _errs(r) == []
 
 
-@pytest.mark.parametrize("update,needle", [
-    ("not-a-mapping", "update"),
-    ({"methods": []}, "methods"),                          # empty methods
-    ({"methods": [{"run": "x"}]}, "id"),                   # method missing id
-    ({"methods": [{"id": "u"}]}, "run"),                   # method missing run
-    ({"methods": [{"id": "u", "run": "echo ${scopee}"}]}, "scopee"),  # bad placeholder
-])
+@pytest.mark.parametrize(
+    "update,needle",
+    [
+        ("not-a-mapping", "update"),
+        ({"methods": []}, "methods"),  # empty methods
+        ({"methods": [{"run": "x"}]}, "id"),  # method missing id
+        ({"methods": [{"id": "u"}]}, "run"),  # method missing run
+        ({"methods": [{"id": "u", "run": "echo ${scopee}"}]}, "scopee"),  # bad placeholder
+    ],
+)
 def test_bad_update_block_is_reported(update, needle):
     r = cli_recipe("t", update=update)
     errs = _errs(r)
@@ -146,16 +158,46 @@ def test_corruptions_are_independent():
 
 # Never-raise contract: validate_recipe returns error strings for ANY input (shared by _load_recipe and lint_recipes.py), so hostile field VALUES must give errors not exceptions (non-string KEYS: finding #6).
 _HOSTILE_VALUES = [
-    None, 0, 1, -1, True, False, 1.5, "", "  ", "x", [], {}, [1, 2], {"a": 1},
-    {"nested": {"deep": [None]}}, ["a", "b"], (1, 2), b"bytes", [[[]]], {"": ""},
+    None,
+    0,
+    1,
+    -1,
+    True,
+    False,
+    1.5,
+    "",
+    "  ",
+    "x",
+    [],
+    {},
+    [1, 2],
+    {"a": 1},
+    {"nested": {"deep": [None]}},
+    ["a", "b"],
+    (1, 2),
+    b"bytes",
+    [[[]]],
+    {"": ""},
     float("inf"),
 ]
 
 
-@pytest.mark.parametrize("field", [
-    "id", "kind", "title", "description", "detect", "install", "configure",
-    "verify", "version", "update", "scope",
-])
+@pytest.mark.parametrize(
+    "field",
+    [
+        "id",
+        "kind",
+        "title",
+        "description",
+        "detect",
+        "install",
+        "configure",
+        "verify",
+        "version",
+        "update",
+        "scope",
+    ],
+)
 def test_validate_never_raises_on_a_hostile_field_value(field):
     base = cli_recipe("t")
     for val in _HOSTILE_VALUES:
@@ -186,12 +228,15 @@ def test_validate_never_raises_on_a_hostile_nested_member(hostile_step):
 
 
 # Finding #6 (FIXED): a non-string top-level key (YAML `2024: hi`) crashed validate_recipe at `sorted(unknown)` with TypeError; keys now go through str() and report as unknown.
-@pytest.mark.parametrize("bad_recipe", [
-    {2024: "hi", "id": "t", "kind": "cli-tool"},
-    {1: 2},
-    {("tuple",): "k"},
-    {1: 1, "also_bad": 2, 3.5: "x"},   # several non-string + a string unknown key
-])
+@pytest.mark.parametrize(
+    "bad_recipe",
+    [
+        {2024: "hi", "id": "t", "kind": "cli-tool"},
+        {1: 2},
+        {("tuple",): "k"},
+        {1: 1, "also_bad": 2, 3.5: "x"},  # several non-string + a string unknown key
+    ],
+)
 def test_non_string_top_level_key_is_reported_not_crashed(bad_recipe):
     out = server.validate_recipe(bad_recipe, stem="t")
     assert isinstance(out, list)

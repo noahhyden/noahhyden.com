@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate curated cli-tool recipes from the scripts/recipe_data.py table."""
+
 from __future__ import annotations
 
 import textwrap
@@ -30,7 +31,12 @@ WINGET_TAIL = (
 # (key, method id, install, update) in preference order; curl|sh is the last-resort fallback.
 MANAGERS = (
     ("brew", "homebrew", "brew install {}", "brew upgrade {}"),
-    ("winget", "winget", f"winget install -e --id {{}} {WINGET_TAIL}", f"winget upgrade -e --id {{}} {WINGET_TAIL}"),
+    (
+        "winget",
+        "winget",
+        f"winget install -e --id {{}} {WINGET_TAIL}",
+        f"winget upgrade -e --id {{}} {WINGET_TAIL}",
+    ),
     ("cargo", "cargo", "cargo install {}", "cargo install {}"),
     ("go", "go", "go install {}", "go install {}"),
     ("pipx", "pipx", "pipx install {}", "pipx upgrade {}"),
@@ -41,10 +47,16 @@ MANAGERS = (
 
 def _methods(t: dict, col: int) -> list[tuple[str, str, str]]:
     """(method_id, guard, run) in preference order; col 2=install, 3=update."""
-    out = [(mid, GUARDS[k], row[col].format(t[k]))
-           for row in MANAGERS for k, mid in [row[:2]] if t.get(k)]
+    out = [
+        (mid, GUARDS[k], row[col].format(t[k]))
+        for row in MANAGERS
+        for k, mid in [row[:2]]
+        if t.get(k)
+    ]
     if t.get("curl"):  # `curl_shell` overrides the pipe shell (default POSIX sh)
-        out.append(("curl", GUARDS["curl"], f"curl -fsSL {t['curl']} | {t.get('curl_shell', 'sh')}"))
+        out.append(
+            ("curl", GUARDS["curl"], f"curl -fsSL {t['curl']} | {t.get('curl_shell', 'sh')}")
+        )
     return out
 
 
@@ -63,8 +75,16 @@ def render(t: dict) -> str:
     if t.get("url"):
         desc = f"{desc} {t['url']}"
     lines.append("description: >")
-    lines.append(textwrap.fill(desc, 74, initial_indent="  ", subsequent_indent="  ",
-                               break_long_words=False, break_on_hyphens=False))
+    lines.append(
+        textwrap.fill(
+            desc,
+            74,
+            initial_indent="  ",
+            subsequent_indent="  ",
+            break_long_words=False,
+            break_on_hyphens=False,
+        )
+    )
     lines.append("")
 
     lines.append("detect:")
@@ -133,8 +153,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         path.write_text(rendered)
         written += 1
-    print(f"wrote {written}, updated {updated}, skipped {skipped} existing, "
-          f"{len(seen)} rows total")
+    print(f"wrote {written}, updated {updated}, skipped {skipped} existing, {len(seen)} rows total")
     return 0
 
 

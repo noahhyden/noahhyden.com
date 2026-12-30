@@ -4,6 +4,7 @@
 # dependencies = ["fastmcp>=2.0", "pyyaml>=6.0", "packaging>=23"]
 # ///
 """Lint recipes/ (or the given files) against SCHEMA.md; exits non-zero on the first problem found. See AGENTS.d/the-linter-is-stricter-than-the-loader."""
+
 from __future__ import annotations
 
 import sys
@@ -26,10 +27,7 @@ def lint_path(path: Path) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    if argv:
-        paths = [Path(a) for a in argv]
-    else:
-        paths = sorted(RECIPES_DIR.glob("*.yaml"))
+    paths = [Path(a) for a in argv] if argv else sorted(RECIPES_DIR.glob("*.yaml"))
 
     if not paths:
         print(f"no recipes found in {RECIPES_DIR}")

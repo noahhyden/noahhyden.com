@@ -1,4 +1,5 @@
 """The single stub `claude` script: `mcp add|get|list` backed by a store dir."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -18,5 +19,3 @@ def write_claude_stub(bindir):
     path.write_text(CLAUDE_STUB)
     path.chmod(0o755)
     return path
-
-

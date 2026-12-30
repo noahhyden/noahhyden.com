@@ -4,6 +4,7 @@
 # dependencies = ["fastmcp>=2.0", "pyyaml>=6.0", "packaging>=23"]
 # ///
 """erbina - a Claude-Code-only MCP server (reachable only via an MCP client, never by hand) that installs, wires and verifies recipe tools and audits MCP scopes."""
+
 from __future__ import annotations
 
 import json
@@ -26,19 +27,65 @@ STATE_DIR = Path.home() / ".erbina"
 VALID_SCOPES = ("local", "project", "user")
 VALID_KINDS = ("cli-tool", "mcp-server", "profile")
 # A profile installs nothing itself, only `requires` other recipes, so per-tool lifecycle keys are rejected on it.
-_PROFILE_FORBIDDEN_KEYS = ("detect", "install", "configure", "verify", "version", "update", "uninstall")
+_PROFILE_FORBIDDEN_KEYS = (
+    "detect",
+    "install",
+    "configure",
+    "verify",
+    "version",
+    "update",
+    "uninstall",
+)
 
 # The closed set of top-level keys SCHEMA.md defines (`_path` is injected after validation, so it is excluded).
 TOP_LEVEL_KEYS = frozenset(
-    {"id", "kind", "title", "description", "detect", "install", "configure", "verify", "scope", "version", "update", "requires", "uninstall", "category"}
+    {
+        "id",
+        "kind",
+        "title",
+        "description",
+        "detect",
+        "install",
+        "configure",
+        "verify",
+        "scope",
+        "version",
+        "update",
+        "requires",
+        "uninstall",
+        "category",
+    }
 )
 
 # recipe taxonomy: the closed set an authored `category` must belong to
 CATEGORIES = (
-    "search", "files", "git", "http", "network", "kubernetes", "containers",
-    "cloud", "data", "database", "monitoring", "editors", "shells", "terminal",
-    "docs", "languages", "build", "packaging", "media", "security", "text",
-    "benchmarking", "compression", "devtools", "mcp-server", "profile", "misc",
+    "search",
+    "files",
+    "git",
+    "http",
+    "network",
+    "kubernetes",
+    "containers",
+    "cloud",
+    "data",
+    "database",
+    "monitoring",
+    "editors",
+    "shells",
+    "terminal",
+    "docs",
+    "languages",
+    "build",
+    "packaging",
+    "media",
+    "security",
+    "text",
+    "benchmarking",
+    "compression",
+    "devtools",
+    "mcp-server",
+    "profile",
+    "misc",
 )
 
 # First version-looking token in command output ("v1.2.3 (build 4)" -> "1.2.3"); a leading `v` is stripped by _extract_version.
@@ -71,7 +118,12 @@ def _run(cmd: str, cwd: str | None = None, timeout: int = 600) -> dict[str, Any]
     """Run a shell command, capturing a trimmed result. Never raises."""
     try:
         p = subprocess.run(
-            cmd, shell=True, cwd=cwd, capture_output=True, text=True, timeout=timeout,
+            cmd,
+            shell=True,
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
         )
         return {
             "cmd": cmd,
@@ -119,10 +171,16 @@ _GITHUB_REPO_RE = re.compile(r"^[\w.-]+/[\w.-]+$")
 
 def _github_latest(latest: Any) -> str | None:
     """Fetch the latest release tag of a `{github: owner/repo}` source from the GitHub API; None on any network/HTTP/JSON failure."""
-    if not (isinstance(latest, dict) and isinstance(latest.get("github"), str) and _GITHUB_REPO_RE.match(latest["github"])):
+    if not (
+        isinstance(latest, dict)
+        and isinstance(latest.get("github"), str)
+        and _GITHUB_REPO_RE.match(latest["github"])
+    ):
         return None
     try:
-        with urllib.request.urlopen(f"https://api.github.com/repos/{latest['github']}/releases/latest", timeout=30) as r:
+        with urllib.request.urlopen(
+            f"https://api.github.com/repos/{latest['github']}/releases/latest", timeout=30
+        ) as r:
             tag = json.load(r)["tag_name"]
         return tag if isinstance(tag, str) else None
     except Exception:  # noqa: BLE001 - degrade to unresolvable, never raise
@@ -131,7 +189,11 @@ def _github_latest(latest: Any) -> str | None:
 
 def _release_notes_url(latest: Any) -> str | None:
     """The GitHub releases URL for a `{github: owner/repo}` version source, or None if malformed."""
-    if isinstance(latest, dict) and isinstance(latest.get("github"), str) and _GITHUB_REPO_RE.match(latest["github"]):
+    if (
+        isinstance(latest, dict)
+        and isinstance(latest.get("github"), str)
+        and _GITHUB_REPO_RE.match(latest["github"])
+    ):
         return f"https://github.com/{latest['github']}/releases"
     return None
 
@@ -176,13 +238,23 @@ def _version_status(current_out: str | None, latest_out: str | None) -> dict[str
     try:
         lv = Version(lat)
     except InvalidVersion as e:
-        return {"current": cur, "latest": lat, "update_available": None, "reason": f"unparseable latest version: {e}"}
+        return {
+            "current": cur,
+            "latest": lat,
+            "update_available": None,
+            "reason": f"unparseable latest version: {e}",
+        }
     try:
         cv = Version(cur)
     except InvalidVersion:
         core = _release_core(cur)
         if core is None:  # defensive: an extracted token always has a numeric core
-            return {"current": cur, "latest": lat, "update_available": None, "reason": f"unparseable current version: {cur!r}"}
+            return {
+                "current": cur,
+                "latest": lat,
+                "update_available": None,
+                "reason": f"unparseable current version: {cur!r}",
+            }
         cv = Version(core)
     return {"current": cur, "latest": lat, "update_available": lv > cv}
 
@@ -298,7 +370,9 @@ def validate_recipe(recipe: Any, *, stem: str) -> list[str]:
     # a profile MUST declare a non-empty `requires` and MUST NOT carry any per-tool lifecycle key.
     if is_profile:
         if not recipe.get("requires"):
-            errors.append("kind: profile must declare a non-empty 'requires' list (the recipes it bundles)")
+            errors.append(
+                "kind: profile must declare a non-empty 'requires' list (the recipes it bundles)"
+            )
         present_forbidden = [k for k in _PROFILE_FORBIDDEN_KEYS if k in recipe]
         if present_forbidden:
             errors.append(
@@ -328,7 +402,9 @@ def validate_recipe(recipe: Any, *, stem: str) -> list[str]:
         else:
             steps = configure.get("steps")
             if not isinstance(steps, list) or not steps:
-                errors.append("'configure.steps' must be a non-empty list when 'configure' is present")
+                errors.append(
+                    "'configure.steps' must be a non-empty list when 'configure' is present"
+                )
             else:
                 for i, s in enumerate(steps):
                     tag = f"configure.steps[{i}]"
@@ -500,7 +576,11 @@ def _plan(recipe: dict[str, Any], scope: str, project_dir: str | None) -> dict[s
             "chosen_method": method.get("id") if method else None,
             "command": _subst(method.get("run"), scope, project_dir) if method else None,
             "all_methods": [
-                {"id": m.get("id"), "when": m.get("when"), "run": _subst(m.get("run"), scope, project_dir)}
+                {
+                    "id": m.get("id"),
+                    "when": m.get("when"),
+                    "run": _subst(m.get("run"), scope, project_dir),
+                }
                 for m in recipe.get("install", {}).get("methods", [])
             ],
         },
@@ -629,8 +709,7 @@ description hits). `category` restricts to one taxonomy bucket
 (e.g. "kubernetes", "search", "http" - see `CATEGORIES`); `kind` restricts to
 cli-tool|mcp-server|profile. With no query and no filters this returns every
 recipe in id order. `limit` caps the returned page;
-`count` is the total number of matches before truncation.
-"""
+`count` is the total number of matches before truncation."""
 )
 def search_recipes(
     query: str = "",
@@ -680,8 +759,7 @@ many and a few example ids. Call this to see what erbina COVERS at a glance
 (e.g. "kubernetes: 26, languages: 40, git: 29"), then drill into one with
 `search_recipes(category=...)`. Categories partition the registry - each
 recipe has exactly one - so the counts sum to the total recipe count. Sorted
-by count (descending), then category name.
-"""
+by count (descending), then category name."""
 )
 def list_categories() -> dict[str, Any]:
     buckets: dict[str, list[str]] = {}
@@ -714,8 +792,7 @@ present unless force_configure) -> verify (commands that must exit 0).
 Set dry_run=true to get the full plan (including `requires`) without executing.
 `scope` (local|project|user) targets where an mcp-server recipe is wired.
 `project_dir` is the working dir for configure steps (e.g. where
-`ataegina init` runs).
-"""
+`ataegina init` runs)."""
 )
 def bootstrap(
     recipe_id: str,
@@ -754,7 +831,9 @@ def _bootstrap_recipe(
     }
 
     if dry_run:
-        report["note"] = "Dry run - nothing executed. Review `plan`, then re-run with dry_run=false."
+        report["note"] = (
+            "Dry run - nothing executed. Review `plan`, then re-run with dry_run=false."
+        )
         return report
 
     seen.add(recipe_id)
@@ -766,10 +845,18 @@ def _bootstrap_recipe(
         req_reports: list[dict[str, Any]] = []
         for dep in requires:
             if dep in here:  # back-edge to an ancestor → cycle; stop, don't recurse
-                req_reports.append({"recipe": dep, "status": "cycle", "reason": "cyclic prerequisite - skipped"})
+                req_reports.append(
+                    {"recipe": dep, "status": "cycle", "reason": "cyclic prerequisite - skipped"}
+                )
                 continue
             if dep in seen:  # already handled elsewhere in this run (diamond) → don't repeat
-                req_reports.append({"recipe": dep, "status": "already-handled", "reason": "bootstrapped earlier in this run"})
+                req_reports.append(
+                    {
+                        "recipe": dep,
+                        "status": "already-handled",
+                        "reason": "bootstrapped earlier in this run",
+                    }
+                )
                 continue
             sub = _bootstrap_recipe(dep, scope, dry_run, project_dir, force_configure, seen, here)
             req_reports.append(sub)
@@ -783,7 +870,9 @@ def _bootstrap_recipe(
     # A profile installs nothing itself; its `requires` (all resolved OK above) ARE the work.
     if recipe.get("kind") == "profile":
         report["ok"] = True
-        report["note"] = f"Profile '{recipe_id}' bootstrapped its {len(requires)} bundled recipe(s)."
+        report["note"] = (
+            f"Profile '{recipe_id}' bootstrapped its {len(requires)} bundled recipe(s)."
+        )
         return report
 
     # 1. detect (idempotency gate)
@@ -831,7 +920,11 @@ def _bootstrap_recipe(
             cwd = project_dir if step.get("needs_project_dir") else None
             if step.get("needs_project_dir") and not project_dir:
                 results.append(
-                    {"cmd": step.get("run"), "status": "skipped", "reason": "no project_dir supplied"}
+                    {
+                        "cmd": step.get("run"),
+                        "status": "skipped",
+                        "reason": "no project_dir supplied",
+                    }
                 )
                 continue
             res = _run(_subst(step["run"], scope, project_dir), cwd=cwd)
@@ -874,8 +967,7 @@ For each recipe that declares a `version:` block (with `current` + `latest`
 commands), erbina confirms the tool is installed (via `detect`), then runs the
 two version commands and compares them. Pass a `recipe_id` to check one tool,
 or omit it to check every recipe that supports update checks. Nothing is
-installed or changed; to apply an update, re-run `bootstrap`.
-"""
+installed or changed; to apply an update, re-run `bootstrap`."""
 )
 def check_updates(recipe_id: str | None = None, project_dir: str | None = None) -> dict[str, Any]:
     ids = [recipe_id] if recipe_id else _recipe_ids()
@@ -890,7 +982,9 @@ def check_updates(recipe_id: str | None = None, project_dir: str | None = None) 
         ver = recipe.get("version")
         if not ver:
             if recipe_id:
-                return {"error": f"recipe '{rid}' declares no `version:` block, so updates can't be checked"}
+                return {
+                    "error": f"recipe '{rid}' declares no `version:` block, so updates can't be checked"
+                }
             continue  # bulk scan only reports recipes that opted in
         scope = recipe.get("scope", "user")
 
@@ -949,7 +1043,9 @@ def _current_version(recipe: dict[str, Any], scope: str, project_dir: str | None
     return _extract_version(_version_text(res))
 
 
-def _run_detect(recipe: dict[str, Any], scope: str, project_dir: str | None) -> tuple[dict[str, Any], bool]:
+def _run_detect(
+    recipe: dict[str, Any], scope: str, project_dir: str | None
+) -> tuple[dict[str, Any], bool]:
     """Run the recipe's detect command; return (result, present)."""
     det = recipe.get("detect", {})
     cwd = project_dir if det.get("needs_project_dir") else None
@@ -957,7 +1053,9 @@ def _run_detect(recipe: dict[str, Any], scope: str, project_dir: str | None) -> 
     return res, res["exit"] == 0
 
 
-def _run_verify(recipe: dict[str, Any], scope: str, project_dir: str | None) -> tuple[list[dict[str, Any]], bool]:
+def _run_verify(
+    recipe: dict[str, Any], scope: str, project_dir: str | None
+) -> tuple[list[dict[str, Any]], bool]:
     """Run every verify command; return (per-command results, all_required_passed)."""
     results: list[dict[str, Any]] = []
     all_ok = True
@@ -978,8 +1076,7 @@ Runs the recipe's `update:` methods - the first whose `when:` guard
 passes - then re-runs `verify`. If verify fails, the update is reported failed
 and flagged (the tool may be broken). Set dry_run=true to see the exact
 command without executing. Only updates a tool that is already installed; run
-`bootstrap` first otherwise. A pinned tool is refused unless force=true.
-"""
+`bootstrap` first otherwise. A pinned tool is refused unless force=true."""
 )
 def update(
     recipe_id: str,
@@ -1003,7 +1100,9 @@ def update(
     method = _pick_method(methods)
 
     if not methods:
-        return {"error": f"recipe '{recipe_id}' declares no `update:` block, so erbina has no safe way to update it"}
+        return {
+            "error": f"recipe '{recipe_id}' declares no `update:` block, so erbina has no safe way to update it"
+        }
 
     report: dict[str, Any] = {
         "recipe": recipe_id,
@@ -1013,12 +1112,16 @@ def update(
             "update_source": "update",
             "chosen_method": method.get("id") if method else None,
             "command": _subst(method.get("run"), scope, project_dir) if method else None,
-            "verify": [_subst(v.get("command"), scope, project_dir) for v in recipe.get("verify", [])],
+            "verify": [
+                _subst(v.get("command"), scope, project_dir) for v in recipe.get("verify", [])
+            ],
         },
         "phases": {},
     }
     if dry_run:
-        report["note"] = "Dry run - nothing executed. Review `plan`, then re-run with dry_run=false."
+        report["note"] = (
+            "Dry run - nothing executed. Review `plan`, then re-run with dry_run=false."
+        )
         return report
 
     # only update something that is actually installed
@@ -1041,7 +1144,11 @@ def update(
         report["ok"] = False
         return report
     res = _run(method["run"])
-    report["phases"]["update"] = {"status": "ok" if res["exit"] == 0 else "failed", "method": method.get("id"), **res}
+    report["phases"]["update"] = {
+        "status": "ok" if res["exit"] == 0 else "failed",
+        "method": method.get("id"),
+        **res,
+    }
     if res["exit"] != 0:
         report["ok"] = False
         return report
@@ -1093,8 +1200,7 @@ Destructive - like bootstrap, show the user the command and confirm first; set
 dry_run=true to see the exact command without running it. Only recipes that
 declare an `uninstall:` block can be removed (erbina never guesses how to delete
 a tool). An mcp-server recipe is unwired from the scope that holds it (as `remove_mcp`). A tool that is already
-absent is reported so (and any stale state record is cleaned up).
-"""
+absent is reported so (and any stale state record is cleaned up)."""
 )
 def uninstall(
     recipe_id: str,
@@ -1111,7 +1217,9 @@ def uninstall(
 
     methods = (recipe.get("uninstall") or {}).get("methods", [])
     if not methods:
-        return {"error": f"recipe '{recipe_id}' declares no `uninstall:` block, so erbina has no safe way to remove it"}
+        return {
+            "error": f"recipe '{recipe_id}' declares no `uninstall:` block, so erbina has no safe way to remove it"
+        }
     method = _pick_method(methods)
 
     report: dict[str, Any] = {
@@ -1125,7 +1233,9 @@ def uninstall(
         "phases": {},
     }
     if dry_run:
-        report["note"] = "Dry run - nothing executed. Review `plan`, then re-run with dry_run=false."
+        report["note"] = (
+            "Dry run - nothing executed. Review `plan`, then re-run with dry_run=false."
+        )
         return report
 
     # is it actually installed? if not, there's nothing to remove - just forget it.
@@ -1148,7 +1258,11 @@ def uninstall(
         return report
 
     res = _run(_subst(method["run"], scope, project_dir))
-    report["phases"]["uninstall"] = {"status": "ok" if res["exit"] == 0 else "failed", "method": method.get("id"), **res}
+    report["phases"]["uninstall"] = {
+        "status": "ok" if res["exit"] == 0 else "failed",
+        "method": method.get("id"),
+        **res,
+    }
     if res["exit"] != 0:
         report["ok"] = False
         return report
@@ -1158,7 +1272,9 @@ def uninstall(
     report["phases"]["confirm"] = {"present": still_present, **c}
     if still_present:
         report["ok"] = False
-        report["warning"] = "uninstall ran but the tool still resolves - it may not have been fully removed."
+        report["warning"] = (
+            "uninstall ran but the tool still resolves - it may not have been fully removed."
+        )
         return report
 
     report["ok"] = True
@@ -1172,12 +1288,13 @@ def uninstall(
 A pinned tool is flagged by `check_updates` and excluded from its
 `updates_available` list, and `update` refuses it unless called with
 force=true. Call `pin(recipe_id, pinned=false)` to unpin. Pinning is recorded
-in the state manifest and does not install or change the tool.
-"""
+in the state manifest and does not install or change the tool."""
 )
 def pin(recipe_id: str, pinned: bool = True) -> dict[str, Any]:
     if recipe_id not in _recipe_ids():
-        return {"error": f"no recipe '{recipe_id}'. Available: {', '.join(_recipe_ids()) or '(none)'}"}
+        return {
+            "error": f"no recipe '{recipe_id}'. Available: {', '.join(_recipe_ids()) or '(none)'}"
+        }
     state = _read_state()
     rec = state["tools"].get(recipe_id, {})
     rec["pinned"] = pinned
@@ -1199,21 +1316,26 @@ def pin(recipe_id: str, pinned: bool = True) -> dict[str, Any]:
     description="""Show where MCP servers are configured across Claude Code's scopes - one place
 that knows what's installed where. Reads user scope (~/.claude.json top-level),
 local scope (~/.claude.json per-project), and project scope (.mcp.json in
-project_dir or CWD). Read-only.
-"""
+project_dir or CWD). Read-only."""
 )
 def audit_scopes(project_dir: str | None = None) -> dict[str, Any]:
     cj = _claude_json()
     proj_root = _resolve_project_root(project_dir)
-    root_str = str(proj_root) if proj_root is not None else f"{project_dir!r} (could not be resolved)"
+    root_str = (
+        str(proj_root) if proj_root is not None else f"{project_dir!r} (could not be resolved)"
+    )
 
     user = sorted((cj.get("mcpServers") or {}).keys())
 
-    local_entry = (cj.get("projects") or {}).get(str(proj_root), {}) if proj_root is not None else {}
+    local_entry = (
+        (cj.get("projects") or {}).get(str(proj_root), {}) if proj_root is not None else {}
+    )
     local = sorted((local_entry.get("mcpServers") or {}).keys())
 
     project = _project_mcp_names(proj_root)
-    mcp_json_where = str(proj_root / ".mcp.json") if proj_root is not None else "(no resolvable project dir)"
+    mcp_json_where = (
+        str(proj_root / ".mcp.json") if proj_root is not None else "(no resolvable project dir)"
+    )
 
     # surface the classic confusion: same server name living in more than one scope
     by_name: dict[str, list[str]] = {}
@@ -1226,9 +1348,16 @@ def audit_scopes(project_dir: str | None = None) -> dict[str, Any]:
         "project_root": root_str,
         "precedence": "local > project > user (highest wins; fields are not merged)",
         "scopes": {
-            "user": {"where": str(Path.home() / ".claude.json") + " (top-level mcpServers)", "servers": user},
+            "user": {
+                "where": str(Path.home() / ".claude.json") + " (top-level mcpServers)",
+                "servers": user,
+            },
             "project": {"where": mcp_json_where + " (shared via git)", "servers": project},
-            "local": {"where": str(Path.home() / ".claude.json") + f" (projects['{root_str}'].mcpServers)", "servers": local},
+            "local": {
+                "where": str(Path.home() / ".claude.json")
+                + f" (projects['{root_str}'].mcpServers)",
+                "servers": local,
+            },
         },
         "shadowed": shadowed or "none - no server name is defined in more than one scope",
         "total_distinct": len(by_name),
@@ -1239,8 +1368,7 @@ def audit_scopes(project_dir: str | None = None) -> dict[str, Any]:
     description="""Health-check every configured MCP server (via `claude mcp list`) and report
 which ones fail to connect - stale/dead servers that are candidates for
 removal. Each result is annotated with the scope(s) it lives in, so removal
-knows where to delete it. Read-only.
-"""
+knows where to delete it. Read-only."""
 )
 def find_dead_mcps(project_dir: str | None = None) -> dict[str, Any]:
     servers = _parse_mcp_list(project_dir)
@@ -1267,8 +1395,7 @@ re-run each recorded tool's `detect` (is it still present?) and, when present,
 its `verify` (does it still run?), classifying each as healthy / missing /
 broken; an mcp-server record is healthy when it connects (via `claude mcp
 list`) and missing otherwise. Read-only - it runs only the recipe's own
-non-destructive detect/verify commands.
-"""
+non-destructive detect/verify commands."""
 )
 def doctor(project_dir: str | None = None) -> dict[str, Any]:
     recorded = _read_state()["tools"]
@@ -1281,10 +1408,13 @@ def doctor(project_dir: str | None = None) -> dict[str, Any]:
             recipe = _load_recipe(rid)
         except Exception:  # noqa: BLE001 - recorded but the recipe is gone from the registry
             checked += 1
-            problems.append({
-                "recipe": rid, "status": "recipe-missing",
-                "detail": "recorded in state but no longer in the registry - can't health-check",
-            })
+            problems.append(
+                {
+                    "recipe": rid,
+                    "status": "recipe-missing",
+                    "detail": "recorded in state but no longer in the registry - can't health-check",
+                }
+            )
             continue
         checked += 1
         if recipe.get("kind") == "mcp-server":
@@ -1293,27 +1423,38 @@ def doctor(project_dir: str | None = None) -> dict[str, Any]:
             if mcp_state.get(rid):
                 healthy.append(rid)
             else:
-                problems.append({
-                    "recipe": rid, "status": "missing" if rid not in mcp_state else "broken",
-                    "detail": "mcp-server is not configured - re-run bootstrap" if rid not in mcp_state else "mcp-server does not connect - see find_dead_mcps",
-                })
+                problems.append(
+                    {
+                        "recipe": rid,
+                        "status": "missing" if rid not in mcp_state else "broken",
+                        "detail": "mcp-server is not configured - re-run bootstrap"
+                        if rid not in mcp_state
+                        else "mcp-server does not connect - see find_dead_mcps",
+                    }
+                )
             continue
         scope = recipe.get("scope", "user")
         _d, present = _run_detect(recipe, scope, project_dir)
         if not present:
-            problems.append({
-                "recipe": rid, "status": "missing",
-                "detail": "recorded as installed but detect now fails - reinstall via bootstrap",
-            })
+            problems.append(
+                {
+                    "recipe": rid,
+                    "status": "missing",
+                    "detail": "recorded as installed but detect now fails - reinstall via bootstrap",
+                }
+            )
             continue
         _results, ok = _run_verify(recipe, scope, project_dir)
         if ok:
             healthy.append(rid)
         else:
-            problems.append({
-                "recipe": rid, "status": "broken",
-                "detail": "present but verify failed - the tool may be corrupted; re-run bootstrap",
-            })
+            problems.append(
+                {
+                    "recipe": rid,
+                    "status": "broken",
+                    "detail": "present but verify failed - the tool may be corrupted; re-run bootstrap",
+                }
+            )
     hint = (
         f"{len(problems)} recorded tool(s) need attention - re-run `bootstrap` for each."
         if problems
@@ -1329,7 +1470,9 @@ def _remove_mcp(name: str, scope: str | None, dry_run: bool) -> dict[str, Any]:
         if not scopes:
             return {"error": f"no MCP server named '{name}' found in any scope"}
         if len(scopes) > 1:
-            return {"error": f"'{name}' exists in multiple scopes {scopes}; pass `scope` explicitly"}
+            return {
+                "error": f"'{name}' exists in multiple scopes {scopes}; pass `scope` explicitly"
+            }
         scope = scopes[0]
     if scope not in VALID_SCOPES:
         return {"error": f"scope must be one of {VALID_SCOPES}"}
@@ -1352,8 +1495,7 @@ def _remove_mcp(name: str, scope: str | None, dry_run: bool) -> dict[str, Any]:
 it; pass it explicitly if the same name exists in more than one scope.
 
 Destructive - run `find_dead_mcps` and confirm with the user first. Set
-dry_run=true to see the exact `claude mcp remove` command without running it.
-"""
+dry_run=true to see the exact `claude mcp remove` command without running it."""
 )
 def remove_mcp(name: str, scope: str | None = None, dry_run: bool = False) -> dict[str, Any]:
     return _remove_mcp(name, scope, dry_run)

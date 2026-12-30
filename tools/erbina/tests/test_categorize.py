@@ -1,4 +1,5 @@
 """`category` is authored data: validate_recipe requires it as a string in CATEGORIES, and the registry reads it back verbatim."""
+
 from __future__ import annotations
 
 import pytest

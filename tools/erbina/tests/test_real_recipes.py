@@ -1,8 +1,8 @@
 """Dry-run plan coverage of the shipped recipes (ataegina, fetch), so a recipe or `_plan`/`_subst` change cannot alter the consent surface silently."""
+
 from __future__ import annotations
 
 import pytest
-
 from helpers import call_tool
 
 SCOPES = ("local", "project", "user")
@@ -32,7 +32,9 @@ def test_ataegina_configure_step_carries_needs_project_dir():
 
 def test_ataegina_cli_recipe_has_no_scope_placeholder():
     # a cli-tool's plan should not contain an unsubstituted ${scope}
-    plan = call_tool("bootstrap", {"recipe_id": "ataegina", "scope": "project", "dry_run": True})["plan"]
+    plan = call_tool("bootstrap", {"recipe_id": "ataegina", "scope": "project", "dry_run": True})[
+        "plan"
+    ]
     blob = repr(plan)
     assert "${scope}" not in blob
 

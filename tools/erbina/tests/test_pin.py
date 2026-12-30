@@ -1,11 +1,12 @@
 """Tests for pinning (phase 3b): the `pin` tool and how check_updates / update honor pins."""
+
 from __future__ import annotations
 
 import pytest
-
-import server
 from helpers import call_tool
 from prototype import TRUE, cli_recipe, registry
+
+import server
 
 _LATEST: dict[str, str] = {}
 
@@ -68,8 +69,8 @@ def test_check_updates_excludes_pinned_from_updates_available():
         out = call_tool("check_updates", {"recipe_id": "t"})
     entry = out["checked"][0]
     assert entry["pinned"] is True
-    assert entry["update_available"] is True   # a newer version DOES exist
-    assert out["updates_available"] == []      # but it's not offered
+    assert entry["update_available"] is True  # a newer version DOES exist
+    assert out["updates_available"] == []  # but it's not offered
     assert "Pinned" in out["hint"]
 
 
@@ -87,9 +88,9 @@ def test_pinned_but_current_tool_is_not_reported_as_skipped():
         out = call_tool("check_updates", {"recipe_id": "t"})
     entry = out["checked"][0]
     assert entry["pinned"] is True
-    assert entry["update_available"] is False       # already current
+    assert entry["update_available"] is False  # already current
     assert out["updates_available"] == []
-    assert "Pinned (skipped" not in out["hint"]     # nothing was skipped
+    assert "Pinned (skipped" not in out["hint"]  # nothing was skipped
 
 
 # update honors pins
@@ -100,6 +101,7 @@ def test_update_refuses_pinned_tool():
     assert out.get("skipped") is True
     assert out["pinned"] is True
     assert "phases" not in out  # never ran
+
 
 def test_update_force_overrides_a_pin():
     with registry(_versioned("t")):

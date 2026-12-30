@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Install-and-probe recipe ingester: emits a recipe row only for candidates that genuinely run."""
+
 from __future__ import annotations
 
 import argparse
@@ -24,12 +25,18 @@ def enrich(manager: str, spec: str) -> dict:
     if manager == "pipx":
         info = _fetch_json(f"https://pypi.org/pypi/{spec}/json").get("info", {})
         urls = info.get("project_urls") or {}
-        return {"desc": info.get("summary") or "",
-                "url": info.get("home_page") or next(iter(urls.values()), "") or ""}
+        return {
+            "desc": info.get("summary") or "",
+            "url": info.get("home_page") or next(iter(urls.values()), "") or "",
+        }
     if manager == "cargo":
         c = _fetch_json(f"https://crates.io/api/v1/crates/{spec}").get("crate", {})
-        return {"desc": c.get("description") or "", "url": c.get("repository") or c.get("homepage") or ""}
+        return {
+            "desc": c.get("description") or "",
+            "url": c.get("repository") or c.get("homepage") or "",
+        }
     return {}
+
 
 USAGE = """\
 usage examples:
@@ -48,7 +55,9 @@ RECIPES = REPO / "recipes"
 FLAGS = ["--version", "version", "-V", "-v", "--help"]
 
 
-def run(cmd: list[str] | str, timeout: int = 300, shell: bool = False) -> subprocess.CompletedProcess:
+def run(
+    cmd: list[str] | str, timeout: int = 300, shell: bool = False
+) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, shell=shell, capture_output=True, text=True, timeout=timeout)
 
 
@@ -76,7 +85,11 @@ def slug(name: str) -> str:
 
 # per-manager: install, then report the binary name(s) the install produced.
 def _bins_in(dir_: Path) -> set[str]:
-    return {p.name for p in dir_.iterdir() if p.is_file() and os.access(p, os.X_OK)} if dir_.is_dir() else set()
+    return (
+        {p.name for p in dir_.iterdir() if p.is_file() and os.access(p, os.X_OK)}
+        if dir_.is_dir()
+        else set()
+    )
 
 
 def install_and_find_bins(manager: str, spec: str) -> tuple[list[str], dict]:
@@ -92,13 +105,21 @@ def install_and_find_bins(manager: str, spec: str) -> tuple[list[str], dict]:
             return [], meta
         return bins, meta
     if manager == "pipx":
-        before = json.loads(run(["pipx", "list", "--json"], timeout=60).stdout or "{}").get("venvs", {})
+        before = json.loads(run(["pipx", "list", "--json"], timeout=60).stdout or "{}").get(
+            "venvs", {}
+        )
         if run(["pipx", "install", spec], timeout=300).returncode != 0:
             return [], meta
-        data = json.loads(run(["pipx", "list", "--json"], timeout=60).stdout or "{}").get("venvs", {})
+        data = json.loads(run(["pipx", "list", "--json"], timeout=60).stdout or "{}").get(
+            "venvs", {}
+        )
         venv = data.get(spec) or data.get(spec.lower(), {})
         md = (venv.get("metadata", {}) or {}).get("main_package", {})
-        meta = {"desc": md.get("summary") or "", "url": md.get("website") or "", "ver": md.get("package_version", "")}
+        meta = {
+            "desc": md.get("summary") or "",
+            "url": md.get("website") or "",
+            "ver": md.get("package_version", ""),
+        }
         return list(md.get("apps") or []), meta
     if manager == "cargo":
         if run(["cargo", "install", spec], timeout=900).returncode != 0:
@@ -141,12 +162,17 @@ def probe_flag(binary: str) -> str | None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Install-and-probe recipe ingester.", epilog=USAGE,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description="Install-and-probe recipe ingester.",
+        epilog=USAGE,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     ap.add_argument("--manager", required=True, choices=["brew", "cargo", "go", "pipx", "npm"])
     ap.add_argument("--out", required=True, help="JSON file to write validated rows to")
     ap.add_argument("--keep", action="store_true", help="don't uninstall after validating")
-    ap.add_argument("specs", nargs="+", help="install identifiers (formula/crate/import-path/package)")
+    ap.add_argument(
+        "specs", nargs="+", help="install identifiers (formula/crate/import-path/package)"
+    )
     args = ap.parse_args()
 
     have, have_bins = existing_ids(), existing_bins()
@@ -181,22 +207,34 @@ def main() -> int:
         extra = enrich(args.manager, spec)  # real desc/url from the registry API
         desc = (extra.get("desc") or meta.get("desc") or f"{binary} command-line tool").strip()
         meta["url"] = meta.get("url") or extra.get("url", "")
-        row = {"id": rid, "bin": binary, "title": f"{binary} - {desc[:70]}",
-               "short": desc[:60], "desc": desc, "url": meta.get("url", ""),
-               args.manager: spec, "detect": cmd, "verify": cmd}
+        row = {
+            "id": rid,
+            "bin": binary,
+            "title": f"{binary} - {desc[:70]}",
+            "short": desc[:60],
+            "desc": desc,
+            "url": meta.get("url", ""),
+            args.manager: spec,
+            "detect": cmd,
+            "verify": cmd,
+        }
         rows.append(row)
         have.add(rid)
         have_bins.add(binary)
         print(f"  OK -> id={rid} bin={binary} verify='{cmd}'")
         if not args.keep:
-            uninstall = {"npm": ["npm", "uninstall", "-g", spec], "pipx": ["pipx", "uninstall", spec],
-                         "cargo": ["cargo", "uninstall", spec], "brew": ["brew", "uninstall", spec],
-                         "go": None}[args.manager]
+            uninstall = {
+                "npm": ["npm", "uninstall", "-g", spec],
+                "pipx": ["pipx", "uninstall", spec],
+                "cargo": ["cargo", "uninstall", spec],
+                "brew": ["brew", "uninstall", spec],
+                "go": None,
+            }[args.manager]
             if uninstall:
                 run(uninstall, timeout=120)
 
     Path(args.out).write_text(json.dumps(rows, indent=2))
-    print(f"\n{'='*50}\nvalidated {len(rows)} recipe(s); skipped {len(skipped)}: {skipped}")
+    print(f"\n{'=' * 50}\nvalidated {len(rows)} recipe(s); skipped {len(skipped)}: {skipped}")
     print(f"rows -> {args.out}")
     return 0
 

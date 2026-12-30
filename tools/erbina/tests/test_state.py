@@ -1,11 +1,13 @@
 """State manifest (~/.erbina/state.json) and what bootstrap/update record into it; the autouse conftest fixture isolates STATE_DIR per test."""
+
 from __future__ import annotations
 
 import json
 
-import server
 from helpers import call_tool
 from prototype import FALSE, TRUE, cli_recipe, registry
+
+import server
 
 
 # read/write helpers

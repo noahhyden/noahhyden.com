@@ -1,8 +1,8 @@
 """`requires:` prerequisites bootstrap first, tested end-to-end through the real `bootstrap` (ordering, idempotency, transitive + diamond, cycles, short-circuit); see AGENTS.d/a-test-recipe-runs-only-posix-shell-builtins."""
+
 from __future__ import annotations
 
 import pytest
-
 from helpers import call_tool
 from prototype import FALSE, TRUE, cli_recipe, registry
 
@@ -90,9 +90,11 @@ def test_diamond_dependency_bootstraps_shared_prereq_once():
     d = cli_recipe("d", detect={"command": FALSE})
     out = _boot(a, b, c, d, target="a")
     assert out["ok"] is True
+
     # d is fully bootstrapped under b but a skipped "already handled" note under c (bootstrapped once per top-level call).
     def find_d(reports):
         return [r for r in reports if r["recipe"] == "d"]
+
     b_d = find_d(out["requires"][0]["requires"])[0]
     c_d = find_d(out["requires"][1]["requires"])[0]
     handled = [b_d, c_d]

@@ -1,18 +1,20 @@
 """Prototype fake-tool factory: recipes of shell builtins with fixed exit codes, so a live bootstrap through the REAL code paths installs nothing."""
+
 from __future__ import annotations
 
 import contextlib
 import copy
 import tempfile
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 import yaml
 
 import server
 
 # Handy deterministic command strings for building special properties.
-TRUE = "true"    # exits 0
+TRUE = "true"  # exits 0
 FALSE = "false"  # exits 1
 
 
@@ -61,8 +63,12 @@ def mcp_recipe(rid: str = "proto_mcp", **overrides: Any) -> dict[str, Any]:
     return recipe("mcp-server", rid, **overrides)
 
 
-def profile_recipe(rid: str = "proto_profile", requires: list[str] | None = None, **overrides: Any) -> dict[str, Any]:
-    return recipe("profile", rid, **({} if requires is None else {"requires": list(requires)}), **overrides)
+def profile_recipe(
+    rid: str = "proto_profile", requires: list[str] | None = None, **overrides: Any
+) -> dict[str, Any]:
+    return recipe(
+        "profile", rid, **({} if requires is None else {"requires": list(requires)}), **overrides
+    )
 
 
 @contextlib.contextmanager

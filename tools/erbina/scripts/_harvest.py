@@ -1,4 +1,5 @@
 """Code shared by the winget and curl maintainer harvesters (stdlib only)."""
+
 from __future__ import annotations
 
 import argparse
@@ -6,8 +7,8 @@ import ast
 import json
 import re
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_RECIPE_DATA = REPO_ROOT / "scripts" / "recipe_data.py"
@@ -28,7 +29,9 @@ def _id_token(rid: str) -> re.Pattern[str]:
 def parse_tools(source_text: str) -> list[dict]:
     """The TOOLS rows from recipe_data.py source, read as a literal: parsed, never executed."""
     for node in ast.parse(source_text).body:
-        target = node.target if isinstance(node, ast.AnnAssign) else getattr(node, "targets", [None])[0]
+        target = (
+            node.target if isinstance(node, ast.AnnAssign) else getattr(node, "targets", [None])[0]
+        )
         if isinstance(target, ast.Name) and target.id == "TOOLS":
             return ast.literal_eval(node.value)
     raise ValueError("no TOOLS assignment found in recipe_data source")
@@ -39,8 +42,9 @@ def load_tools(path: str | Path) -> list[dict]:
     return parse_tools(Path(path).read_text())
 
 
-def apply_keys(source_text: str, proposals: list[dict],
-               keys: tuple[str, ...]) -> tuple[str, list[str], list[str]]:
+def apply_keys(
+    source_text: str, proposals: list[dict], keys: tuple[str, ...]
+) -> tuple[str, list[str], list[str]]:
     """Insert `, "<key>": "<value>"` after each row's id, leaving the rest of the file byte-identical; idempotent, a row already carrying keys[0] is skipped."""
     rows = {r["id"]: r for r in parse_tools(source_text)}
     text = source_text
@@ -60,8 +64,12 @@ def apply_keys(source_text: str, proposals: list[dict],
     return text, applied, missing
 
 
-def resolve_rows(rows: list[dict], resolve: Callable[[dict], dict | None],
-                 min_confidence: str = "high", ids: set[str] | None = None) -> list[dict]:
+def resolve_rows(
+    rows: list[dict],
+    resolve: Callable[[dict], dict | None],
+    min_confidence: str = "high",
+    ids: set[str] | None = None,
+) -> list[dict]:
     """Resolve rows (restricted to `ids`), keep proposals at or above `min_confidence`, sorted by id."""
     threshold = CONF_RANK[min_confidence]
     out = []
@@ -76,14 +84,19 @@ def resolve_rows(rows: list[dict], resolve: Callable[[dict], dict | None],
 
 
 def base_parser(description: str, default_out: str, epilog: str = "") -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(description=description, epilog=epilog,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--recipe-data", default=str(DEFAULT_RECIPE_DATA),
-                    help="recipe_data.py to read TOOLS from (and edit with --apply)")
+    ap = argparse.ArgumentParser(
+        description=description, epilog=epilog, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        "--recipe-data",
+        default=str(DEFAULT_RECIPE_DATA),
+        help="recipe_data.py to read TOOLS from (and edit with --apply)",
+    )
     ap.add_argument("--out", default=default_out, help="proposals JSON output")
     ap.add_argument("--min-confidence", choices=list(CONF_RANK), default="high")
-    ap.add_argument("--apply", action="store_true",
-                    help="stage resolved keys into --recipe-data in place")
+    ap.add_argument(
+        "--apply", action="store_true", help="stage resolved keys into --recipe-data in place"
+    )
     ap.add_argument("ids", nargs="*", help="restrict to these recipe ids (default: all)")
     return ap
 

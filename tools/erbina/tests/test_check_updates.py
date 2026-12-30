@@ -1,11 +1,12 @@
 """Behavioral tests for check_updates via the in-memory client; versions are `echo` builtins, so it is deterministic."""
+
 from __future__ import annotations
 
 import pytest
-
-import server
 from helpers import call_tool
 from prototype import FALSE, TRUE, cli_recipe, registry
+
+import server
 
 _LATEST: dict[str, str] = {}
 
@@ -127,11 +128,11 @@ def test_unparseable_version_output_is_safe():
 @pytest.mark.parametrize(
     "current,latest,expected",
     [
-        ("1.2.3-git20240101", "1.2.4", True),   # core 1.2.3 < 1.2.4 -> update
-        ("2.0-SNAPSHOT", "2.1.0", True),        # core 2.0   < 2.1.0 -> update
-        ("1.2.3-alpha.beta", "1.3.0", True),    # core 1.2.3 < 1.3.0 -> update
+        ("1.2.3-git20240101", "1.2.4", True),  # core 1.2.3 < 1.2.4 -> update
+        ("2.0-SNAPSHOT", "2.1.0", True),  # core 2.0   < 2.1.0 -> update
+        ("1.2.3-alpha.beta", "1.3.0", True),  # core 1.2.3 < 1.3.0 -> update
         ("1.2.3-git20240101", "1.2.3", False),  # core 1.2.3 == 1.2.3 -> up to date
-        ("2.0.0-rc1build", "1.9.0", False),     # core 2.0.0 > 1.9.0  -> no downgrade
+        ("2.0.0-rc1build", "1.9.0", False),  # core 2.0.0 > 1.9.0  -> no downgrade
     ],
 )
 def test_suffixed_current_compares_on_release_core(current, latest, expected):
@@ -179,7 +180,7 @@ def test_version_current_read_from_stderr():
     )
     out = _check(recipe)
     entry = out["checked"][0]
-    assert entry["current"] == "1.0.0"          # rescued from stderr
+    assert entry["current"] == "1.0.0"  # rescued from stderr
     assert entry["latest"] == "2.0.0"
     assert entry["update_available"] is True
 

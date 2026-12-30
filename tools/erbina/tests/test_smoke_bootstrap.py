@@ -1,4 +1,5 @@
 """Offline plumbing test for scripts/smoke_bootstrap.py: does it drive bootstrap through the tool surface and report ok/failure, on builtin prototypes."""
+
 from __future__ import annotations
 
 import importlib.util
@@ -28,8 +29,7 @@ def test_driver_reports_ok_for_a_healthy_recipe():
 
 
 def test_driver_surfaces_a_failing_install():
-    r = cli_recipe("t", detect={"command": FALSE},
-                   install={"methods": [{"id": "x", "run": FALSE}]})
+    r = cli_recipe("t", detect={"command": FALSE}, install={"methods": [{"id": "x", "run": FALSE}]})
     with registry(r):
         report = DRIVER._bootstrap("t")
     assert report["ok"] is False
@@ -37,13 +37,14 @@ def test_driver_surfaces_a_failing_install():
 
 def test_driver_main_exit_code_reflects_failures(monkeypatch, capsys):
     good = cli_recipe("good", detect={"command": FALSE}, verify=[{"command": TRUE}])
-    bad = cli_recipe("bad", detect={"command": FALSE},
-                     install={"methods": [{"id": "x", "run": FALSE}]})
+    bad = cli_recipe(
+        "bad", detect={"command": FALSE}, install={"methods": [{"id": "x", "run": FALSE}]}
+    )
     with registry(good, bad):
         monkeypatch.setattr("sys.argv", ["smoke_bootstrap.py", "good", "bad"])
         rc = DRIVER.main()
     out = capsys.readouterr().out
-    assert rc == 1                      # one recipe failed -> non-zero exit
+    assert rc == 1  # one recipe failed -> non-zero exit
     assert "FAILED to bootstrap: bad" in out
 
 
@@ -84,8 +85,12 @@ def test_driver_main_succeeds_when_all_ok(monkeypatch, capsys):
 
 # --roundtrip mode (bootstrap, uninstall, reinstall) fails unless the reinstall is ok, guarding the arm that catches broken pipx/cargo teardown.
 def test_roundtrip_passes_when_reinstall_is_ok(monkeypatch, capsys):
-    r = cli_recipe("t", detect={"command": FALSE}, verify=[{"command": TRUE}],
-                   uninstall={"methods": [{"id": "u", "run": TRUE}]})
+    r = cli_recipe(
+        "t",
+        detect={"command": FALSE},
+        verify=[{"command": TRUE}],
+        uninstall={"methods": [{"id": "u", "run": TRUE}]},
+    )
     with registry(r):
         monkeypatch.setattr("sys.argv", ["smoke_bootstrap.py", "--roundtrip", "t"])
         rc = DRIVER.main()

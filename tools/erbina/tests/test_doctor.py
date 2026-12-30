@@ -1,9 +1,11 @@
 """Behavioral tests for `doctor`, which re-runs detect and verify on recorded tools (CLI by detect/verify, mcp-server by connection) and classifies healthy / missing / broken, read-only."""
+
 from __future__ import annotations
 
-import server
 from helpers import call_tool
 from prototype import FALSE, TRUE, cli_recipe, mcp_recipe, registry
+
+import server
 
 
 def _record(rid, kind="cli-tool"):
@@ -78,17 +80,23 @@ def _fake_mcp_list(monkeypatch, servers):
 
 
 def test_mcp_server_records_are_health_checked_by_connection(monkeypatch):
-    _fake_mcp_list(monkeypatch, [
-        {"name": "up", "connected": True, "command": "x"},
-        {"name": "down", "connected": False, "command": "x"},
-    ])
+    _fake_mcp_list(
+        monkeypatch,
+        [
+            {"name": "up", "connected": True, "command": "x"},
+            {"name": "down", "connected": False, "command": "x"},
+        ],
+    )
     with registry(mcp_recipe("up"), mcp_recipe("down"), mcp_recipe("absent")):
         for rid in ("up", "down", "absent"):
             _record(rid, kind="mcp-server")
         out = call_tool("doctor", {})
     assert out["checked"] == 3
     assert out["healthy"] == ["up"]
-    assert {p["recipe"]: p["status"] for p in out["problems"]} == {"down": "broken", "absent": "missing"}
+    assert {p["recipe"]: p["status"] for p in out["problems"]} == {
+        "down": "broken",
+        "absent": "missing",
+    }
 
 
 def test_mcp_list_is_not_queried_without_an_mcp_record(monkeypatch):
@@ -121,6 +129,7 @@ def test_mixed_fleet_splits_healthy_and_problems():
     assert out["checked"] == 3
     assert out["healthy"] == ["good"]
     assert {p["recipe"]: p["status"] for p in out["problems"]} == {
-        "gone": "missing", "broke": "broken",
+        "gone": "missing",
+        "broke": "broken",
     }
     assert "bootstrap" in out["hint"]  # points at the fix

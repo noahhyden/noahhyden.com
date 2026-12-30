@@ -1,13 +1,14 @@
 """Scope-audit surface (`_scope_map`, `audit_scopes`, `remove_mcp`) with `_claude_json`, `_scope_map` and a temp `.mcp.json` faked: never the real config, never a shell-out."""
+
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
 import pytest
+from helpers import call_tool
 
 import server
-from helpers import call_tool
 
 
 def _fake_claude_json(monkeypatch, data: dict) -> None:
@@ -35,10 +36,13 @@ def test_claude_json_valid_is_parsed(tmp_path, monkeypatch):
 # _scope_map - name -> which scope(s) define it
 def test_scope_map_aggregates_all_three_scopes(tmp_path, monkeypatch):
     proj = str(Path(tmp_path).resolve())
-    _fake_claude_json(monkeypatch, {
-        "mcpServers": {"u1": {}},                       # user scope
-        "projects": {proj: {"mcpServers": {"l1": {}}}},  # local scope
-    })
+    _fake_claude_json(
+        monkeypatch,
+        {
+            "mcpServers": {"u1": {}},  # user scope
+            "projects": {proj: {"mcpServers": {"l1": {}}}},  # local scope
+        },
+    )
     (tmp_path / ".mcp.json").write_text(json.dumps({"mcpServers": {"p1": {}}}))  # project
 
     smap = server._scope_map(project_dir=proj)
@@ -49,10 +53,13 @@ def test_scope_map_aggregates_all_three_scopes(tmp_path, monkeypatch):
 
 def test_scope_map_reports_a_name_in_multiple_scopes(tmp_path, monkeypatch):
     proj = str(Path(tmp_path).resolve())
-    _fake_claude_json(monkeypatch, {
-        "mcpServers": {"dup": {}},
-        "projects": {proj: {"mcpServers": {"dup": {}}}},
-    })
+    _fake_claude_json(
+        monkeypatch,
+        {
+            "mcpServers": {"dup": {}},
+            "projects": {proj: {"mcpServers": {"dup": {}}}},
+        },
+    )
     smap = server._scope_map(project_dir=proj)
     assert set(smap["dup"]) == {"user", "local"}
 
@@ -77,11 +84,14 @@ def test_scope_map_tolerates_a_project_dir_that_is_a_regular_file(tmp_path, monk
 
 
 # Finding #7 (FIXED): a bad project_dir (over-long component -> OSError at .exists(), NUL byte -> ValueError at resolve()) crashed the scope surface; `_resolve_project_root`/`_project_mcp_names` now degrade to no project scope.
-@pytest.mark.parametrize("bad_dir", [
-    "a" * 300,          # over-long single component -> ENAMETOOLONG at .exists()
-    "/tmp/a\x00b",      # embedded NUL -> ValueError from resolve()
-    "a" * 5000,         # far past the limit
-])
+@pytest.mark.parametrize(
+    "bad_dir",
+    [
+        "a" * 300,  # over-long single component -> ENAMETOOLONG at .exists()
+        "/tmp/a\x00b",  # embedded NUL -> ValueError from resolve()
+        "a" * 5000,  # far past the limit
+    ],
+)
 def test_scope_map_tolerates_a_pathological_project_dir(bad_dir, monkeypatch):
     _fake_claude_json(monkeypatch, {"mcpServers": {"u1": {}}})
     smap = server._scope_map(project_dir=bad_dir)
@@ -95,8 +105,8 @@ def test_audit_scopes_tolerates_a_pathological_project_dir(bad_dir, monkeypatch)
     _fake_claude_json(monkeypatch, {"mcpServers": {"u1": {}}})
     out = call_tool("audit_scopes", {"project_dir": bad_dir})
     assert isinstance(out, dict) and "error" not in out
-    assert out["scopes"]["user"]["servers"] == ["u1"]   # user scope still reported
-    assert out["scopes"]["project"]["servers"] == []    # project degraded, not crashed
+    assert out["scopes"]["user"]["servers"] == ["u1"]  # user scope still reported
+    assert out["scopes"]["project"]["servers"] == []  # project degraded, not crashed
 
 
 def test_audit_scopes_reports_unresolvable_root_for_nul_byte(monkeypatch):
@@ -122,10 +132,13 @@ def test_project_mcp_names_tolerates_non_object_json(tmp_path):
 # audit_scopes - the read-only report
 def test_audit_scopes_buckets_each_scope(tmp_path, monkeypatch):
     proj = str(Path(tmp_path).resolve())
-    _fake_claude_json(monkeypatch, {
-        "mcpServers": {"u1": {}},
-        "projects": {proj: {"mcpServers": {"l1": {}}}},
-    })
+    _fake_claude_json(
+        monkeypatch,
+        {
+            "mcpServers": {"u1": {}},
+            "projects": {proj: {"mcpServers": {"l1": {}}}},
+        },
+    )
     (tmp_path / ".mcp.json").write_text(json.dumps({"mcpServers": {"p1": {}}}))
 
     out = call_tool("audit_scopes", {"project_dir": proj})
@@ -137,10 +150,13 @@ def test_audit_scopes_buckets_each_scope(tmp_path, monkeypatch):
 
 def test_audit_scopes_flags_shadowing(tmp_path, monkeypatch):
     proj = str(Path(tmp_path).resolve())
-    _fake_claude_json(monkeypatch, {
-        "mcpServers": {"dup": {}},
-        "projects": {proj: {"mcpServers": {"dup": {}}}},
-    })
+    _fake_claude_json(
+        monkeypatch,
+        {
+            "mcpServers": {"dup": {}},
+            "projects": {proj: {"mcpServers": {"dup": {}}}},
+        },
+    )
     out = call_tool("audit_scopes", {"project_dir": proj})
     assert "dup" in out["shadowed"]
     assert set(out["shadowed"]["dup"]) == {"user", "local"}
@@ -155,10 +171,13 @@ def test_audit_scopes_no_shadowing_is_a_clear_message(tmp_path, monkeypatch):
 
 def test_audit_scopes_flags_name_in_all_three_scopes(tmp_path, monkeypatch):
     proj = str(Path(tmp_path).resolve())
-    _fake_claude_json(monkeypatch, {
-        "mcpServers": {"tri": {}},                        # user
-        "projects": {proj: {"mcpServers": {"tri": {}}}},  # local
-    })
+    _fake_claude_json(
+        monkeypatch,
+        {
+            "mcpServers": {"tri": {}},  # user
+            "projects": {proj: {"mcpServers": {"tri": {}}}},  # local
+        },
+    )
     (tmp_path / ".mcp.json").write_text(json.dumps({"mcpServers": {"tri": {}}}))  # project
     out = call_tool("audit_scopes", {"project_dir": proj})
     assert set(out["shadowed"]["tri"]) == {"user", "project", "local"}

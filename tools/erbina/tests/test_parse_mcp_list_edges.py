@@ -1,4 +1,5 @@
 """Edge cases for `_parse_mcp_list` (issue #3): it strips ANSI, splits the name at the first colon, classifies by marker, and takes the command before the trailing ` - <status>`."""
+
 from __future__ import annotations
 
 import server
@@ -6,7 +7,9 @@ import server
 
 def _parse(stdout: str, monkeypatch):
     monkeypatch.setattr(
-        server, "_run", lambda cmd, cwd=None, timeout=600: {"cmd": cmd, "exit": 0, "stdout": stdout, "stderr": ""}
+        server,
+        "_run",
+        lambda cmd, cwd=None, timeout=600: {"cmd": cmd, "exit": 0, "stdout": stdout, "stderr": ""},
     )
     return {s["name"]: s for s in server._parse_mcp_list()}
 
@@ -48,7 +51,7 @@ def test_empty_output_yields_no_servers(monkeypatch):
 def test_header_and_summary_lines_dropped(monkeypatch):
     out = (
         "Checking MCP server health...\n"
-        "Configured servers: 2\n"           # has a colon but no check/cross marker
+        "Configured servers: 2\n"  # has a colon but no check/cross marker
         "real: cmd - \u2714 Connected\n"
     )
     got = _parse(out, monkeypatch)

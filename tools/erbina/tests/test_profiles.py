@@ -1,11 +1,12 @@
 """Behavioral tests for `kind: profile`, a meta-recipe that installs nothing itself and bundles other recipes via `requires`."""
+
 from __future__ import annotations
 
 import pytest
-
-import server
 from helpers import call_tool
 from prototype import FALSE, TRUE, cli_recipe, profile_recipe, registry
+
+import server
 
 
 def _boot(*recipes, target, **kwargs):
@@ -30,13 +31,16 @@ def test_profile_with_empty_requires_is_rejected():
     assert any("requires" in e for e in errs)
 
 
-@pytest.mark.parametrize("key,value", [
-    ("detect", {"command": "true"}),
-    ("install", {"methods": [{"id": "m", "run": "true"}]}),
-    ("verify", [{"command": "true"}]),
-    ("version", {"current": "x --version", "latest": {"github": "o/t"}}),
-    ("uninstall", {"methods": [{"id": "u", "run": "true"}]}),
-])
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("detect", {"command": "true"}),
+        ("install", {"methods": [{"id": "m", "run": "true"}]}),
+        ("verify", [{"command": "true"}]),
+        ("version", {"current": "x --version", "latest": {"github": "o/t"}}),
+        ("uninstall", {"methods": [{"id": "u", "run": "true"}]}),
+    ],
+)
 def test_profile_with_a_lifecycle_key_is_rejected(key, value):
     p = profile_recipe("p", requires=["a"])
     p[key] = value
@@ -71,8 +75,9 @@ def test_profile_runs_none_of_its_own_lifecycle_phases():
 
 def test_profile_fails_if_a_member_fails():
     p = profile_recipe("p", requires=["broken"])
-    broken = cli_recipe("broken", detect={"command": FALSE},
-                        install={"methods": [{"id": "x", "run": FALSE}]})
+    broken = cli_recipe(
+        "broken", detect={"command": FALSE}, install={"methods": [{"id": "x", "run": FALSE}]}
+    )
     out = _boot(p, broken, target="p")
     assert out["ok"] is False
     assert "broken" in out.get("error", "")

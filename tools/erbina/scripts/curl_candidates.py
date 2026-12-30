@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Propose official `curl | sh` installers for recipe rows with no Linux install."""
+
 from __future__ import annotations
 
 import re
@@ -11,16 +12,20 @@ LINUX_METHODS = ("cargo", "go", "pipx", "npm", "gem", "curl")
 
 # Allowlist of vetted official install scripts; `shell` becomes the recipe `curl_shell` (sh omitted).
 KNOWN_INSTALLERS: dict[str, dict[str, str]] = {
-    "deno":          {"url": "https://deno.land/install.sh"},
-    "chezmoi":       {"url": "https://get.chezmoi.io"},
-    "tailscale":     {"url": "https://tailscale.com/install.sh"},
-    "pulumi":        {"url": "https://get.pulumi.com"},
-    "golangci-lint": {"url": "https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh"},
-    "trivy":         {"url": "https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh"},
-    "rclone":        {"url": "https://rclone.org/install.sh", "shell": "bash"},
-    "k3d":           {"url": "https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh", "shell": "bash"},
-    "direnv":        {"url": "https://direnv.net/install.sh", "shell": "bash"},
-    "volta":         {"url": "https://get.volta.sh", "shell": "bash"},
+    "deno": {"url": "https://deno.land/install.sh"},
+    "chezmoi": {"url": "https://get.chezmoi.io"},
+    "tailscale": {"url": "https://tailscale.com/install.sh"},
+    "pulumi": {"url": "https://get.pulumi.com"},
+    "golangci-lint": {
+        "url": "https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh"
+    },
+    "trivy": {
+        "url": "https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh"
+    },
+    "rclone": {"url": "https://rclone.org/install.sh", "shell": "bash"},
+    "k3d": {"url": "https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh", "shell": "bash"},
+    "direnv": {"url": "https://direnv.net/install.sh", "shell": "bash"},
+    "volta": {"url": "https://get.volta.sh", "shell": "bash"},
 }
 
 
@@ -49,9 +54,8 @@ def corroborate(url: str, gh: str | None) -> str:
     if gh and "/" in gh:
         owner, repo = gh.split("/", 1)
     m = re.match(r"https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", url or "")
-    if m and owner and repo:
-        if norm(m.group(1)) == norm(owner) and norm(m.group(2)) == norm(repo):
-            return "high"
+    if m and owner and repo and (norm(m[1]), norm(m[2])) == (norm(owner), norm(repo)):
+        return "high"
     label = norm(_registrable_label(url))
     if label and (label == norm(owner) or label == norm(repo)):
         return "high"
@@ -74,8 +78,9 @@ def resolve(tool: dict) -> dict | None:
     return proposal
 
 
-def resolve_all(tools: list[dict], min_confidence: str = "high",
-                ids: set[str] | None = None) -> list[dict]:
+def resolve_all(
+    tools: list[dict], min_confidence: str = "high", ids: set[str] | None = None
+) -> list[dict]:
     """Resolve every Linux-gapped, curl-less row at or above `min_confidence`."""
     return resolve_rows(rows_needing_curl(tools), resolve, min_confidence, ids)
 
@@ -96,7 +101,9 @@ Nothing is committed -- review the diff/JSON, then commit and regenerate recipes
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = base_parser("Propose curl installers for Linux-gapped recipe rows.", "curl_proposals.json", epilog=USAGE)
+    ap = base_parser(
+        "Propose curl installers for Linux-gapped recipe rows.", "curl_proposals.json", epilog=USAGE
+    )
     args = ap.parse_args(argv)
 
     tools = load_tools(args.recipe_data)
@@ -104,9 +111,11 @@ def main(argv: list[str] | None = None) -> int:
 
     by_conf = report(proposals, args.out)
     gapped = len(rows_needing_curl(tools))
-    print(f"resolved {len(proposals)} curl installer(s) "
-          f"(high={by_conf['high']} medium={by_conf['medium']}) "
-          f"of {gapped} Linux-gapped row(s) -> {args.out}")
+    print(
+        f"resolved {len(proposals)} curl installer(s) "
+        f"(high={by_conf['high']} medium={by_conf['medium']}) "
+        f"of {gapped} Linux-gapped row(s) -> {args.out}"
+    )
 
     if args.apply:
         stage(args.recipe_data, proposals, CURL_KEYS)

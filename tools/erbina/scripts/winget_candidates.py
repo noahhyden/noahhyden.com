@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Resolve winget PackageIdentifiers for recipe rows that lack Windows coverage."""
+
 from __future__ import annotations
 
 import contextlib
@@ -16,6 +17,7 @@ from _harvest import base_parser, load_tools, norm, report, resolve_rows, stage
 # The winget community source is a signed MSIX (zip) holding a SQLite catalog; this is its CDN URL.
 WINGET_SOURCE_URL = "https://cdn.winget.microsoft.com/cache/source2.msix"
 INDEX_MEMBER = "Public/index.db"
+
 
 def rows_missing_winget(tools: list[dict]) -> list[dict]:
     """Rows without a *truthy* winget key (blank/None count as missing)."""
@@ -99,8 +101,13 @@ def resolve(tool: dict, conn: sqlite3.Connection) -> dict | None:
         owner, repo = gh.split("/", 1)
 
     def proposal(row: tuple, confidence: str, matched_by: str) -> dict:
-        return {"id": rid, "winget": row[0], "package_name": row[1],
-                "confidence": confidence, "matched_by": matched_by}
+        return {
+            "id": rid,
+            "winget": row[0],
+            "package_name": row[1],
+            "confidence": confidence,
+            "matched_by": matched_by,
+        }
 
     # 1. gh-derived exact id (e.g. gh "sharkdp/pastel" -> id "sharkdp.pastel").
     if owner and repo:
@@ -109,31 +116,42 @@ def resolve(tool: dict, conn: sqlite3.Connection) -> dict | None:
             return proposal(hit[0], "high", "gh-id-exact")
 
     # 2. command (installed-executable) match.
-    cmd_rows = _uniq_by_id(by_command(conn, binary)
-                           + (by_command(conn, rid) if rid != binary else []))
+    cmd_rows = _uniq_by_id(
+        by_command(conn, binary) + (by_command(conn, rid) if rid != binary else [])
+    )
     picked = _pick(cmd_rows, owner)
     if picked is not None:
         row, corroborated = picked
-        return proposal(row, "high", "cmd+publisher") if corroborated \
+        return (
+            proposal(row, "high", "cmd+publisher")
+            if corroborated
             else proposal(row, "medium", "cmd-unique")
+        )
 
     # 3. moniker match (weakest -- monikers collide across unrelated apps).
-    mon_rows = _uniq_by_id(by_moniker(conn, binary)
-                           + (by_moniker(conn, rid) if rid != binary else []))
+    mon_rows = _uniq_by_id(
+        by_moniker(conn, binary) + (by_moniker(conn, rid) if rid != binary else [])
+    )
     picked = _pick(mon_rows, owner)
     if picked is not None:
         row, corroborated = picked
-        return proposal(row, "high", "moniker+publisher") if corroborated \
+        return (
+            proposal(row, "high", "moniker+publisher")
+            if corroborated
             else proposal(row, "low", "moniker-only")
+        )
 
     return None
 
 
-def resolve_all(tools: list[dict], conn: sqlite3.Connection, min_confidence: str = "high",
-                ids: set[str] | None = None) -> list[dict]:
+def resolve_all(
+    tools: list[dict],
+    conn: sqlite3.Connection,
+    min_confidence: str = "high",
+    ids: set[str] | None = None,
+) -> list[dict]:
     """Resolve every winget-less row at or above `min_confidence`, sorted by id."""
-    return resolve_rows(rows_missing_winget(tools), lambda t: resolve(t, conn),
-                        min_confidence, ids)
+    return resolve_rows(rows_missing_winget(tools), lambda t: resolve(t, conn), min_confidence, ids)
 
 
 # I/O + CLI
@@ -162,23 +180,24 @@ Nothing is committed -- review the diff/JSON, then commit and regenerate recipes
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = base_parser("Resolve winget PackageIdentifiers for recipe rows.", "winget_proposals.json", epilog=USAGE)
+    ap = base_parser(
+        "Resolve winget PackageIdentifiers for recipe rows.", "winget_proposals.json", epilog=USAGE
+    )
     ap.add_argument("--msix", help="use this local source MSIX instead of downloading")
     ap.add_argument("--source-url", default=WINGET_SOURCE_URL)
     args = ap.parse_args(argv)
 
     tools = load_tools(args.recipe_data)
-    if args.msix:
-        msix = args.msix
-    else:  # pragma: no cover - network path, exercised by the ingest workflow
-        msix = fetch_source_msix(args.source_url, tempfile.mkdtemp(prefix="winget-src-"))
+    msix = args.msix or fetch_source_msix(args.source_url, tempfile.mkdtemp(prefix="winget-src-"))
     with open_msix(msix) as conn:
         proposals = resolve_all(tools, conn, args.min_confidence, set(args.ids) or None)
 
     by_conf = report(proposals, args.out)
-    print(f"resolved {len(proposals)} winget id(s) "
-          f"(high={by_conf['high']} medium={by_conf['medium']} low={by_conf['low']}) "
-          f"-> {args.out}")
+    print(
+        f"resolved {len(proposals)} winget id(s) "
+        f"(high={by_conf['high']} medium={by_conf['medium']} low={by_conf['low']}) "
+        f"-> {args.out}"
+    )
 
     if args.apply:
         stage(args.recipe_data, proposals, ("winget",))

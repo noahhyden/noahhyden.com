@@ -1,11 +1,12 @@
 """`uninstall` runs the recipe's `uninstall:` methods, re-runs detect to confirm the tool is gone, and forgets it in state; a marker file flips detect present -> absent (AGENTS.d/a-test-recipe-runs-only-posix-shell-builtins)."""
+
 from __future__ import annotations
 
 import pytest
-
-import server
 from helpers import call_tool
 from prototype import FALSE, TRUE, cli_recipe, mcp_recipe, registry
+
+import server
 
 
 def _uninstall(recipe, **kwargs):
@@ -29,13 +30,16 @@ def test_valid_uninstall_block_validates_clean():
     assert server.validate_recipe(r, stem="t") == []
 
 
-@pytest.mark.parametrize("block,needle", [
-    ("not-a-mapping", "uninstall"),
-    ({"methods": []}, "methods"),
-    ({"methods": [{"run": "x"}]}, "id"),
-    ({"methods": [{"id": "u"}]}, "run"),
-    ({"methods": [{"id": "u", "run": "echo ${bad}"}]}, "bad"),
-])
+@pytest.mark.parametrize(
+    "block,needle",
+    [
+        ("not-a-mapping", "uninstall"),
+        ({"methods": []}, "methods"),
+        ({"methods": [{"run": "x"}]}, "id"),
+        ({"methods": [{"id": "u"}]}, "run"),
+        ({"methods": [{"id": "u", "run": "echo ${bad}"}]}, "bad"),
+    ],
+)
 def test_bad_uninstall_block_is_reported(block, needle):
     r = cli_recipe("t", uninstall=block)
     errs = server.validate_recipe(r, stem="t")
@@ -74,7 +78,11 @@ def test_mcp_server_is_routed_to_unwiring(monkeypatch):
 def test_mcp_server_unwiring_runs_and_forgets(monkeypatch):
     ran = []
     monkeypatch.setattr(server, "_scope_map", lambda project_dir=None: {"m": ["user"]})
-    monkeypatch.setattr(server, "_run", lambda cmd, *a, **k: ran.append(cmd) or {"cmd": cmd, "exit": 0, "stdout": "", "stderr": ""})
+    monkeypatch.setattr(
+        server,
+        "_run",
+        lambda cmd, *a, **k: ran.append(cmd) or {"cmd": cmd, "exit": 0, "stdout": "", "stderr": ""},
+    )
     with registry(mcp_recipe("m")):
         server._record_tool("m", kind="mcp-server")
         out = call_tool("uninstall", {"recipe_id": "m"})
@@ -100,7 +108,7 @@ def test_not_installed_and_unrecorded_forgets_nothing(tmp_path):
     out = _uninstall(r)
     assert out["ok"] is True
     assert out["already_absent"] is True
-    assert out["forgotten"] is False   # nothing was recorded to forget
+    assert out["forgotten"] is False  # nothing was recorded to forget
 
 
 def test_not_installed_reports_nothing_to_remove(tmp_path):
@@ -141,7 +149,7 @@ def test_uninstall_that_leaves_tool_present_is_reported_failed(tmp_path):
         out = call_tool("uninstall", {"recipe_id": "t"})
     assert out["ok"] is False
     assert out["phases"]["confirm"]["present"] is True
-    assert out.get("forgotten") is not True     # still installed -> keep the record
+    assert out.get("forgotten") is not True  # still installed -> keep the record
     assert "t" in server._read_state()["tools"]
 
 

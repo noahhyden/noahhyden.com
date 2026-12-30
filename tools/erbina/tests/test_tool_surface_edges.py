@@ -1,4 +1,5 @@
 """Edge behavior of the read-only tool surface: search_recipes resilience and the bootstrap(dry_run) plan."""
+
 from __future__ import annotations
 
 from helpers import call_tool
@@ -24,5 +25,7 @@ def test_search_recipes_tolerates_unparseable_yaml():
 def test_bootstrap_dryrun_plan_carries_project_dir():
     recipe = cli_recipe("pd")
     with registry(recipe):
-        boot = call_tool("bootstrap", {"recipe_id": "pd", "dry_run": True, "project_dir": "/tmp/here"})
+        boot = call_tool(
+            "bootstrap", {"recipe_id": "pd", "dry_run": True, "project_dir": "/tmp/here"}
+        )
     assert boot["plan"]["project_dir"] == "/tmp/here"

@@ -1,8 +1,10 @@
 """find_dead_mcps splits servers into alive/dead and annotates dead ones with their scopes, with `_parse_mcp_list` and `_scope_map` monkeypatched."""
+
 from __future__ import annotations
 
-import server
 from helpers import call_tool
+
+import server
 
 
 def _patch(monkeypatch, servers, scopes):

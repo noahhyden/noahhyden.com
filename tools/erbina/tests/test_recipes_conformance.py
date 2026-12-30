@@ -1,12 +1,13 @@
 """Registry policy applied to EVERY recipes/*.yaml (stricter than `validate_recipe`), discovered dynamically so new recipes opt in automatically."""
+
 from __future__ import annotations
 
 import graphlib
 
 import pytest
+from helpers import call_tool
 
 import server
-from helpers import call_tool
 
 # discovered once, from the real recipes/ dir (RECIPES_DIR isn't monkeypatched here)
 RECIPE_IDS = server._recipe_ids()
@@ -65,6 +66,7 @@ def test_recipe_plan_leaves_no_unexpanded_placeholder(rid):
     # After substitution the plan must contain no literal ${...}, or a stray placeholder would be shelled out verbatim.
     for scope in ("user", "project", "local"):
         plan = call_tool(
-            "bootstrap", {"recipe_id": rid, "scope": scope, "project_dir": "/tmp/proj", "dry_run": True}
+            "bootstrap",
+            {"recipe_id": rid, "scope": scope, "project_dir": "/tmp/proj", "dry_run": True},
         )["plan"]
         assert "${" not in repr(plan), f"{rid} @ {scope}: unexpanded placeholder in plan"

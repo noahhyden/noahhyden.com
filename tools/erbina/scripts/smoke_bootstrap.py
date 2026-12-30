@@ -4,6 +4,7 @@
 # dependencies = ["fastmcp>=2.0", "pyyaml>=6.0", "packaging>=23"]
 # ///
 """Real (non-dry) bootstrap smoke test: bootstraps each named recipe through erbina's own MCP tools."""
+
 from __future__ import annotations
 
 import argparse
@@ -17,8 +18,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "tests"))
 
-import server  # noqa: E402
 from helpers import call_tool  # noqa: E402
+
+import server  # noqa: E402
 
 
 def _bootstrap(rid: str, scope: str = "user", project_dir: str | None = None) -> dict:
@@ -38,7 +40,11 @@ def _print_phases(report: dict) -> bool:
     for name in ("detect", "install", "configure", "verify"):
         ph = phases.get(name)
         if ph is not None:
-            status = ph.get("status") or ("present" if ph.get("present") else "absent") if isinstance(ph, dict) else ph
+            status = (
+                ph.get("status") or ("present" if ph.get("present") else "absent")
+                if isinstance(ph, dict)
+                else ph
+            )
             print(f"  {name:10}: {status}", flush=True)
     ok = report.get("ok")
     print(f"  ok = {ok}", flush=True)
@@ -66,16 +72,31 @@ recipes with an `uninstall:` block reverse themselves afterward.
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Real bootstrap smoke test for erbina recipes.", epilog=USAGE,
-        formatter_class=argparse.RawDescriptionHelpFormatter)
+        description="Real bootstrap smoke test for erbina recipes.",
+        epilog=USAGE,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     ap.add_argument("recipes", nargs="+", help="recipe ids to bootstrap for real")
-    ap.add_argument("--uninstall", action="store_true", help="uninstall each recipe afterward (if it has an uninstall block)")
-    ap.add_argument("--roundtrip", action="store_true",
-                    help="prove install->uninstall->reinstall: bootstrap, uninstall, then bootstrap AGAIN, "
-                         "failing unless the reinstall is ok. Catches package managers whose teardown leaves "
-                         "install state behind (pipx venv, cargo .crates2.json) so the reinstall silently no-ops.")
-    ap.add_argument("--scope", default="user", help="scope for mcp-server wiring (local|project|user)")
-    ap.add_argument("--project-dir", default=None, help="project dir for needs_project_dir phases (mcp-server recipes)")
+    ap.add_argument(
+        "--uninstall",
+        action="store_true",
+        help="uninstall each recipe afterward (if it has an uninstall block)",
+    )
+    ap.add_argument(
+        "--roundtrip",
+        action="store_true",
+        help="prove install->uninstall->reinstall: bootstrap, uninstall, then bootstrap AGAIN, "
+        "failing unless the reinstall is ok. Catches package managers whose teardown leaves "
+        "install state behind (pipx venv, cargo .crates2.json) so the reinstall silently no-ops.",
+    )
+    ap.add_argument(
+        "--scope", default="user", help="scope for mcp-server wiring (local|project|user)"
+    )
+    ap.add_argument(
+        "--project-dir",
+        default=None,
+        help="project dir for needs_project_dir phases (mcp-server recipes)",
+    )
     args = ap.parse_args()
 
     # isolate the state manifest so a smoke run never touches the real ~/.erbina
@@ -98,7 +119,10 @@ def main() -> int:
                 continue
             print(f"--- roundtrip {rid}: REINSTALL (the assertion) ---", flush=True)
             if not _print_phases(_bootstrap(rid, scope=args.scope, project_dir=args.project_dir)):
-                print(f"  BROKEN ROUND-TRIP: {rid} would not reinstall cleanly after uninstall", flush=True)
+                print(
+                    f"  BROKEN ROUND-TRIP: {rid} would not reinstall cleanly after uninstall",
+                    flush=True,
+                )
                 failures.append(f"{rid} (reinstall)")
                 continue
             print("  round-trip ok = True", flush=True)

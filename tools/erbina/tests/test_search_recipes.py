@@ -1,4 +1,5 @@
 """Tool-surface tests for `search_recipes` and via the in-memory FastMCP client, read-only."""
+
 from __future__ import annotations
 
 from helpers import call_tool

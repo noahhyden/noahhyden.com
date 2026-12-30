@@ -1,4 +1,5 @@
 """Behavioral tests for the `update` tool (auto-update phase 2) on shell-builtin prototypes; a tmp_path version file exercises before/after reporting."""
+
 from __future__ import annotations
 
 from helpers import call_tool
@@ -93,10 +94,12 @@ def test_update_picks_first_eligible_method():
     recipe = cli_recipe(
         "t",
         detect={"command": TRUE},
-        update={"methods": [
-            {"id": "first", "when": TRUE, "run": TRUE},
-            {"id": "second", "when": TRUE, "run": TRUE},
-        ]},
+        update={
+            "methods": [
+                {"id": "first", "when": TRUE, "run": TRUE},
+                {"id": "second", "when": TRUE, "run": TRUE},
+            ]
+        },
         verify=[{"command": TRUE}],
     )
     out = _upd(recipe)

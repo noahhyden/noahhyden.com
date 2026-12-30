@@ -1,16 +1,19 @@
 """Tests for server.lint_recipe_policy, the contributor-facing layer the LINTER runs on top of the load-time schema."""
+
 from __future__ import annotations
 
 import pytest
+from prototype import cli_recipe
 
 import server
 from lint_recipes import lint_path
-from prototype import cli_recipe
 
 
 def _valid_policy_recipe():
     # cli_recipe already has title/description; give its install method a guard so it satisfies policy (the factory default is unguarded).
-    return cli_recipe("t", install={"methods": [{"id": "m", "when": "command -v brew", "run": "true"}]})
+    return cli_recipe(
+        "t", install={"methods": [{"id": "m", "when": "command -v brew", "run": "true"}]}
+    )
 
 
 def test_clean_recipe_has_no_policy_problems():
@@ -53,14 +56,17 @@ def test_policy_ignores_non_mapping():
 
 
 # verify honesty
-@pytest.mark.parametrize("verify_cmd", [
-    "test -f /usr/local/bin/foo",
-    "[ -x /usr/local/bin/foo ]",
-    "ls /usr/local/bin/foo",
-    "cat /etc/foo.conf",
-    "stat /usr/local/bin/foo",
-    "find / -name foo",
-])
+@pytest.mark.parametrize(
+    "verify_cmd",
+    [
+        "test -f /usr/local/bin/foo",
+        "[ -x /usr/local/bin/foo ]",
+        "ls /usr/local/bin/foo",
+        "cat /etc/foo.conf",
+        "stat /usr/local/bin/foo",
+        "find / -name foo",
+    ],
+)
 def test_file_inspection_verify_is_flagged(verify_cmd):
     r = _valid_policy_recipe()
     r["verify"] = [{"command": verify_cmd}]
@@ -68,12 +74,15 @@ def test_file_inspection_verify_is_flagged(verify_cmd):
     assert any("verify" in p and "filesystem" in p for p in problems), problems
 
 
-@pytest.mark.parametrize("verify_cmd", [
-    "foo --version",
-    "foo doctor",
-    "claude mcp get foo",       # the honest mcp-server check
-    "python -c 'import foo'",
-])
+@pytest.mark.parametrize(
+    "verify_cmd",
+    [
+        "foo --version",
+        "foo doctor",
+        "claude mcp get foo",  # the honest mcp-server check
+        "python -c 'import foo'",
+    ],
+)
 def test_real_invocation_verify_is_not_flagged(verify_cmd):
     r = _valid_policy_recipe()
     r["verify"] = [{"command": verify_cmd}]

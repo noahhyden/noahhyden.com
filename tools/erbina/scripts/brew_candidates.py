@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Emit a ranked list of Homebrew formulae to feed scripts/ingest_validated.py."""
+
 from __future__ import annotations
 
 import argparse
@@ -12,8 +13,19 @@ RECIPES = Path(__file__).resolve().parent.parent / "recipes"
 ANALYTICS = "https://formulae.brew.sh/api/analytics/install/365d.json"
 FORMULA = "https://formulae.brew.sh/api/formula.json"
 LIBISH = re.compile(r"(^lib|-dev$|^glib|zlib|@\d)")
-LIB_WORDS = ("library", "libraries", "bindings", "header", "font", "codec",
-             "encoder", "decoder", "framework for", "c++ ", "runtime library")
+LIB_WORDS = (
+    "library",
+    "libraries",
+    "bindings",
+    "header",
+    "font",
+    "codec",
+    "encoder",
+    "decoder",
+    "framework for",
+    "c++ ",
+    "runtime library",
+)
 
 
 def _get(url: str) -> object:
@@ -24,7 +36,8 @@ def _get(url: str) -> object:
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Emit a ranked list of Homebrew formulae to feed scripts/ingest_validated.py.",
-        epilog="example: scripts/brew_candidates.py --limit 60 --offset 0")
+        epilog="example: scripts/brew_candidates.py --limit 60 --offset 0",
+    )
     ap.add_argument("--limit", type=int, default=60)
     ap.add_argument("--offset", type=int, default=0)
     args = ap.parse_args()
@@ -47,7 +60,7 @@ def main() -> int:
         return bool(desc) and not any(w in desc for w in LIB_WORDS)
 
     ranked = sorted((n for n in rank if ok(n)), key=lambda n: -rank[n])
-    for name in ranked[args.offset:args.offset + args.limit]:
+    for name in ranked[args.offset : args.offset + args.limit]:
         print(name)
     return 0
 

@@ -1,4 +1,5 @@
 """Unit tests for `_subst`, the `_load_recipe` traversal guard."""
+
 from __future__ import annotations
 
 import pytest
@@ -24,9 +25,7 @@ def test_subst_missing_project_dir_falls_back_to_dot():
 
 
 def test_subst_expands_both_placeholders_together():
-    out = server._subst(
-        "claude mcp add f --scope ${scope} in ${project_dir}", "local", "/tmp/p"
-    )
+    out = server._subst("claude mcp add f --scope ${scope} in ${project_dir}", "local", "/tmp/p")
     assert out == "claude mcp add f --scope local in /tmp/p"
 
 
@@ -35,7 +34,9 @@ def test_subst_none_command_returns_empty_string():
 
 
 # _load_recipe path-traversal guard (helper level)
-@pytest.mark.parametrize("bad_id", ["../server", "../../etc/passwd", "/etc/passwd", "..%2f..%2fetc"])
+@pytest.mark.parametrize(
+    "bad_id", ["../server", "../../etc/passwd", "/etc/passwd", "..%2f..%2fetc"]
+)
 def test_load_recipe_rejects_traversal(bad_id):
     # Path(recipe_id).name drops directory parts, so a traversal id becomes a basename with no <name>.yaml -> FileNotFoundError.
     with pytest.raises(FileNotFoundError) as exc:
