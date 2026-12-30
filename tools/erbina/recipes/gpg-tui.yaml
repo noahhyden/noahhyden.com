@@ -1,6 +1,6 @@
 id: gpg-tui
 kind: cli-tool
-title: "gpg-tui — a terminal user interface for GnuPG"
+title: "gpg-tui - a terminal user interface for GnuPG"
 description: >
   gpg-tui is a terminal user interface for GnuPG that lets you manage keys
   (list, import, export, sign, delete) interactively without memorizing

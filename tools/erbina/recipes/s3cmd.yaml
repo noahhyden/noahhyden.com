@@ -1,6 +1,6 @@
 id: s3cmd
 kind: cli-tool
-title: "s3cmd — command-line tool for managing Amazon S3 and compatible object stores"
+title: "s3cmd - command-line tool for managing Amazon S3 and compatible object stores"
 description: >
   s3cmd is a command-line tool for managing Amazon S3 and S3-compatible
   object storage, uploading, downloading and syncing data and setting

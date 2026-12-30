@@ -1,6 +1,6 @@
 id: kustomize
 kind: cli-tool
-title: "kustomize — customization of Kubernetes YAML configurations"
+title: "kustomize - customization of Kubernetes YAML configurations"
 description: >
   Kustomize introduces a template-free way to customize Kubernetes YAML
   configurations, layering overlays over a base without forking the

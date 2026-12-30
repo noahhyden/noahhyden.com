@@ -1,6 +1,6 @@
 id: bpython
 kind: cli-tool
-title: "bpython — a fancy interface to the Python interpreter"
+title: "bpython - a fancy interface to the Python interpreter"
 description: >
   bpython is a fancy interface to the Python interpreter that adds in-line
   syntax highlighting, autocomplete suggestions and an auto-indenting

@@ -1,6 +1,6 @@
 id: nox
 kind: cli-tool
-title: "nox — flexible test automation with Python"
+title: "nox - flexible test automation with Python"
 description: >
   Nox is a command-line tool that automates testing in multiple Python
   environments, configured with a Python file instead of INI, a flexible

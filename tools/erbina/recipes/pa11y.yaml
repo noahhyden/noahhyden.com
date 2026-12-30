@@ -1,6 +1,6 @@
 id: pa11y
 kind: cli-tool
-title: "pa11y — your automated accessibility testing pal"
+title: "pa11y - your automated accessibility testing pal"
 description: >
   pa11y runs automated accessibility tests against web pages from the
   command line, reporting WCAG issues so you can fix them before they

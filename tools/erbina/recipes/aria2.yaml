@@ -1,6 +1,6 @@
 id: aria2
 kind: cli-tool
-title: "aria2 — a lightweight multi-protocol and multi-source download utility (`aria2c`)"
+title: "aria2 - a lightweight multi-protocol and multi-source download utility (`aria2c`)"
 description: >
   aria2 is a lightweight multi-protocol and multi-source command-line
   download utility supporting HTTP/HTTPS, FTP, SFTP, BitTorrent and

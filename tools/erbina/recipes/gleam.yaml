@@ -1,6 +1,6 @@
 id: gleam
 kind: cli-tool
-title: "gleam — a friendly language for building type-safe systems that scale"
+title: "gleam - a friendly language for building type-safe systems that scale"
 description: >
   Gleam is a friendly, type-safe language for building scalable systems
   that run on the Erlang virtual machine (and JavaScript), with a powerful

@@ -1,6 +1,6 @@
 id: ts-node
 kind: cli-tool
-title: "ts-node — TypeScript execution and REPL for Node.js"
+title: "ts-node - TypeScript execution and REPL for Node.js"
 description: >
   ts-node is a TypeScript execution engine and REPL for Node.js that
   transpiles and runs .ts files on the fly without a separate build step.

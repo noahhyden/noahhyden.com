@@ -1,6 +1,6 @@
 id: restic
 kind: cli-tool
-title: "restic — fast, secure, efficient backup program"
+title: "restic - fast, secure, efficient backup program"
 description: >
   restic is a fast, secure and efficient backup program that stores
   encrypted, deduplicated snapshots to many backends, local or cloud.

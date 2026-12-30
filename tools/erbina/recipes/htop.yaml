@@ -1,6 +1,6 @@
 id: htop
 kind: cli-tool
-title: "htop — an interactive process viewer"
+title: "htop - an interactive process viewer"
 description: >
   htop is an interactive process viewer for Unix systems, a friendlier and
   more capable alternative to top with scrolling, colors and tree view.

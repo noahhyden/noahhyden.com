@@ -1,6 +1,6 @@
 id: composer
 kind: cli-tool
-title: "composer — dependency manager for PHP"
+title: "composer - dependency manager for PHP"
 description: >
   Composer is a tool for dependency management in PHP, letting you declare
   the libraries your project depends on and installing and updating them

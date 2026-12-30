@@ -1,6 +1,6 @@
 id: dprint
 kind: cli-tool
-title: "dprint — a pluggable and configurable code formatting platform"
+title: "dprint - a pluggable and configurable code formatting platform"
 description: >
   dprint is a pluggable and configurable code formatting platform written
   in Rust, formatting TypeScript, JSON, Markdown, TOML and more via WASM

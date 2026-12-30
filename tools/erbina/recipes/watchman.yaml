@@ -1,6 +1,6 @@
 id: watchman
 kind: cli-tool
-title: "watchman — a file watching service from Meta"
+title: "watchman - a file watching service from Meta"
 description: >
   Watchman is a file-watching service that watches files and records or
   triggers actions when they change, powering fast rebuilds in large

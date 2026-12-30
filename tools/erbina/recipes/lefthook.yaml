@@ -1,6 +1,6 @@
 id: lefthook
 kind: cli-tool
-title: "lefthook — a fast and powerful git hooks manager"
+title: "lefthook - a fast and powerful git hooks manager"
 description: >
   Lefthook is a fast, powerful and language-agnostic git hooks manager
   that runs commands in parallel and is configured with a single YAML

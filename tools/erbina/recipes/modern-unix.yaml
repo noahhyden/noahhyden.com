@@ -1,7 +1,7 @@
-# erbina recipe — modern-unix, a profile (meta-recipe).
+# erbina recipe - modern-unix, a profile (meta-recipe).
 id: modern-unix
 kind: profile
-title: "modern-unix — a curated set of modern CLI replacements"
+title: "modern-unix - a curated set of modern CLI replacements"
 description: >
   A starter bundle of fast, friendly replacements for the classic Unix tools:
   ripgrep (grep), fd (find), bat (cat), eza (ls), dust (du), and zoxide (cd).

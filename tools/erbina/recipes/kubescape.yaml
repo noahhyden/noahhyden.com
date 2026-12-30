@@ -1,6 +1,6 @@
 id: kubescape
 kind: cli-tool
-title: "kubescape — a Kubernetes security platform for scanning clusters, YAML files and Helm charts"
+title: "kubescape - a Kubernetes security platform for scanning clusters, YAML files and Helm charts"
 description: >
   Kubescape is a Kubernetes security platform that scans clusters, YAML
   manifests and Helm charts against frameworks like NSA and MITRE for

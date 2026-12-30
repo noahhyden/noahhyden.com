@@ -1,6 +1,6 @@
 id: imagemagick
 kind: cli-tool
-title: "imagemagick — create, edit, compose or convert digital images (`magick`)"
+title: "imagemagick - create, edit, compose or convert digital images (`magick`)"
 description: >
   ImageMagick is a software suite to create, edit, compose or convert
   digital images in over 200 formats from the command line via the magick

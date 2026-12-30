@@ -1,6 +1,6 @@
 id: gobuster
 kind: cli-tool
-title: "gobuster — directory/file, DNS and vhost busting tool"
+title: "gobuster - directory/file, DNS and vhost busting tool"
 description: >
   Gobuster is a tool used to brute-force URIs (directories and files), DNS
   subdomains and virtual host names on target web servers, common in

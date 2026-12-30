@@ -1,6 +1,6 @@
 id: qpdf
 kind: cli-tool
-title: "qpdf — a command-line program that does structural, content-preserving transformations on PDF files"
+title: "qpdf - a command-line program that does structural, content-preserving transformations on PDF files"
 description: >
   qpdf is a command-line program and library that does structural,
   content-preserving transformations on PDF files, such as linearizing,

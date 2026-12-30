@@ -1,6 +1,6 @@
 id: chezmoi
 kind: cli-tool
-title: "chezmoi — manage your dotfiles across multiple diverse machines, securely"
+title: "chezmoi - manage your dotfiles across multiple diverse machines, securely"
 description: >
   chezmoi manages your dotfiles across multiple diverse machines securely,
   with templating, secret-manager integration and a git-backed source of

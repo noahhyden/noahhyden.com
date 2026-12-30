@@ -1,6 +1,6 @@
 id: bandit
 kind: cli-tool
-title: "bandit — a tool designed to find common security issues in Python code"
+title: "bandit - a tool designed to find common security issues in Python code"
 description: >
   Bandit is a tool designed to find common security issues in Python code
   by building an AST and running security-focused plugins against it.

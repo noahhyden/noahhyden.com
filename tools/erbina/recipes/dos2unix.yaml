@@ -1,6 +1,6 @@
 id: dos2unix
 kind: cli-tool
-title: "dos2unix — text file format converter between DOS/Mac and Unix line endings"
+title: "dos2unix - text file format converter between DOS/Mac and Unix line endings"
 description: >
   dos2unix converts text files between DOS/Windows, Mac and Unix
   line-ending formats, cleaning up CRLF/LF differences across platforms.

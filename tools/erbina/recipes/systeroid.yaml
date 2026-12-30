@@ -1,6 +1,6 @@
 id: systeroid
 kind: cli-tool
-title: "systeroid — a more powerful alternative to sysctl"
+title: "systeroid - a more powerful alternative to sysctl"
 description: >
   systeroid is a more powerful alternative to sysctl for managing Linux
   kernel parameters, with documentation, search and an optional

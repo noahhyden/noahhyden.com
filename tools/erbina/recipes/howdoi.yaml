@@ -1,6 +1,6 @@
 id: howdoi
 kind: cli-tool
-title: "howdoi — instant coding answers via the command line"
+title: "howdoi - instant coding answers via the command line"
 description: >
   howdoi is a command-line tool that fetches instant coding answers from
   Stack Overflow and other sources, so you can look up snippets without

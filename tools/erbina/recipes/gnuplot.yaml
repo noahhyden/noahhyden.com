@@ -1,6 +1,6 @@
 id: gnuplot
 kind: cli-tool
-title: "gnuplot — a portable command-line driven graphing utility"
+title: "gnuplot - a portable command-line driven graphing utility"
 description: >
   gnuplot is a portable command-line driven graphing utility that produces
   plots of data and functions in many formats, scriptable for reproducible

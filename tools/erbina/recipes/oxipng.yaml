@@ -1,6 +1,6 @@
 id: oxipng
 kind: cli-tool
-title: "oxipng — a multithreaded lossless PNG compression optimizer"
+title: "oxipng - a multithreaded lossless PNG compression optimizer"
 description: >
   oxipng is a multithreaded lossless PNG compression optimizer written in
   Rust that reduces PNG file size without changing the image.

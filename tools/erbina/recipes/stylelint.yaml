@@ -1,6 +1,6 @@
 id: stylelint
 kind: cli-tool
-title: "stylelint — a mighty CSS linter that helps you avoid errors and enforce conventions"
+title: "stylelint - a mighty CSS linter that helps you avoid errors and enforce conventions"
 description: >
   stylelint is a mighty, modern CSS linter that helps you avoid errors and
   enforce conventions in your styles, supporting SCSS, Less and CSS-in-JS.

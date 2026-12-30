@@ -1,6 +1,6 @@
 id: dotenv-linter
 kind: cli-tool
-title: "dotenv-linter — a lightning-fast linter for .env files"
+title: "dotenv-linter - a lightning-fast linter for .env files"
 description: >
   dotenv-linter is a lightning-fast linter for .env files written in Rust
   that checks for duplicated keys, incorrect ordering and other common

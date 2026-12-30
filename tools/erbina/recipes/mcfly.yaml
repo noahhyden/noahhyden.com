@@ -1,6 +1,6 @@
 id: mcfly
 kind: cli-tool
-title: "mcfly — an intelligent shell history search"
+title: "mcfly - an intelligent shell history search"
 description: >
   McFly replaces your default Ctrl-R shell history search with an
   intelligent, context-aware search prioritized by a small neural network.

@@ -1,6 +1,6 @@
 id: rustic
 kind: cli-tool
-title: "rustic — fast, encrypted and deduplicated backups powered by Rust"
+title: "rustic - fast, encrypted and deduplicated backups powered by Rust"
 description: >
   rustic is a fast, encrypted and deduplicated backup tool written in Rust
   that is compatible with the restic repository format and its many

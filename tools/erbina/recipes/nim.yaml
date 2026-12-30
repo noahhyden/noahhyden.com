@@ -1,6 +1,6 @@
 id: nim
 kind: cli-tool
-title: "nim — an efficient, expressive, elegant statically typed compiled language"
+title: "nim - an efficient, expressive, elegant statically typed compiled language"
 description: >
   Nim is an efficient, expressive and elegant statically typed compiled
   systems programming language that compiles to C, C++ and JavaScript.

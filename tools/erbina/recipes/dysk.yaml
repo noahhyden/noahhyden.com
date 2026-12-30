@@ -1,6 +1,6 @@
 id: dysk
 kind: cli-tool
-title: "dysk — a linux utility to get information on filesystems, like df but better"
+title: "dysk - a linux utility to get information on filesystems, like df but better"
 description: >
   dysk is a utility to get information on mounted filesystems, like df but
   with a cleaner table, sorting, filtering and more readable output.

@@ -1,6 +1,6 @@
 id: ptpython
 kind: cli-tool
-title: "ptpython — a better Python REPL"
+title: "ptpython - a better Python REPL"
 description: >
   ptpython is an advanced Python REPL built on prompt_toolkit, with syntax
   highlighting, multiline editing, autocompletion and configurable key

@@ -1,4 +1,4 @@
-"""`uninstall` runs the recipe's `uninstall:` methods, re-runs detect to confirm the tool is gone, and forgets it in state; a marker file flips detect present -> absent (AGENTS.d/141)."""
+"""`uninstall` runs the recipe's `uninstall:` methods, re-runs detect to confirm the tool is gone, and forgets it in state; a marker file flips detect present -> absent (AGENTS.d/a-test-recipe-runs-only-posix-shell-builtins)."""
 from __future__ import annotations
 
 import pytest

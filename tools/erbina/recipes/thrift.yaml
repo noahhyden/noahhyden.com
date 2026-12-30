@@ -1,6 +1,6 @@
 id: thrift
 kind: cli-tool
-title: "thrift — the Apache Thrift compiler for scalable cross-language services"
+title: "thrift - the Apache Thrift compiler for scalable cross-language services"
 description: >
   Apache Thrift is a framework for scalable cross-language services
   development; the thrift compiler generates client and server code from

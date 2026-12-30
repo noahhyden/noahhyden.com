@@ -1,6 +1,6 @@
 id: mise
 kind: cli-tool
-title: "mise — the front-end to your dev env"
+title: "mise - the front-end to your dev env"
 description: >
   mise (formerly rtx) manages developer tool versions (node, python, go,
   and more), environment variables, and project tasks from a single

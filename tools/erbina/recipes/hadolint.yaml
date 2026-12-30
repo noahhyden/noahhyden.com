@@ -1,6 +1,6 @@
 id: hadolint
 kind: cli-tool
-title: "hadolint — a smarter Dockerfile linter"
+title: "hadolint - a smarter Dockerfile linter"
 description: >
   Haskell Dockerfile Linter (hadolint) is a smarter Dockerfile linter that
   helps you build best-practice Docker images by validating instructions.

@@ -1,6 +1,6 @@
 id: mosh
 kind: cli-tool
-title: "mosh — the mobile shell, a remote terminal application that supports roaming"
+title: "mosh - the mobile shell, a remote terminal application that supports roaming"
 description: >
   Mosh (mobile shell) is a remote terminal application that supports
   intermittent connectivity, roaming and intelligent local echo over a UDP

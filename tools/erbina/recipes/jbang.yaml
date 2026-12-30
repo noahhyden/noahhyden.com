@@ -1,6 +1,6 @@
 id: jbang
 kind: cli-tool
-title: "jbang — unleash the power of Java for scripting"
+title: "jbang - unleash the power of Java for scripting"
 description: >
   JBang lets you run Java (and other JVM languages) as scripts with no
   build setup, resolving dependencies inline and running single-file

@@ -1,6 +1,6 @@
 id: duf
 kind: cli-tool
-title: "duf — disk usage/free utility, a better df alternative"
+title: "duf - disk usage/free utility, a better df alternative"
 description: >
   duf is a disk usage/free utility, a better df alternative that renders
   device and filesystem usage in colorful, sortable tables.

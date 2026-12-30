@@ -1,6 +1,6 @@
 id: nerdctl
 kind: cli-tool
-title: "nerdctl — contaiNERD CTL, a Docker-compatible CLI for containerd"
+title: "nerdctl - contaiNERD CTL, a Docker-compatible CLI for containerd"
 description: >
   nerdctl is a Docker-compatible command-line interface for containerd,
   supporting compose, rootless mode and modern features like lazy-pulling

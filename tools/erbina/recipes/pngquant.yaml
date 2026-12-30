@@ -1,6 +1,6 @@
 id: pngquant
 kind: cli-tool
-title: "pngquant — a command-line utility to convert 24/32-bit PNGs to 8-bit paletted PNGs"
+title: "pngquant - a command-line utility to convert 24/32-bit PNGs to 8-bit paletted PNGs"
 description: >
   pngquant is a command-line utility and library for lossy compression of
   PNG images, dramatically reducing file size while preserving alpha

@@ -1,6 +1,6 @@
 id: clang-format
 kind: cli-tool
-title: "clang-format — a tool to format C, C++, Objective-C and related code"
+title: "clang-format - a tool to format C, C++, Objective-C and related code"
 description: >
   clang-format is a tool from the LLVM project to automatically format C,
   C++, Objective-C, Java, JavaScript and Protobuf code according to a

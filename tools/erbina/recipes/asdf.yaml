@@ -1,6 +1,6 @@
 id: asdf
 kind: cli-tool
-title: "asdf — manage multiple runtime versions with a single CLI tool"
+title: "asdf - manage multiple runtime versions with a single CLI tool"
 description: >
   asdf is an extendable version manager that handles many language
   runtimes (node, python, ruby, and more) through plugins, with a single

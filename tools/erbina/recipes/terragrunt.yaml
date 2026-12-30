@@ -1,6 +1,6 @@
 id: terragrunt
 kind: cli-tool
-title: "terragrunt — a thin wrapper for Terraform for keeping configurations DRY"
+title: "terragrunt - a thin wrapper for Terraform for keeping configurations DRY"
 description: >
   Terragrunt is a thin wrapper for OpenTofu/Terraform that provides extra
   tools for keeping configurations DRY, working with multiple modules, and

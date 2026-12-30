@@ -1,6 +1,6 @@
 id: stow
 kind: cli-tool
-title: "stow — GNU Stow, a symlink farm manager"
+title: "stow - GNU Stow, a symlink farm manager"
 description: >
   GNU Stow is a symlink farm manager that takes distinct packages of files
   in separate directories and makes them appear installed in a single

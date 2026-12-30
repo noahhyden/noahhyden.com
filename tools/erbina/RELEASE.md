@@ -3,7 +3,7 @@
 erbina ships as source: a single `server.py` run by `uv run --script`, plus the
 recipes and the `server.json` manifest that lists it in the
 [MCP registry](https://registry.modelcontextprotocol.io). There is no compiled
-artifact and no checksum to publish — a release is a **tag**, a **GitHub
+artifact and no checksum to publish - a release is a **tag**, a **GitHub
 release**, a **`server.json` version bump**, and a **registry publish**. The one
 thing a maintainer must keep in agreement is the version: `server.json`'s
 `version`, the git tag, and the `CHANGELOG.md` heading must all name the same
@@ -18,7 +18,7 @@ recipes/tools and fixes bump the **patch**.
 
 Run from the repo root, working tree clean, on `main`.
 
-1. **Land the work through PRs.** `main` is protected — everything merges via a
+1. **Land the work through PRs.** `main` is protected - everything merges via a
    green PR (see [CONTRIBUTING.md](CONTRIBUTING.md)). Nothing below is done by
    pushing straight to `main`.
 
@@ -41,7 +41,7 @@ Run from the repo root, working tree clean, on `main`.
    ```
 
    The tag build re-runs CI, and `release-verify` fails the build if
-   `server.json`'s version isn't `X.Y.Z` — a guardrail against a forgotten bump.
+   `server.json`'s version isn't `X.Y.Z` - a guardrail against a forgotten bump.
 
 6. **Create the GitHub release** on tag `vX.Y.Z` with notes drawn from the
    changelog section:

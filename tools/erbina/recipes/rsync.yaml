@@ -1,6 +1,6 @@
 id: rsync
 kind: cli-tool
-title: "rsync — a fast, versatile, remote (and local) file-copying tool"
+title: "rsync - a fast, versatile, remote (and local) file-copying tool"
 description: >
   rsync is a fast and versatile file-copying tool that syncs files locally
   or over SSH, transferring only the differences for efficient incremental

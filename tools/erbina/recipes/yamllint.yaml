@@ -1,6 +1,6 @@
 id: yamllint
 kind: cli-tool
-title: "yamllint — a linter for YAML files"
+title: "yamllint - a linter for YAML files"
 description: >
   yamllint is a linter for YAML files that checks for syntax validity plus
   cosmetic problems like line length, trailing spaces and indentation

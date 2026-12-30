@@ -1,6 +1,6 @@
 id: pastel
 kind: cli-tool
-title: "pastel — a tool to generate, analyze, convert and manipulate colors"
+title: "pastel - a tool to generate, analyze, convert and manipulate colors"
 description: >
   pastel is a command-line tool to generate, analyze, convert and
   manipulate colors, supporting many color spaces and a set of composable

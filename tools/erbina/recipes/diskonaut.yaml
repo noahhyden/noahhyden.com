@@ -1,6 +1,6 @@
 id: diskonaut
 kind: cli-tool
-title: "diskonaut — terminal disk space navigator"
+title: "diskonaut - terminal disk space navigator"
 description: >
   diskonaut is a terminal disk-space navigator that maps a folder as a
   treemap you can walk through to find and delete what is taking up space.

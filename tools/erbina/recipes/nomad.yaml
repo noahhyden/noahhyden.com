@@ -1,6 +1,6 @@
 id: nomad
 kind: cli-tool
-title: "nomad — an easy-to-use, flexible, and performant workload orchestrator"
+title: "nomad - an easy-to-use, flexible, and performant workload orchestrator"
 description: >
   HashiCorp Nomad is a simple and flexible workload orchestrator that
   deploys and manages containers and non-containerized applications across

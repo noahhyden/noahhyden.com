@@ -1,6 +1,6 @@
 id: starship
 kind: cli-tool
-title: "starship — the minimal, blazing-fast, cross-shell prompt"
+title: "starship - the minimal, blazing-fast, cross-shell prompt"
 description: >
   Starship is a minimal, extremely fast, and customizable prompt for any
   shell, showing the info you need at a glance.

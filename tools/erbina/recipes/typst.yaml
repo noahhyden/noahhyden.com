@@ -1,6 +1,6 @@
 id: typst
 kind: cli-tool
-title: "typst — a new markup-based typesetting system that is powerful and easy to learn"
+title: "typst - a new markup-based typesetting system that is powerful and easy to learn"
 description: >
   Typst is a new markup-based typesetting system that is powerful and easy
   to learn, designed as a modern, faster alternative to LaTeX for

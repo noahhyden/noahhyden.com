@@ -14,7 +14,7 @@ def _errs(recipe, stem=None):
     return server.validate_recipe(recipe, stem=stem if stem is not None else recipe.get("id", ""))
 
 
-# the clean direction — factory recipes validate with zero errors
+# the clean direction - factory recipes validate with zero errors
 def test_factory_cli_and_mcp_validate_clean():
     assert _errs(cli_recipe("t")) == []
     assert _errs(mcp_recipe("t")) == []
@@ -27,7 +27,7 @@ def test_configure_absent_is_valid_for_cli_tool():
     assert _errs(r) == []
 
 
-# single-defect corruptions — each must produce >=1 error naming the problem
+# single-defect corruptions - each must produce >=1 error naming the problem
 def _drop(key):
     def f(r):
         r.pop(key, None)

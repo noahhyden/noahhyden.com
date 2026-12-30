@@ -1,6 +1,6 @@
 id: verdaccio
 kind: cli-tool
-title: "verdaccio — a lightweight private npm proxy registry"
+title: "verdaccio - a lightweight private npm proxy registry"
 description: >
   Verdaccio is a lightweight private npm proxy registry that lets you host
   private packages and cache packages from the public registry locally.

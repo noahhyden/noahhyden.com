@@ -1,6 +1,6 @@
 id: opam
 kind: cli-tool
-title: "opam — the OCaml package manager"
+title: "opam - the OCaml package manager"
 description: >
   opam is a source-based package manager for OCaml that supports multiple
   simultaneous compiler installations, sandboxed builds and flexible

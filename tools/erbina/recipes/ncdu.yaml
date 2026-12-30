@@ -1,6 +1,6 @@
 id: ncdu
 kind: cli-tool
-title: "ncdu — NCurses disk usage"
+title: "ncdu - NCurses disk usage"
 description: >
   ncdu is a disk usage analyzer with an ncurses interface, designed to
   find wasted disk space quickly on remote servers over SSH.

@@ -1,6 +1,6 @@
 id: fclones
 kind: cli-tool
-title: "fclones — an efficient duplicate file finder and remover"
+title: "fclones - an efficient duplicate file finder and remover"
 description: >
   fclones is an efficient duplicate file finder and remover that scans
   large directory trees in parallel and can dedupe with hardlinks or

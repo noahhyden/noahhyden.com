@@ -1,6 +1,6 @@
 id: buf
 kind: cli-tool
-title: "buf — the best way to work with Protocol Buffers"
+title: "buf - the best way to work with Protocol Buffers"
 description: >
   Buf provides modern Protocol Buffers tooling: linting, breaking-change
   detection, code generation and a schema registry, replacing fragile

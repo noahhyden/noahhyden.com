@@ -1,6 +1,6 @@
 id: tox
 kind: cli-tool
-title: "tox — a generic virtualenv management and test command line tool"
+title: "tox - a generic virtualenv management and test command line tool"
 description: >
   tox automates testing Python packages across multiple interpreter
   versions and environments, standardizing the build, install and test

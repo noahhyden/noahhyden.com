@@ -1,6 +1,6 @@
 id: borg
 kind: cli-tool
-title: "borg — deduplicating archiver with compression and encryption"
+title: "borg - deduplicating archiver with compression and encryption"
 description: >
   BorgBackup (borg) is a deduplicating backup program with optional
   compression and authenticated encryption, making backups space-efficient

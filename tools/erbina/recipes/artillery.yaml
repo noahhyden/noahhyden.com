@@ -1,6 +1,6 @@
 id: artillery
 kind: cli-tool
-title: "artillery — a modern load testing and smoke testing toolkit"
+title: "artillery - a modern load testing and smoke testing toolkit"
 description: >
   Artillery is a modern, powerful and easy-to-use load testing and smoke
   testing toolkit that lets you test HTTP, WebSocket and other services

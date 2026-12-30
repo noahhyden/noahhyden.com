@@ -1,6 +1,6 @@
 id: rollup
 kind: cli-tool
-title: "rollup — a module bundler for JavaScript"
+title: "rollup - a module bundler for JavaScript"
 description: >
   Rollup is a module bundler for JavaScript that compiles small pieces of
   code into larger, more complex bundles, excelling at tree-shaken

@@ -1,6 +1,6 @@
 id: xh
 kind: cli-tool
-title: "xh — a friendly and fast tool for sending HTTP requests"
+title: "xh - a friendly and fast tool for sending HTTP requests"
 description: >
   xh is a friendly and fast tool for sending HTTP requests, reimplementing
   the expressive HTTPie syntax in Rust for near-instant startup.

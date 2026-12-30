@@ -1,6 +1,6 @@
 id: deno
 kind: cli-tool
-title: "deno — a modern runtime for JavaScript and TypeScript"
+title: "deno - a modern runtime for JavaScript and TypeScript"
 description: >
   Deno is a modern, secure runtime for JavaScript and TypeScript with
   built-in tooling (formatter, linter, test runner) and first-class

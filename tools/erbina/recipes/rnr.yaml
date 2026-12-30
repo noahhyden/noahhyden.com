@@ -1,6 +1,6 @@
 id: rnr
 kind: cli-tool
-title: "rnr — a command-line tool to batch-rename files and directories"
+title: "rnr - a command-line tool to batch-rename files and directories"
 description: >
   rnr is a command-line tool to batch-rename files and directories using
   regular expressions, with a dry-run mode and undo support for safe

@@ -1,6 +1,6 @@
 id: doggo
 kind: cli-tool
-title: "doggo — a modern command-line DNS client (like dig) written in Go"
+title: "doggo - a modern command-line DNS client (like dig) written in Go"
 description: >
   doggo is a modern command-line DNS client (like dig) written in Go, with
   colorful output, JSON support and DNS-over-HTTPS/TLS/QUIC transports.

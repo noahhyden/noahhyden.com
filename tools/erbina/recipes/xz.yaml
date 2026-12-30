@@ -1,6 +1,6 @@
 id: xz
 kind: cli-tool
-title: "xz — a general-purpose data compression tool with high compression ratio"
+title: "xz - a general-purpose data compression tool with high compression ratio"
 description: >
   xz is a general-purpose data compression tool using the LZMA2 algorithm
   for a high compression ratio, common for source tarballs and packages.

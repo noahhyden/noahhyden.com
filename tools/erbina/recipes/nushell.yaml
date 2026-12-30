@@ -1,6 +1,6 @@
 id: nushell
 kind: cli-tool
-title: "nushell — a new type of shell"
+title: "nushell - a new type of shell"
 description: >
   Nushell is a new kind of shell that treats data as structured tables
   flowing through a pipeline, with commands that understand JSON, CSV, and

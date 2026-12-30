@@ -1,6 +1,6 @@
 id: trippy
 kind: cli-tool
-title: "trippy — a network diagnostic tool (`trip`)"
+title: "trippy - a network diagnostic tool (`trip`)"
 description: >
   Trippy combines traceroute and ping into a single network-diagnostic
   TUI, showing per-hop latency, packet loss and a live chart for

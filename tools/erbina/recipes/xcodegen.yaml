@@ -1,6 +1,6 @@
 id: xcodegen
 kind: cli-tool
-title: "xcodegen — a command-line tool that generates your Xcode project from a spec and your folder structure"
+title: "xcodegen - a command-line tool that generates your Xcode project from a spec and your folder structure"
 description: >
   XcodeGen generates your Xcode project from a YAML/JSON spec and your
   folder structure, eliminating merge conflicts in the .xcodeproj file.

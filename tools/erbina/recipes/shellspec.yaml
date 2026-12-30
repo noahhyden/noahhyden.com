@@ -1,6 +1,6 @@
 id: shellspec
 kind: cli-tool
-title: "shellspec — a full-featured BDD unit testing framework for POSIX shells"
+title: "shellspec - a full-featured BDD unit testing framework for POSIX shells"
 description: >
   ShellSpec is a full-featured BDD unit testing framework for dash, bash,
   ksh, zsh and other POSIX shells, with mocking and coverage support.

@@ -1,6 +1,6 @@
 id: kdash
 kind: cli-tool
-title: "kdash — a simple and fast dashboard for Kubernetes"
+title: "kdash - a simple and fast dashboard for Kubernetes"
 description: >
   KDash is a simple and fast terminal dashboard for Kubernetes that gives
   an at-a-glance, real-time view of the resources in your cluster.

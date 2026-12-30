@@ -1,6 +1,6 @@
 id: hostctl
 kind: cli-tool
-title: "hostctl — a CLI tool to manage /etc/hosts with ease"
+title: "hostctl - a CLI tool to manage /etc/hosts with ease"
 description: >
   hostctl is a CLI tool to manage /etc/hosts with profiles, letting you
   enable, disable and group host entries without hand-editing the file.

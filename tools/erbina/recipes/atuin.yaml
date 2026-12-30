@@ -1,6 +1,6 @@
 id: atuin
 kind: cli-tool
-title: "atuin — magical shell history"
+title: "atuin - magical shell history"
 description: >
   Atuin replaces your shell history with a searchable, syncable SQLite
   database, adding context (exit code, duration, directory) and optional

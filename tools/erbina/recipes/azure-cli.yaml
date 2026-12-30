@@ -1,6 +1,6 @@
 id: azure-cli
 kind: cli-tool
-title: "azure-cli — the command-line tools for managing Azure resources (`az`)"
+title: "azure-cli - the command-line tools for managing Azure resources (`az`)"
 description: >
   The Azure CLI (az) is a set of commands to create and manage Azure
   resources from the terminal or in automation scripts, across the Azure

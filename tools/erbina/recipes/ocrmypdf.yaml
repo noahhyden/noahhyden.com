@@ -1,6 +1,6 @@
 id: ocrmypdf
 kind: cli-tool
-title: "ocrmypdf — adds an OCR text layer to scanned PDF files"
+title: "ocrmypdf - adds an OCR text layer to scanned PDF files"
 description: >
   OCRmyPDF adds an OCR text layer to scanned PDF files, making them
   searchable and selectable while preserving the original page images.

@@ -1,6 +1,6 @@
 id: scc
 kind: cli-tool
-title: "scc — a fast and accurate code counter with complexity calculations"
+title: "scc - a fast and accurate code counter with complexity calculations"
 description: >
   scc (Sloc, Cloc and Code) is a very fast and accurate code counter that
   also computes cyclomatic complexity and COCOMO cost estimates across

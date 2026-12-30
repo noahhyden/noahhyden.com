@@ -1,6 +1,6 @@
 id: khal
 kind: cli-tool
-title: "khal — a standards-based CLI and terminal calendar program"
+title: "khal - a standards-based CLI and terminal calendar program"
 description: >
   khal is a standards-based command-line and terminal calendar program
   that reads and writes iCalendar files, pairing with vdirsyncer for

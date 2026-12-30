@@ -1,6 +1,6 @@
 id: genact
 kind: cli-tool
-title: "genact — a nonsense activity generator"
+title: "genact - a nonsense activity generator"
 description: >
   genact is a nonsense activity generator that pretends to do serious work
   in the terminal, useful for looking busy or as a fun screensaver.

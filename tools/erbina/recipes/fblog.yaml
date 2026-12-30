@@ -1,6 +1,6 @@
 id: fblog
 kind: cli-tool
-title: "fblog — a small command-line JSON log viewer"
+title: "fblog - a small command-line JSON log viewer"
 description: >
   fblog is a small command-line JSON log viewer that parses and
   pretty-prints structured JSON logs, highlighting fields and levels for

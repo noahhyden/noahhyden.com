@@ -1,6 +1,6 @@
 id: pulumi
 kind: cli-tool
-title: "pulumi — infrastructure as code in your favorite language"
+title: "pulumi - infrastructure as code in your favorite language"
 description: >
   Pulumi is an infrastructure-as-code platform that lets you define cloud
   resources using familiar languages like TypeScript, Python, Go and C#.

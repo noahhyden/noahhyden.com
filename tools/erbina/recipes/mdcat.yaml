@@ -1,6 +1,6 @@
 id: mdcat
 kind: cli-tool
-title: "mdcat — cat for markdown"
+title: "mdcat - cat for markdown"
 description: >
   mdcat renders markdown files in the terminal with syntax highlighting,
   inline links and (in supported terminals) inline images, a cat for

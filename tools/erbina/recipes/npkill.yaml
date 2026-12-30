@@ -1,6 +1,6 @@
 id: npkill
 kind: cli-tool
-title: "npkill — easily find and remove old and heavy node_modules folders"
+title: "npkill - easily find and remove old and heavy node_modules folders"
 description: >
   npkill lets you list and interactively delete old, heavy node_modules
   directories scattered across your system to quickly reclaim disk space.

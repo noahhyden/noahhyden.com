@@ -1,6 +1,6 @@
 id: vim
 kind: cli-tool
-title: "vim — the ubiquitous, highly configurable modal text editor"
+title: "vim - the ubiquitous, highly configurable modal text editor"
 description: >
   Vim is a highly configurable modal text editor built to make creating
   and changing any kind of text very efficient, available on nearly every

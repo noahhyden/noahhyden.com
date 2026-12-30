@@ -1,6 +1,6 @@
 id: pipx
 kind: cli-tool
-title: "pipx — install and run Python applications in isolated environments"
+title: "pipx - install and run Python applications in isolated environments"
 description: >
   pipx installs and runs Python command-line applications in isolated
   virtual environments, keeping global tools tidy and conflict-free.

@@ -1,6 +1,6 @@
 id: kubeconform
 kind: cli-tool
-title: "kubeconform — a fast Kubernetes manifest validation tool"
+title: "kubeconform - a fast Kubernetes manifest validation tool"
 description: >
   kubeconform is a fast Kubernetes manifest validator that checks
   resources against schemas, supporting CRDs and offline use in CI

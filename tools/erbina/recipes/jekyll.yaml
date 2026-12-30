@@ -1,6 +1,6 @@
 id: jekyll
 kind: cli-tool
-title: "jekyll — a blog-aware static site generator in Ruby"
+title: "jekyll - a blog-aware static site generator in Ruby"
 description: >
   Jekyll is a blog-aware static site generator in Ruby that transforms
   plain text and markdown into static websites, the engine behind GitHub

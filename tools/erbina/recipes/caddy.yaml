@@ -1,6 +1,6 @@
 id: caddy
 kind: cli-tool
-title: "caddy — fast and extensible multi-platform web server with automatic HTTPS"
+title: "caddy - fast and extensible multi-platform web server with automatic HTTPS"
 description: >
   Caddy is a powerful, extensible web server with automatic HTTPS via
   Let's Encrypt, usable as a reverse proxy, static file server, and more.

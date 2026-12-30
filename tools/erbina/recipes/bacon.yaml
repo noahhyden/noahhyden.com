@@ -1,6 +1,6 @@
 id: bacon
 kind: cli-tool
-title: "bacon — a background rust code checker"
+title: "bacon - a background rust code checker"
 description: >
   bacon is a background rust code checker: it runs cargo check (or clippy,
   test, doc) on save and keeps an always-current, compact list of errors

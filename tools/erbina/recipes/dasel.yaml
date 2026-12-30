@@ -1,6 +1,6 @@
 id: dasel
 kind: cli-tool
-title: "dasel — select, put and delete data from JSON, TOML, YAML, XML and CSV"
+title: "dasel - select, put and delete data from JSON, TOML, YAML, XML and CSV"
 description: >
   dasel (data-selector) queries and modifies JSON, TOML, YAML, XML and CSV
   using a single selector syntax, a unified alternative to jq and yq.

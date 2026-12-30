@@ -1,6 +1,6 @@
 id: verilator
 kind: cli-tool
-title: "verilator — the fastest Verilog/SystemVerilog simulator"
+title: "verilator - the fastest Verilog/SystemVerilog simulator"
 description: >
   Verilator is the fastest free Verilog/SystemVerilog simulator, compiling
   designs into optimized C++/SystemC models for high-performance

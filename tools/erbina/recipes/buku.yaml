@@ -1,6 +1,6 @@
 id: buku
 kind: cli-tool
-title: "buku — a powerful bookmark manager and mini web-tagger"
+title: "buku - a powerful bookmark manager and mini web-tagger"
 description: >
   buku is a private, flexible command-line bookmark manager that stores
   bookmarks with tags in a local database and works like a text-based

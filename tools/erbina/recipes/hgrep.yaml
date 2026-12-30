@@ -1,6 +1,6 @@
 id: hgrep
 kind: cli-tool
-title: "hgrep — human-friendly grep with a rich display"
+title: "hgrep - human-friendly grep with a rich display"
 description: >
   hgrep is a human-friendly grep tool that shows search results with
   syntax highlighting and surrounding context, like ripgrep results

@@ -1,6 +1,6 @@
 id: codespell
 kind: cli-tool
-title: "codespell — fix common misspellings in text files and source code"
+title: "codespell - fix common misspellings in text files and source code"
 description: >
   codespell checks text files and source code for common misspellings,
   focusing on a curated dictionary to keep false positives low in

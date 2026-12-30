@@ -1,6 +1,6 @@
 id: tmuxp
 kind: cli-tool
-title: "tmuxp — a session manager for tmux"
+title: "tmuxp - a session manager for tmux"
 description: >
   tmuxp is a session manager for tmux that lets you save and restore
   session layouts from YAML or JSON configuration files.

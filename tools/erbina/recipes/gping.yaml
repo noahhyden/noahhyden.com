@@ -1,6 +1,6 @@
 id: gping
 kind: cli-tool
-title: "gping — ping, but with a graph"
+title: "gping - ping, but with a graph"
 description: >
   gping is ping with a live graph: it plots round-trip times in the
   terminal and can compare multiple hosts at once.

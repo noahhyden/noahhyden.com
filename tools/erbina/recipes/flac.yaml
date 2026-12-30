@@ -1,6 +1,6 @@
 id: flac
 kind: cli-tool
-title: "flac — the reference implementation of the Free Lossless Audio Codec"
+title: "flac - the reference implementation of the Free Lossless Audio Codec"
 description: >
   FLAC is the Free Lossless Audio Codec; the flac command encodes and
   decodes audio to and from the lossless FLAC format from the command

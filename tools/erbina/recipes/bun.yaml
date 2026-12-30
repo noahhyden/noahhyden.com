@@ -1,6 +1,6 @@
 id: bun
 kind: cli-tool
-title: "bun — an incredibly fast JavaScript runtime, bundler, transpiler and package manager"
+title: "bun - an incredibly fast JavaScript runtime, bundler, transpiler and package manager"
 description: >
   Bun is an all-in-one JavaScript runtime, bundler, transpiler and package
   manager designed for speed, a drop-in-ish faster alternative to Node.js.

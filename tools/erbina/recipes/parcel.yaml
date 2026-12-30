@@ -1,6 +1,6 @@
 id: parcel
 kind: cli-tool
-title: "parcel — the zero-configuration build tool for the web"
+title: "parcel - the zero-configuration build tool for the web"
 description: >
   Parcel is a zero-configuration build tool for the web that bundles your
   application's assets fast, with out-of-the-box support for many

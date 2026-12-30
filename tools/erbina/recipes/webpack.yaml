@@ -1,6 +1,6 @@
 id: webpack
 kind: cli-tool
-title: "webpack — a static module bundler for modern JavaScript applications"
+title: "webpack - a static module bundler for modern JavaScript applications"
 description: >
   webpack is a static module bundler for modern JavaScript applications,
   building a dependency graph and emitting bundles from your modules and

@@ -81,21 +81,21 @@ used, ~8,800 lines came out of the tree, and a pair of CI guards now cap how
 much explanation lives in code. No tool was added or removed; all 13 keep their
 signatures.
 
-### Removed — BREAKING (recipe schema)
+### Removed - BREAKING (recipe schema)
 
 Three keys are gone. If you maintain a recipe outside this repo, check it
-against this list — the first two are hard failures, the third is silent.
+against this list - the first two are hard failures, the third is silent.
 
-- **`rollback:`** — a recipe declaring it is now **refused at load** with
+- **`rollback:`** - a recipe declaring it is now **refused at load** with
   `unknown top-level key(s): rollback`. Zero of the 520 shipped recipes used it,
   so the auto-rollback path only ever ran against synthetic test fixtures.
   *Migration:* delete the block. On a post-update verify failure `update` still
   marks the tool `broken` and returns a `rollback_plan` (previous version +
   manual instructions); only the automatic re-install is gone.
-- **`tags:`** — likewise **refused at load**. No recipe ever authored it.
+- **`tags:`** - likewise **refused at load**. No recipe ever authored it.
   *Migration:* delete the key; `list_recipes` and `search_recipes` still infer
   search tags from the recipe's own id/title/description, as they always did.
-- **`install.upgrade_safe`** — still parses, but is now **ignored**. This one
+- **`install.upgrade_safe`** - still parses, but is now **ignored**. This one
   fails quietly: `update` will refuse the tool with "declares no `update:`
   block". *Migration:* give the recipe a real `update:` block.
 
@@ -104,7 +104,7 @@ against this list — the first two are hard failures, the third is silent.
 - **Relicensed from MIT to Apache License 2.0** (`LICENSE`), with a trademark
   reservation in a new `NOTICE` file: the name *erbina*, the name *Noah Hyden*,
   and the project's logos are not licensed under it. The code is as free to fork
-  as before — a fork simply needs its own name. Sole copyright holder, so no
+  as before - a fork simply needs its own name. Sole copyright holder, so no
   third-party consent was required, and releases published before the move keep
   the MIT terms they shipped under. `TRADEMARKS.md` spells out what is fine
   without asking (nominative use, forking) and what needs permission (branding a
@@ -114,8 +114,8 @@ against this list — the first two are hard failures, the third is silent.
   trailing `scope: user` (511 lines, likewise), and the five numbered phase
   comments restating SCHEMA.md (~2,600 lines). 483 recipes regenerated; the diff
   is pure deletion, with no `run:`, `when:`, `id:` or `command:` value altered.
-- **README cut from 779 to 181 lines.** The 520-entry recipe gallery is gone —
-  `search_recipes` / `list_categories` answer that better — as are a duplicated
+- **README cut from 779 to 181 lines.** The 520-entry recipe gallery is gone -
+  `search_recipes` / `list_categories` answer that better - as are a duplicated
   tools table and drift-prone counts. The Safety model section moved above the
   fold, since erbina executes with your real privileges outside Claude Code's
   Bash sandbox.
@@ -125,21 +125,21 @@ against this list — the first two are hard failures, the third is silent.
 
 ### Removed
 
-- `CODE_OF_CONDUCT.md` and `SECURITY.md`. The substantive half of the latter —
+- `CODE_OF_CONDUCT.md` and `SECURITY.md`. The substantive half of the latter -
   that erbina runs *outside* Claude Code's Bash sandbox with your real
   privileges, that a recipe is equivalent to a shell script, and that erbina
-  sends no telemetry and makes no network calls of its own — moved into the
+  sends no telemetry and makes no network calls of its own - moved into the
   README's **Safety model** section. Private vulnerability reporting is
   unaffected: the issue-template config already routes it to GitHub Security
   Advisories.
 
 ### Added
 
-- **Broad `winget` coverage — 207 recipes now install on Windows** (up from 13).
+- **Broad `winget` coverage - 207 recipes now install on Windows** (up from 13).
   A new harvester (`scripts/winget_candidates.py` + a `winget-ingest` CI workflow)
   downloads the winget *community source* index (the SQLite catalog the `winget`
   CLI uses) and resolves a `winget` PackageIdentifier for each `recipe_data.py` row
-  that lacked one, tiered by trust — `high` (id is the row's `gh` owner/repo exactly,
+  that lacked one, tiered by trust - `high` (id is the row's `gh` owner/repo exactly,
   or a command/moniker match whose publisher equals the GitHub owner), `medium` (a
   unique installed-command match), `low` (moniker-only). 194 ids were applied across
   all tiers and the recipes regenerated. It installs nothing and uses stdlib only,
@@ -149,14 +149,14 @@ against this list — the first two are hard failures, the third is silent.
 ### Notes
 
 - **Windows support is limited and error-prone.** The bulk-resolved winget ids are
-  only spot-checked — some may be wrong, stale, or resolve to a look-alike package,
+  only spot-checked - some may be wrong, stale, or resolve to a look-alike package,
   so a `winget install` can fail or install the wrong tool. Each method's `when:`
   guard means a bad winget method fails cleanly rather than breaking a POSIX
   bootstrap, but macOS/Linux remain the first-class targets; treat Windows as
   best-effort and verify what got installed.
 - **Two CI guards on explanation.** `check_one_line_comments.py` caps docstrings
   and standalone comment runs in `.py`/`.yaml` at one line (an `@mcp.tool`
-  docstring is exempt — the model reads it at call time);
+  docstring is exempt - the model reads it at call time);
   `check_agents_rule_length.py` caps every `.github/AGENTS.d/` rule at one
   heading plus one 255-character line. Both refuse to pass on an empty scan. The
   burn-down took the tree from 431 violations to zero, so neither ships a
@@ -217,7 +217,7 @@ against this list — the first two are hard failures, the third is silent.
   + update method (ripgrep, fd, bat, jq, gh, delta, zoxide, hyperfine, uv, lazygit,
   yq, dust, bottom). Because a method's `when:` guard runs in the platform
   shell, the existing brew/cargo/go guards fail cleanly on Windows (cmd.exe) while
-  the winget guard (`winget --version`) fails cleanly on POSIX — so no core change
+  the winget guard (`winget --version`) fails cleanly on POSIX - so no core change
   was needed, methods just self-select per platform. The winget package ids are
   locked in the suite and **proven for real** by a new `windows` job in the
   real-bootstrap workflow (`winget show` resolves every id; a stable subset is
@@ -226,8 +226,8 @@ against this list — the first two are hard failures, the third is silent.
 - **Real-bootstrap smoke (`scripts/smoke_bootstrap.py` + a weekly/dispatch CI
   workflow).** A second, non-offline validation tier that bootstraps recipes *for
   real* (detect → install → verify) on runners that actually have the package
-  managers, catching recipe rot — a renamed formula, a dead URL, a wrong `go
-  install` path, a bad MCP-server package name — that the deterministic offline
+  managers, catching recipe rot - a renamed formula, a dead URL, a wrong `go
+  install` path, a bad MCP-server package name - that the deterministic offline
   suite can't. Four jobs: **every cli-tool** via brew (macOS, validates all
   formula names); the go/cargo/pipx **fallbacks** (Ubuntu); **gh's webi** fallback
   (forced by removing the preinstalled gh); and **mcp-servers** (wired against a
@@ -237,7 +237,7 @@ against this list — the first two are hard failures, the third is silent.
   recipe's `claude mcp add` command are additionally covered offline
   (`tests/test_smoke_bootstrap.py`, `tests/test_real_mcp_recipes.py`).
 
-- **Update digest — release-notes link.** For a recipe whose `version.latest` is a
+- **Update digest - release-notes link.** For a recipe whose `version.latest` is a
   `{github: owner/repo}` source, `check_updates` now includes a `release_notes`
   URL (`https://github.com/owner/repo/releases`) in the checked entry, so the
   consent decision to apply an update can be made with the changelog one click
@@ -252,14 +252,14 @@ against this list — the first two are hard failures, the third is silent.
   [`modern-unix`](recipes/modern-unix.yaml) (ripgrep, fd, bat, eza, dust, zoxide).
 
 - **Five new cli-tool recipes** (registry 22 → 27): `gh` (GitHub CLI), `lazygit`,
-  `yq`, `difftastic` (`difft`), and `httpie` (`http`). Each ships the full contract
-  — brew plus a native-ecosystem fallback (webi / `go install` / `cargo install` /
+  `yq`, `difftastic` (`difft`), and `httpie` (`http`). Each ships the full contract -
+  brew plus a native-ecosystem fallback (webi / `go install` / `cargo install` /
   `pipx`), an honest `verify`, the `{github: …}` version source, and `update` +
-  `uninstall` blocks — and each has a real `--version` sample in the version-format
+  `uninstall` blocks - and each has a real `--version` sample in the version-format
   suite (gh's two-line banner, lazygit's field soup, and yq's repo-URL line all
   verified to extract cleanly). Added to the README gallery.
 
-- **`uninstall` tool — reverse a cli-tool install.** Runs the recipe's new
+- **`uninstall` tool - reverse a cli-tool install.** Runs the recipe's new
   `uninstall:` block (guarded methods, same shape as install/update), confirms the
   tool is actually gone by re-running `detect`, and forgets it in the state
   manifest. Destructive → consent-first with a `dry_run`. erbina never guesses how
@@ -267,7 +267,7 @@ against this list — the first two are hard failures, the third is silent.
   mcp-server is pointed at `remove_mcp`; an already-absent tool reports so and its
   stale record is cleaned up. Brings the tool surface to eleven.
 
-- **`doctor` tool — health-check installed CLI tools.** Re-runs each recorded
+- **`doctor` tool - health-check installed CLI tools.** Re-runs each recorded
   tool's `detect` (still present?) and, when present, `verify` (still runs?),
   classifying every entry in the state manifest as healthy / missing / broken.
   Read-only (only the recipe's own non-destructive checks); the CLI-tool
@@ -277,14 +277,14 @@ against this list — the first two are hard failures, the third is silent.
 - **Structured GitHub version source (`version.latest: { github: "owner/repo" }`).**
   `version.latest` may now be the GitHub shorthand instead of a hand-rolled
   command; erbina expands it to the releases-API call that isolates the latest tag
-  (`curl … /releases/latest | grep '"tag_name"'`) — the grep matters so version
+  (`curl … /releases/latest | grep '"tag_name"'`) - the grep matters so version
   extraction reads the tag, not another number in the JSON. All 16 GitHub-released
   recipes were migrated to the shorthand (each verified byte-identical to its old
   command, so no behavior change). Validation accepts a string or a `{github}`
   mapping and rejects a malformed `owner/repo` or any extra key.
 
 - **Recipe prerequisites (`requires:`).** A recipe may declare `requires: [<id>,
-  …]` — other recipes that `bootstrap` installs first, idempotently and
+  …]` - other recipes that `bootstrap` installs first, idempotently and
   depth-first, before the recipe's own detect/install. A prerequisite shared by
   several recipes is bootstrapped once per call, a cyclic prerequisite is skipped
   (no infinite recursion), and a failed prerequisite aborts the dependent before
@@ -302,7 +302,7 @@ against this list — the first two are hard failures, the third is silent.
   (`Built 2024.01.15, tool version 2.3.4`) is no longer mistaken for the version.
   Verified to not regress the whole version corpus (incl. the real outputs proven
   by the real-bootstrap run). Unlabeled output (a bare `v1.2.3`/`10.0` after a
-  date) stays first-token — genuinely ambiguous vs. a calver, and no recipe hits it.
+  date) stays first-token - genuinely ambiguous vs. a calver, and no recipe hits it.
 
 ## [0.1.0] - 2026-07-18
 

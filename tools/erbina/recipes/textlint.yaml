@@ -1,6 +1,6 @@
 id: textlint
 kind: cli-tool
-title: "textlint — the pluggable natural language linter for text and markdown"
+title: "textlint - the pluggable natural language linter for text and markdown"
 description: >
   textlint is a pluggable natural-language linter for text and markdown,
   checking writing style and grammar through a large ecosystem of rules.

@@ -1,6 +1,6 @@
 id: terraform-docs
 kind: cli-tool
-title: "terraform-docs — generate documentation from Terraform modules"
+title: "terraform-docs - generate documentation from Terraform modules"
 description: >
   terraform-docs generates documentation from Terraform modules in various
   output formats, keeping module inputs, outputs and providers documented

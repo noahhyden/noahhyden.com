@@ -1,6 +1,6 @@
 id: fnm
 kind: cli-tool
-title: "fnm — fast and simple Node.js version manager"
+title: "fnm - fast and simple Node.js version manager"
 description: >
   fnm is a fast and simple Node.js version manager built in Rust, with
   cross-platform support and .node-version / .nvmrc awareness.

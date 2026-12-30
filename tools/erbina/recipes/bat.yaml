@@ -1,16 +1,16 @@
-# erbina recipe — bat, a cli-tool. A `cat` clone with syntax highlighting.
+# erbina recipe - bat, a cli-tool. A `cat` clone with syntax highlighting.
 id: bat
 kind: cli-tool
-title: "bat — a cat clone with syntax highlighting and Git integration"
+title: "bat - a cat clone with syntax highlighting and Git integration"
 description: >
   bat is a drop-in `cat` replacement with syntax highlighting, Git integration,
   and automatic paging. Installs the `bat` binary. https://github.com/sharkdp/bat
 
-# 1. DETECT — already installed? `bat --version` exits 0 when present.
+# 1. DETECT - already installed? `bat --version` exits 0 when present.
 detect:
   command: "bat --version"
 
-# 2. INSTALL — prefer brew; fall back to cargo (crate + binary are both `bat`).
+# 2. INSTALL - prefer brew; fall back to cargo (crate + binary are both `bat`).
 install:
   methods:
     - id: homebrew
@@ -23,16 +23,16 @@ install:
       when: "command -v cargo"
       run: "cargo install bat"
 
-# 3. VERIFY — prove it actually runs.
+# 3. VERIFY - prove it actually runs.
 verify:
   - command: "bat --version"
 
-# 4. VERSION — `bat --version` prints "bat 0.24.0"; tags look like "v0.24.0".
+# 4. VERSION - `bat --version` prints "bat 0.24.0"; tags look like "v0.24.0".
 version:
   current: "bat --version"
   latest: { github: sharkdp/bat }
 
-# 5. UPDATE — brew upgrade, else re-run cargo install (upgrades in place).
+# 5. UPDATE - brew upgrade, else re-run cargo install (upgrades in place).
 update:
   methods:
     - id: homebrew

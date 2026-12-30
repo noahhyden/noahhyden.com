@@ -1,6 +1,6 @@
 id: svu
 kind: cli-tool
-title: "svu — semantic version util"
+title: "svu - semantic version util"
 description: >
   svu (semantic version util) reads your git tags and commit messages to
   compute the next semantic version, handy for scripting releases.

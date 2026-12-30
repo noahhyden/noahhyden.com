@@ -1,6 +1,6 @@
 id: scmpuff
 kind: cli-tool
-title: "scmpuff — numeric shortcuts for common git commands"
+title: "scmpuff - numeric shortcuts for common git commands"
 description: >
   scmpuff adds numeric shortcuts for git: it numbers the files in git
   status so you can reference them by number in subsequent git commands.

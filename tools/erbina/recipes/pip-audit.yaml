@@ -1,6 +1,6 @@
 id: pip-audit
 kind: cli-tool
-title: "pip-audit — audit Python environments and dependency trees for known vulnerabilities"
+title: "pip-audit - audit Python environments and dependency trees for known vulnerabilities"
 description: >
   pip-audit is a tool from the PyPA for scanning Python environments and
   dependency trees for packages with known vulnerabilities.

@@ -1,6 +1,6 @@
 id: minikube
 kind: cli-tool
-title: "minikube — run Kubernetes locally"
+title: "minikube - run Kubernetes locally"
 description: >
   minikube quickly sets up a local Kubernetes cluster on macOS, Linux and
   Windows for learning and development, supporting many drivers and

@@ -1,6 +1,6 @@
 id: helm
 kind: cli-tool
-title: "helm — the Kubernetes package manager"
+title: "helm - the Kubernetes package manager"
 description: >
   Helm helps you manage Kubernetes applications through charts: define,
   install, and upgrade even the most complex Kubernetes applications.

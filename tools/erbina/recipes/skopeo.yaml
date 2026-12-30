@@ -1,6 +1,6 @@
 id: skopeo
 kind: cli-tool
-title: "skopeo — work with remote container images registries"
+title: "skopeo - work with remote container images registries"
 description: >
   skopeo performs operations on container images and image registries
   without a daemon: inspect, copy, sign and delete images across

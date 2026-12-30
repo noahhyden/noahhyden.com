@@ -1,6 +1,6 @@
 id: htmlhint
 kind: cli-tool
-title: "htmlhint — the static code analysis tool you need for your HTML"
+title: "htmlhint - the static code analysis tool you need for your HTML"
 description: >
   HTMLHint is a static code analysis tool for HTML that checks markup
   against a configurable set of rules to catch mistakes and enforce

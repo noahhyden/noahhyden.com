@@ -1,6 +1,6 @@
 id: bash
 kind: cli-tool
-title: "bash — the GNU Bourne-Again SHell"
+title: "bash - the GNU Bourne-Again SHell"
 description: >
   Bash is the GNU Project's Bourne-Again SHell, the default shell on many
   systems, with command-line editing, job control and shell scripting

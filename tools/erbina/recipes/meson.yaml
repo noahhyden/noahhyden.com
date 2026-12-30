@@ -1,6 +1,6 @@
 id: meson
 kind: cli-tool
-title: "meson — a fast and user-friendly build system"
+title: "meson - a fast and user-friendly build system"
 description: >
   Meson is an open-source build system meant to be fast and as
   user-friendly as possible, using a non-Turing-complete DSL and Ninja as

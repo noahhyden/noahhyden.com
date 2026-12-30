@@ -1,6 +1,6 @@
 id: git-town
 kind: cli-tool
-title: "git-town — generic, high-level git workflow support"
+title: "git-town - generic, high-level git workflow support"
 description: >
   Git Town adds high-level commands for common git branching workflows
   (sync, ship, hack, propose), automating the tedious branch bookkeeping

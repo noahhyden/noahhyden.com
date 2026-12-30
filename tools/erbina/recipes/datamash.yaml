@@ -1,6 +1,6 @@
 id: datamash
 kind: cli-tool
-title: "datamash — a command-line program which performs basic numeric, textual and statistical operations on input textual data"
+title: "datamash - a command-line program which performs basic numeric, textual and statistical operations on input textual data"
 description: >
   GNU datamash performs basic numeric, textual and statistical operations
   on input data, grouping, summing and computing stats on columns from the

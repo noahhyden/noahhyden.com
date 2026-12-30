@@ -1,6 +1,6 @@
 id: gifski
 kind: cli-tool
-title: "gifski — the highest-quality GIF encoder based on pngquant"
+title: "gifski - the highest-quality GIF encoder based on pngquant"
 description: >
   gifski is a command-line tool and library that converts video frames to
   high-quality animated GIFs using pngquant's per-frame palettes and

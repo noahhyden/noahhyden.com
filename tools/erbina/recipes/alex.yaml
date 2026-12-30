@@ -1,6 +1,6 @@
 id: alex
 kind: cli-tool
-title: "alex — catch insensitive, inconsiderate writing"
+title: "alex - catch insensitive, inconsiderate writing"
 description: >
   alex helps you catch insensitive, inconsiderate writing in markdown and
   text, suggesting more inclusive alternatives as a prose linter.

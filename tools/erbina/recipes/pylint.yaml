@@ -1,6 +1,6 @@
 id: pylint
 kind: cli-tool
-title: "pylint — a static code analyser for Python"
+title: "pylint - a static code analyser for Python"
 description: >
   Pylint is a static code analyser for Python that checks for errors,
   enforces a coding standard, looks for code smells, and offers

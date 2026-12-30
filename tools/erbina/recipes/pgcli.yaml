@@ -1,6 +1,6 @@
 id: pgcli
 kind: cli-tool
-title: "pgcli — a command line interface for Postgres with auto-completion and syntax highlighting"
+title: "pgcli - a command line interface for Postgres with auto-completion and syntax highlighting"
 description: >
   pgcli is a command-line interface for PostgreSQL with smart
   auto-completion and syntax highlighting, a friendlier replacement for

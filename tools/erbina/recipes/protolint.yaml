@@ -1,6 +1,6 @@
 id: protolint
 kind: cli-tool
-title: "protolint — a pluggable linter and fixer to enforce Protocol Buffer style and conventions"
+title: "protolint - a pluggable linter and fixer to enforce Protocol Buffer style and conventions"
 description: >
   protolint is a pluggable linter and fixer to enforce Protocol Buffer
   style and conventions, catching naming and layout issues in .proto

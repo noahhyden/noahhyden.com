@@ -1,6 +1,6 @@
 id: sops
 kind: cli-tool
-title: "sops — simple and flexible tool for managing secrets"
+title: "sops - simple and flexible tool for managing secrets"
 description: >
   sops is an editor of encrypted files that supports YAML, JSON, ENV, INI
   and binary formats and encrypts with KMS, age, PGP and more.

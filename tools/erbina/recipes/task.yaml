@@ -1,6 +1,6 @@
 id: task
 kind: cli-tool
-title: "task — a task runner / build tool that aims to be simpler and easier to use than make"
+title: "task - a task runner / build tool that aims to be simpler and easier to use than make"
 description: >
   Task is a task runner and build tool that aims to be simpler and easier
   to use than GNU Make, defining tasks and dependencies in a readable YAML

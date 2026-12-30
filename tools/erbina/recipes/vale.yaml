@@ -1,6 +1,6 @@
 id: vale
 kind: cli-tool
-title: "vale — a syntax-aware linter for prose"
+title: "vale - a syntax-aware linter for prose"
 description: >
   Vale is a command-line tool that brings code-like linting to prose,
   enforcing style guides across Markdown, AsciiDoc, reStructuredText and

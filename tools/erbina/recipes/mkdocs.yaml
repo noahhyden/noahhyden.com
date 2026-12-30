@@ -1,6 +1,6 @@
 id: mkdocs
 kind: cli-tool
-title: "mkdocs — project documentation with markdown"
+title: "mkdocs - project documentation with markdown"
 description: >
   MkDocs is a fast, simple static site generator geared towards building
   project documentation from markdown, configured with a single YAML file.

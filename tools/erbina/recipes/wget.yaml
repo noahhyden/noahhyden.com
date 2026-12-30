@@ -1,6 +1,6 @@
 id: wget
 kind: cli-tool
-title: "wget — the non-interactive network downloader"
+title: "wget - the non-interactive network downloader"
 description: >
   GNU Wget is a free utility for non-interactive download of files from
   the web, supporting HTTP, HTTPS and FTP, recursion and resumed

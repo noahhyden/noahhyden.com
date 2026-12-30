@@ -1,6 +1,6 @@
 id: tilt
 kind: cli-tool
-title: "tilt — local Kubernetes development with no stress"
+title: "tilt - local Kubernetes development with no stress"
 description: >
   Tilt powers a fast, smart development loop for teams building on
   Kubernetes, watching your files and automatically rebuilding and

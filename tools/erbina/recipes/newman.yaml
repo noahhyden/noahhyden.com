@@ -1,6 +1,6 @@
 id: newman
 kind: cli-tool
-title: "newman — a command-line collection runner for Postman"
+title: "newman - a command-line collection runner for Postman"
 description: >
   Newman is a command-line collection runner for Postman that lets you run
   and test API collections directly from the terminal and in CI pipelines.

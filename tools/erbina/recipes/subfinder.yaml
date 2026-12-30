@@ -1,6 +1,6 @@
 id: subfinder
 kind: cli-tool
-title: "subfinder — fast passive subdomain enumeration tool"
+title: "subfinder - fast passive subdomain enumeration tool"
 description: >
   subfinder is a fast passive subdomain discovery tool that enumerates
   valid subdomains for websites using many public sources, built for

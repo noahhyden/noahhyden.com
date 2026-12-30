@@ -1,6 +1,6 @@
 id: just
 kind: cli-tool
-title: "just — a handy command runner"
+title: "just - a handy command runner"
 description: >
   just is a command runner that saves and runs project-specific commands
   (recipes) from a justfile, a modern, ergonomic take on make for task

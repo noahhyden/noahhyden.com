@@ -1,6 +1,6 @@
 id: angle-grinder
 kind: cli-tool
-title: "angle-grinder — slice and dice logs on the command line (`agrind`)"
+title: "angle-grinder - slice and dice logs on the command line (`agrind`)"
 description: >
   angle-grinder (agrind) lets you parse, aggregate, sum, average and
   percentile log data directly in the terminal with a concise query

@@ -1,6 +1,6 @@
 id: git-lfs
 kind: cli-tool
-title: "git-lfs — git extension for versioning large files"
+title: "git-lfs - git extension for versioning large files"
 description: >
   Git Large File Storage (LFS) replaces large files such as audio, video,
   datasets and graphics with text pointers inside git, storing the

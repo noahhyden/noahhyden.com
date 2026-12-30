@@ -13,7 +13,7 @@ def test_search_includes_category_for_every_recipe():
         assert r["category"] in CATEGORIES, f"{r['id']}: bad category {r['category']!r}"
 
 
-# search_recipes — query relevance
+# search_recipes - query relevance
 def _ids(results):
     return [r["id"] for r in results["results"]]
 
@@ -44,7 +44,7 @@ def test_search_results_carry_full_metadata():
         assert key in r
 
 
-# search_recipes — filters
+# search_recipes - filters
 def test_category_filter_returns_only_that_category():
     out = call_tool("search_recipes", {"category": "kubernetes"})
     ids = _ids(out)
@@ -76,7 +76,7 @@ def test_limit_caps_result_count():
     assert out["count"] >= len(out["results"])
 
 
-# search_recipes — bad input
+# search_recipes - bad input
 def test_invalid_category_is_rejected():
     out = call_tool("search_recipes", {"category": "bogus"})
     assert "error" in out

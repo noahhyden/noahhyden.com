@@ -1,4 +1,4 @@
-"""Shared test helpers (see AGENTS.d/140: the suite is plugin-free and synchronous)."""
+"""Shared test helpers (see AGENTS.d/the-suite-is-plugin-free-and-synchronous)."""
 from __future__ import annotations
 
 import asyncio

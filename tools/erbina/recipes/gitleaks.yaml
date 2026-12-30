@@ -1,6 +1,6 @@
 id: gitleaks
 kind: cli-tool
-title: "gitleaks — detect secrets in code"
+title: "gitleaks - detect secrets in code"
 description: >
   Gitleaks is a fast, lightweight secrets scanner for git repositories,
   files and directories, detecting hardcoded passwords, API keys and

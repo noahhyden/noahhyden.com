@@ -1,6 +1,6 @@
 id: mkvtoolnix
 kind: cli-tool
-title: "mkvtoolnix — tools to create, alter and inspect Matroska files (`mkvmerge`)"
+title: "mkvtoolnix - tools to create, alter and inspect Matroska files (`mkvmerge`)"
 description: >
   MKVToolNix is a set of tools to create, alter and inspect Matroska (MKV)
   files; mkvmerge muxes and remuxes audio, video and subtitle tracks.

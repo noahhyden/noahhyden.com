@@ -1,6 +1,6 @@
 id: devspace
 kind: cli-tool
-title: "devspace — a client-only developer tool for fast Kubernetes development"
+title: "devspace - a client-only developer tool for fast Kubernetes development"
 description: >
   DevSpace is a client-only developer tool for Kubernetes that lets you
   build, test and debug applications directly inside a cluster with fast

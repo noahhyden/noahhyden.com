@@ -1,6 +1,6 @@
 id: jenv
 kind: cli-tool
-title: "jenv — manage your Java environment"
+title: "jenv - manage your Java environment"
 description: >
   jenv lets you manage multiple Java JDK versions and switch between them
   per shell, directory or globally, keeping JAVA_HOME correct

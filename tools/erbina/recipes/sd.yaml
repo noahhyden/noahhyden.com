@@ -1,16 +1,16 @@
-# erbina recipe — sd, a cli-tool. An intuitive find-and-replace (a friendlier sed).
+# erbina recipe - sd, a cli-tool. An intuitive find-and-replace (a friendlier sed).
 id: sd
 kind: cli-tool
-title: "sd — intuitive find & replace (a friendlier sed)"
+title: "sd - intuitive find & replace (a friendlier sed)"
 description: >
   sd is a simple, fast search-and-replace CLI using regex, with a far friendlier
   syntax than sed. Installs the `sd` binary. https://github.com/chmln/sd
 
-# 1. DETECT — already installed? `sd --version` exits 0 when present.
+# 1. DETECT - already installed? `sd --version` exits 0 when present.
 detect:
   command: "sd --version"
 
-# 2. INSTALL — prefer brew; fall back to cargo (crate + binary are both `sd`).
+# 2. INSTALL - prefer brew; fall back to cargo (crate + binary are both `sd`).
 install:
   methods:
     - id: homebrew
@@ -20,16 +20,16 @@ install:
       when: "command -v cargo"
       run: "cargo install sd"
 
-# 3. VERIFY — prove it actually runs.
+# 3. VERIFY - prove it actually runs.
 verify:
   - command: "sd --version"
 
-# 4. VERSION — `sd --version` prints "sd 1.0.0"; chmln/sd tags look like "v1.0.0".
+# 4. VERSION - `sd --version` prints "sd 1.0.0"; chmln/sd tags look like "v1.0.0".
 version:
   current: "sd --version"
   latest: { github: chmln/sd }
 
-# 5. UPDATE — brew upgrade, else re-run cargo install (upgrades in place).
+# 5. UPDATE - brew upgrade, else re-run cargo install (upgrades in place).
 update:
   methods:
     - id: homebrew

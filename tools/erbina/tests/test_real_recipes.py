@@ -8,7 +8,7 @@ from helpers import call_tool
 SCOPES = ("local", "project", "user")
 
 
-# ataegina — a cli-tool recipe
+# ataegina - a cli-tool recipe
 def test_ataegina_plan_shape():
     plan = call_tool("bootstrap", {"recipe_id": "ataegina", "dry_run": True})["plan"]
     assert plan["detect"] == "ataegina --version"
@@ -37,7 +37,7 @@ def test_ataegina_cli_recipe_has_no_scope_placeholder():
     assert "${scope}" not in blob
 
 
-# fetch — an mcp-server recipe (scope-aware wiring)
+# fetch - an mcp-server recipe (scope-aware wiring)
 @pytest.mark.parametrize("scope", SCOPES)
 def test_fetch_configure_substitutes_each_scope(scope):
     out = call_tool("bootstrap", {"recipe_id": "fetch", "scope": scope, "dry_run": True})

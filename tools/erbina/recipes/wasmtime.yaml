@@ -1,6 +1,6 @@
 id: wasmtime
 kind: cli-tool
-title: "wasmtime — a fast and secure runtime for WebAssembly"
+title: "wasmtime - a fast and secure runtime for WebAssembly"
 description: >
   Wasmtime is a fast and secure standalone runtime for WebAssembly and
   WASI from the Bytecode Alliance, embeddable and usable from the command

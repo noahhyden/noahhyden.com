@@ -1,6 +1,6 @@
 id: wireguard-tools
 kind: cli-tool
-title: "wireguard-tools — the wg command-line tools for WireGuard VPN (`wg`)"
+title: "wireguard-tools - the wg command-line tools for WireGuard VPN (`wg`)"
 description: >
   wireguard-tools provides the wg and wg-quick command-line utilities for
   configuring WireGuard, the fast and modern VPN tunnel.

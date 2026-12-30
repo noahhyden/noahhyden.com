@@ -1,6 +1,6 @@
 id: direnv
 kind: cli-tool
-title: "direnv — unclutter your .profile with per-directory environments"
+title: "direnv - unclutter your .profile with per-directory environments"
 description: >
   direnv is an extension for your shell that loads and unloads environment
   variables per directory via an .envrc file, keeping project-specific

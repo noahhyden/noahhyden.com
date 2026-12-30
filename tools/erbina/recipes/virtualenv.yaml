@@ -1,6 +1,6 @@
 id: virtualenv
 kind: cli-tool
-title: "virtualenv — a tool to create isolated Python environments"
+title: "virtualenv - a tool to create isolated Python environments"
 description: >
   virtualenv is a tool to create isolated Python environments, the widely
   used predecessor and superset of the standard library venv module.

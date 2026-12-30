@@ -1,6 +1,6 @@
 id: rclone
 kind: cli-tool
-title: "rclone — rsync for cloud storage"
+title: "rclone - rsync for cloud storage"
 description: >
   rclone is a command-line program to manage files on cloud storage,
   supporting dozens of providers with sync, mount, and encryption

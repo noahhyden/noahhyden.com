@@ -1,6 +1,6 @@
 id: gron
 kind: cli-tool
-title: "gron — make JSON greppable"
+title: "gron - make JSON greppable"
 description: >
   gron transforms JSON into discrete, greppable assignments so you can use
   grep to find the path to a value and then reconstruct the JSON.

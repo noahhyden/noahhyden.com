@@ -1,6 +1,6 @@
 id: git-cliff
 kind: cli-tool
-title: "git-cliff — a highly customizable changelog generator"
+title: "git-cliff - a highly customizable changelog generator"
 description: >
   git-cliff is a highly customizable changelog generator that follows
   Conventional Commits, producing changelogs from your git history with

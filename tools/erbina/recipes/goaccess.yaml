@@ -1,6 +1,6 @@
 id: goaccess
 kind: cli-tool
-title: "goaccess — a real-time web log analyzer and interactive viewer"
+title: "goaccess - a real-time web log analyzer and interactive viewer"
 description: >
   GoAccess is an open-source real-time web log analyzer and interactive
   viewer that runs in a terminal or produces an HTML report from your

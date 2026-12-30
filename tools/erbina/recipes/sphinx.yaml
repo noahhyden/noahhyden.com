@@ -1,6 +1,6 @@
 id: sphinx
 kind: cli-tool
-title: "sphinx — a documentation generator (`sphinx-build`)"
+title: "sphinx - a documentation generator (`sphinx-build`)"
 description: >
   Sphinx is a documentation generator that converts reStructuredText (and
   markdown) into HTML, PDF and more, widely used for Python and other

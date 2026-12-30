@@ -1,6 +1,6 @@
 id: gitu
 kind: cli-tool
-title: "gitu — a TUI git client inspired by Magit"
+title: "gitu - a TUI git client inspired by Magit"
 description: >
   gitu is a terminal UI git client inspired by Emacs Magit, offering fast
   keyboard-driven staging, committing, branching and history browsing.

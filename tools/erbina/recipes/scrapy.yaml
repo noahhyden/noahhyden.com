@@ -1,6 +1,6 @@
 id: scrapy
 kind: cli-tool
-title: "scrapy — a fast high-level web crawling and web scraping framework for Python"
+title: "scrapy - a fast high-level web crawling and web scraping framework for Python"
 description: >
   Scrapy is a fast, high-level web crawling and scraping framework for
   Python used to crawl websites and extract structured data from their

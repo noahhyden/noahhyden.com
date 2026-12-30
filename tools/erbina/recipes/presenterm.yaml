@@ -1,6 +1,6 @@
 id: presenterm
 kind: cli-tool
-title: "presenterm — markdown terminal slideshows"
+title: "presenterm - markdown terminal slideshows"
 description: >
   presenterm lets you create and present slideshows from markdown directly
   in the terminal, with code highlighting, images and speaker notes.

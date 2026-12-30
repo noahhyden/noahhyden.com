@@ -1,6 +1,6 @@
 id: xonsh
 kind: cli-tool
-title: "xonsh — a Python-powered shell"
+title: "xonsh - a Python-powered shell"
 description: >
   xonsh is a Python-powered, cross-platform shell language and command
   prompt that blends Python and shell syntax so you can use both fluidly.

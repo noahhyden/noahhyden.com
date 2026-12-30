@@ -1,6 +1,6 @@
 id: glab
 kind: cli-tool
-title: "glab — an open-source GitLab CLI tool"
+title: "glab - an open-source GitLab CLI tool"
 description: >
   glab is a GitLab CLI tool that brings GitLab merge requests, issues,
   pipelines and repositories to your terminal, next to your code.

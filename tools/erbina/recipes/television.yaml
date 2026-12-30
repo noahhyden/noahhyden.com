@@ -1,6 +1,6 @@
 id: television
 kind: cli-tool
-title: "television — a cross-platform, fast and extensible fuzzy finder"
+title: "television - a cross-platform, fast and extensible fuzzy finder"
 description: >
   television is a cross-platform, fast and extensible general-purpose
   fuzzy finder for the terminal, with channels for files, git, environment

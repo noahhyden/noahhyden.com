@@ -2,14 +2,14 @@
 # Regenerate with:  scripts/record_demo.sh   (sets up the work dir, renders this
 # tape, then crops the footer + collapses dead-air with ffmpeg). Run from repo root.
 #
-# erbina has no CLI — it is an MCP server you drive by asking Claude. So this
+# erbina has no CLI - it is an MCP server you drive by asking Claude. So this
 # records a REAL interactive Claude Code session: one prompt, and the agent
 # inspects the recipe (shows the plan) then bootstraps + verifies the tool for
 # real through erbina's MCP tools. We show the interactive TUI (the plan table,
 # the streamed tool calls + answer) because that IS the product surface.
 #
 # Chrome-trimming: the interactive TUI opens on a welcome box + a plan-promo
-# banner, and its footer shows account usage stats — all noise for a public
+# banner, and its footer shows account usage stats - all noise for a public
 # asset. So we launch, accept the folder-trust dialog, submit the prompt, and
 # only Show once those have scrolled off (~19s after submit; measured), landing
 # on the clean plan-table -> bootstrap -> verified payoff. record_demo.sh then
@@ -22,7 +22,7 @@
 # `--allowedTools` pre-approves erbina's two tools so the run is deterministic
 # (no permission prompts mid-record); the "consent surface" is inspect_recipe's
 # plan, which the prompt explicitly asks for. `2>/dev/null` drops warnings this
-# machine's global settings.json prints — noise unrelated to erbina.
+# machine's global settings.json prints - noise unrelated to erbina.
 
 Output docs/.demo-raw.gif
 
@@ -37,7 +37,7 @@ Set Framerate 24
 # --- hidden: launch the TUI, clear the first-run folder-trust dialog (a
 #     harmless no-op once the dir is already trusted), let the MCP server
 #     cold-start, submit the prompt, and wait for the welcome box + promo banner
-#     to scroll off as the plan renders — so the frame opens clean. ---
+#     to scroll off as the plan renders - so the frame opens clean. ---
 Hide
 Type "export PATH=$HOME/go/bin:$HOME/.local/bin:$PATH PS1='$ '" Enter
 Type "cd $HOME/.cache/erbina-demo" Enter

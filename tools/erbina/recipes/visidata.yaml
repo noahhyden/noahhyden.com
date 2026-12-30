@@ -1,6 +1,6 @@
 id: visidata
 kind: cli-tool
-title: "visidata — a terminal interface for exploring and arranging tabular data (`vd`)"
+title: "visidata - a terminal interface for exploring and arranging tabular data (`vd`)"
 description: >
   VisiData is an interactive terminal multitool for tabular data, opening
   CSV, JSON, SQLite, XLSX and more in a fast, keyboard-driven

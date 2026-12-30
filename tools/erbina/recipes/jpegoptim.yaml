@@ -1,6 +1,6 @@
 id: jpegoptim
 kind: cli-tool
-title: "jpegoptim — utility to optimize and compress JPEG files"
+title: "jpegoptim - utility to optimize and compress JPEG files"
 description: >
   jpegoptim is a utility to optimize and compress JPEG files losslessly
   (or with a target quality), reducing file size for the web.

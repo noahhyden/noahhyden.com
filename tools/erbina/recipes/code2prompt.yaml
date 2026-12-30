@@ -1,6 +1,6 @@
 id: code2prompt
 kind: cli-tool
-title: "code2prompt — a CLI tool to convert your codebase into a single LLM prompt"
+title: "code2prompt - a CLI tool to convert your codebase into a single LLM prompt"
 description: >
   code2prompt is a command-line tool that converts your codebase into a
   single well-structured LLM prompt with a source tree, respecting

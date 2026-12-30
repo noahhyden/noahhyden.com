@@ -1,6 +1,6 @@
 id: gawk
 kind: cli-tool
-title: "gawk — the GNU implementation of the AWK programming language"
+title: "gawk - the GNU implementation of the AWK programming language"
 description: >
   gawk is the GNU implementation of the AWK programming language for
   pattern scanning and processing, with many extensions over standard awk.

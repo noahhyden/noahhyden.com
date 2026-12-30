@@ -1,16 +1,16 @@
-# erbina recipe — eza, a cli-tool. A modern replacement for `ls`.
+# erbina recipe - eza, a cli-tool. A modern replacement for `ls`.
 id: eza
 kind: cli-tool
-title: "eza — a modern, maintained replacement for ls"
+title: "eza - a modern, maintained replacement for ls"
 description: >
   eza is a modern `ls` replacement with colours, Git status, tree view, and
   sensible defaults. Installs the `eza` binary. https://github.com/eza-community/eza
 
-# 1. DETECT — already installed? `eza --version` exits 0 when present.
+# 1. DETECT - already installed? `eza --version` exits 0 when present.
 detect:
   command: "eza --version"
 
-# 2. INSTALL — prefer brew; fall back to cargo (crate + binary are both `eza`).
+# 2. INSTALL - prefer brew; fall back to cargo (crate + binary are both `eza`).
 install:
   methods:
     - id: homebrew
@@ -20,7 +20,7 @@ install:
       when: "command -v cargo"
       run: "cargo install eza"
 
-# 3. VERIFY — prove it actually runs.
+# 3. VERIFY - prove it actually runs.
 verify:
   - command: "eza --version"
 
@@ -29,7 +29,7 @@ version:
   current: "eza --version"
   latest: { github: eza-community/eza }
 
-# 5. UPDATE — brew upgrade, else re-run cargo install (upgrades in place).
+# 5. UPDATE - brew upgrade, else re-run cargo install (upgrades in place).
 update:
   methods:
     - id: homebrew

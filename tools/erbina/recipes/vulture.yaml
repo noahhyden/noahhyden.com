@@ -1,6 +1,6 @@
 id: vulture
 kind: cli-tool
-title: "vulture — find dead code in Python programs"
+title: "vulture - find dead code in Python programs"
 description: >
   Vulture finds unused code in Python programs, reporting unused
   functions, classes, variables and imports, useful for cleaning up and

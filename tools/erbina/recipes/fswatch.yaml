@@ -1,6 +1,6 @@
 id: fswatch
 kind: cli-tool
-title: "fswatch — a cross-platform file change monitor with multiple backends"
+title: "fswatch - a cross-platform file change monitor with multiple backends"
 description: >
   fswatch is a cross-platform file-change monitor that receives
   notifications when the contents of a directory tree are modified, with

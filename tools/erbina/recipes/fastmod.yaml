@@ -1,6 +1,6 @@
 id: fastmod
 kind: cli-tool
-title: "fastmod — a fast partial replacement for the codemod tool"
+title: "fastmod - a fast partial replacement for the codemod tool"
 description: >
   fastmod is a fast, interactive partial replacement for the codemod tool
   that helps you make large-scale, regex-based edits across a codebase.

@@ -1,6 +1,6 @@
 id: viu
 kind: cli-tool
-title: "viu — a terminal image viewer with native support for iTerm and Kitty"
+title: "viu - a terminal image viewer with native support for iTerm and Kitty"
 description: >
   viu is a small command-line application to view images directly in the
   terminal, using native protocols on iTerm/Kitty and half-block rendering

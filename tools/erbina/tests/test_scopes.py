@@ -14,7 +14,7 @@ def _fake_claude_json(monkeypatch, data: dict) -> None:
     monkeypatch.setattr(server, "_claude_json", lambda: data)
 
 
-# _claude_json — must degrade to {} rather than raise on a missing/broken file
+# _claude_json - must degrade to {} rather than raise on a missing/broken file
 def test_claude_json_missing_file_returns_empty(tmp_path, monkeypatch):
     monkeypatch.setattr(server.Path, "home", staticmethod(lambda: tmp_path))
     assert server._claude_json() == {}  # no ~/.claude.json present
@@ -32,7 +32,7 @@ def test_claude_json_valid_is_parsed(tmp_path, monkeypatch):
     assert server._claude_json() == {"mcpServers": {"x": {}}}
 
 
-# _scope_map — name -> which scope(s) define it
+# _scope_map - name -> which scope(s) define it
 def test_scope_map_aggregates_all_three_scopes(tmp_path, monkeypatch):
     proj = str(Path(tmp_path).resolve())
     _fake_claude_json(monkeypatch, {
@@ -119,7 +119,7 @@ def test_project_mcp_names_tolerates_non_object_json(tmp_path):
     assert server._project_mcp_names(Path(tmp_path).resolve()) == []
 
 
-# audit_scopes — the read-only report
+# audit_scopes - the read-only report
 def test_audit_scopes_buckets_each_scope(tmp_path, monkeypatch):
     proj = str(Path(tmp_path).resolve())
     _fake_claude_json(monkeypatch, {
@@ -150,7 +150,7 @@ def test_audit_scopes_no_shadowing_is_a_clear_message(tmp_path, monkeypatch):
     proj = str(Path(tmp_path).resolve())
     _fake_claude_json(monkeypatch, {"mcpServers": {"only": {}}})
     out = call_tool("audit_scopes", {"project_dir": proj})
-    assert out["shadowed"] == "none — no server name is defined in more than one scope"
+    assert out["shadowed"] == "none - no server name is defined in more than one scope"
 
 
 def test_audit_scopes_flags_name_in_all_three_scopes(tmp_path, monkeypatch):
@@ -190,7 +190,7 @@ def test_audit_scopes_states_precedence_and_where(tmp_path, monkeypatch):
     assert proj in out["scopes"]["local"]["where"]
 
 
-# remove_mcp — scope resolution + guardrails (dry-run / error paths only)
+# remove_mcp - scope resolution + guardrails (dry-run / error paths only)
 def _fake_scope_map(monkeypatch, mapping: dict) -> None:
     monkeypatch.setattr(server, "_scope_map", lambda *a, **k: mapping)
 

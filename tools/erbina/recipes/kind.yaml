@@ -1,6 +1,6 @@
 id: kind
 kind: cli-tool
-title: "kind — Kubernetes IN Docker"
+title: "kind - Kubernetes IN Docker"
 description: >
   kind is a tool for running local Kubernetes clusters using Docker
   container nodes, primarily designed for testing Kubernetes itself and

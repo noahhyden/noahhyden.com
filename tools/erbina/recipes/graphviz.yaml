@@ -1,6 +1,6 @@
 id: graphviz
 kind: cli-tool
-title: "graphviz — graph visualization software (`dot`)"
+title: "graphviz - graph visualization software (`dot`)"
 description: >
   Graphviz is open-source graph visualization software; the dot command
   lays out and renders directed graphs described in the DOT language.

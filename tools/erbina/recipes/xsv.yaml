@@ -1,6 +1,6 @@
 id: xsv
 kind: cli-tool
-title: "xsv — a fast CSV command line toolkit"
+title: "xsv - a fast CSV command line toolkit"
 description: >
   xsv is a fast CSV command-line toolkit for indexing, slicing, analyzing,
   splitting and joining CSV files, built on Rust for speed on large

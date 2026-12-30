@@ -1,6 +1,6 @@
 id: concurrently
 kind: cli-tool
-title: "concurrently — run multiple commands concurrently"
+title: "concurrently - run multiple commands concurrently"
 description: >
   concurrently runs multiple commands concurrently with prefixed,
   color-coded output and unified kill behavior, handy for running a server

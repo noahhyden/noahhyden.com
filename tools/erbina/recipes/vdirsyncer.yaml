@@ -1,6 +1,6 @@
 id: vdirsyncer
 kind: cli-tool
-title: "vdirsyncer — synchronize calendars and addressbooks between servers and the local filesystem"
+title: "vdirsyncer - synchronize calendars and addressbooks between servers and the local filesystem"
 description: >
   vdirsyncer synchronizes calendars and address books between
   CalDAV/CardDAV servers and the local filesystem, complementing tools

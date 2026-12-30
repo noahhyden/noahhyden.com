@@ -1,6 +1,6 @@
 id: netlify
 kind: cli-tool
-title: "netlify-cli — the command-line interface for Netlify"
+title: "netlify-cli - the command-line interface for Netlify"
 description: >
   The Netlify CLI (netlify) lets you configure continuous deployment, run
   a local dev server, and deploy sites and functions to Netlify from the

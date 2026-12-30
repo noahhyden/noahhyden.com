@@ -1,6 +1,6 @@
 id: eksctl
 kind: cli-tool
-title: "eksctl — the official CLI for Amazon EKS"
+title: "eksctl - the official CLI for Amazon EKS"
 description: >
   eksctl is the official CLI for Amazon EKS, creating and managing
   Kubernetes clusters on AWS with a single command and sensible defaults.

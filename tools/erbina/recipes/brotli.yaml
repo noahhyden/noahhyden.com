@@ -1,6 +1,6 @@
 id: brotli
 kind: cli-tool
-title: "brotli — a generic-purpose lossless compression algorithm"
+title: "brotli - a generic-purpose lossless compression algorithm"
 description: >
   Brotli is a generic-purpose lossless compression algorithm that
   compresses data with a high ratio, widely used for compressing web

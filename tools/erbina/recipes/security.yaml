@@ -1,7 +1,7 @@
-# erbina recipe — security, a profile (meta-recipe).
+# erbina recipe - security, a profile (meta-recipe).
 id: security
 kind: profile
-title: "security — a curated set of security & supply-chain scanners"
+title: "security - a curated set of security & supply-chain scanners"
 description: >
   A bundle of scanners for finding vulnerabilities and secrets: trivy (images,
   filesystems, IaC), grype (vulnerability scanner), syft (SBOM generator),

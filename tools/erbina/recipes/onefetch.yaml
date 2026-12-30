@@ -1,6 +1,6 @@
 id: onefetch
 kind: cli-tool
-title: "onefetch — a git repository summary in your terminal"
+title: "onefetch - a git repository summary in your terminal"
 description: >
   onefetch is a command-line git information tool that displays project
   stats, contributors, and language breakdown alongside an ASCII logo for

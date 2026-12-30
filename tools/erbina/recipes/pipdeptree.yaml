@@ -1,6 +1,6 @@
 id: pipdeptree
 kind: cli-tool
-title: "pipdeptree — display a dependency tree of installed Python packages"
+title: "pipdeptree - display a dependency tree of installed Python packages"
 description: >
   pipdeptree displays the dependency tree of installed Python packages,
   helping you understand which package requires which and spot version

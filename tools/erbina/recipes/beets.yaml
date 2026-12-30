@@ -1,6 +1,6 @@
 id: beets
 kind: cli-tool
-title: "beets — the music geek's media organizer (`beet`)"
+title: "beets - the music geek's media organizer (`beet`)"
 description: >
   beets is a media library management system for obsessive music geeks
   that catalogs your collection, auto-tags files with MusicBrainz data and

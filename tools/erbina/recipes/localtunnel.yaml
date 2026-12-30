@@ -1,6 +1,6 @@
 id: localtunnel
 kind: cli-tool
-title: "localtunnel — expose your localhost to the world (`lt`)"
+title: "localtunnel - expose your localhost to the world (`lt`)"
 description: >
   localtunnel exposes your locally running web server to the world through
   a public URL, useful for demos, webhooks and testing on real devices.

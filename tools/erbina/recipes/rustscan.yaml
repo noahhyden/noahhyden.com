@@ -1,6 +1,6 @@
 id: rustscan
 kind: cli-tool
-title: "rustscan — the modern port scanner"
+title: "rustscan - the modern port scanner"
 description: >
   RustScan is a modern, extremely fast port scanner that finds open ports
   in seconds and can hand them to nmap for deeper service detection.

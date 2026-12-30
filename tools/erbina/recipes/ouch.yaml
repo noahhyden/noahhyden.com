@@ -1,6 +1,6 @@
 id: ouch
 kind: cli-tool
-title: "ouch — painless compression and decompression on the command line"
+title: "ouch - painless compression and decompression on the command line"
 description: >
   ouch (Obvious Unified Compression Helper) compresses and decompresses
   many archive formats through one simple interface, guessing the format

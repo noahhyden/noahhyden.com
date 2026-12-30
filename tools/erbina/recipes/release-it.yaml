@@ -1,6 +1,6 @@
 id: release-it
 kind: cli-tool
-title: "release-it — automate versioning and package publishing"
+title: "release-it - automate versioning and package publishing"
 description: >
   release-it automates versioning, changelog generation, git tagging and
   package publishing so you can cut releases with a single command.

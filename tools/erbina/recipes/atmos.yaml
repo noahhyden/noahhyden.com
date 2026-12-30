@@ -1,6 +1,6 @@
 id: atmos
 kind: cli-tool
-title: "atmos — universal tool for DevOps and cloud automation"
+title: "atmos - universal tool for DevOps and cloud automation"
 description: >
   Atmos is a workflow-orchestration tool for DevOps and cloud automation
   that layers configuration and stacks over Terraform, Helmfile and custom

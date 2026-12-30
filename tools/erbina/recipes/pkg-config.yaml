@@ -1,6 +1,6 @@
 id: pkg-config
 kind: cli-tool
-title: "pkg-config — a helper tool used when compiling applications and libraries"
+title: "pkg-config - a helper tool used when compiling applications and libraries"
 description: >
   pkg-config is a helper tool used when compiling applications and
   libraries, providing the correct compiler and linker flags for installed

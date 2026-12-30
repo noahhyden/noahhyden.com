@@ -1,6 +1,6 @@
 id: pipenv
 kind: cli-tool
-title: "pipenv — Python development workflow for humans"
+title: "pipenv - Python development workflow for humans"
 description: >
   Pipenv combines pip and virtualenv into a single tool, managing
   dependencies via a Pipfile and Pipfile.lock for reproducible Python

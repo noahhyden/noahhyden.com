@@ -1,6 +1,6 @@
 id: mtr
 kind: cli-tool
-title: "mtr — a network diagnostic tool combining ping and traceroute"
+title: "mtr - a network diagnostic tool combining ping and traceroute"
 description: >
   mtr combines the functionality of the traceroute and ping programs in a
   single network-diagnostic tool, continuously probing each hop on the

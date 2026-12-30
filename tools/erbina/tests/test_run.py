@@ -1,4 +1,4 @@
-"""`_run`, the subprocess wrapper every phase uses, must never raise (failures are data) and must bound time and output; commands are shell builtins (AGENTS.d/141)."""
+"""`_run`, the subprocess wrapper every phase uses, must never raise (failures are data) and must bound time and output; commands are shell builtins (AGENTS.d/a-test-recipe-runs-only-posix-shell-builtins)."""
 from __future__ import annotations
 
 import server

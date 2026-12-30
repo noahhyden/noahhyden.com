@@ -1,6 +1,6 @@
 id: sccache
 kind: cli-tool
-title: "sccache — shared compilation cache"
+title: "sccache - shared compilation cache"
 description: >
   sccache is a ccache-like compiler caching tool that supports C/C++, Rust
   and other compilers, with optional cloud storage backends.

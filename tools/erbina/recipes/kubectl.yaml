@@ -1,6 +1,6 @@
 id: kubectl
 kind: cli-tool
-title: "kubectl — the Kubernetes command-line tool"
+title: "kubectl - the Kubernetes command-line tool"
 description: >
   kubectl is the Kubernetes command-line tool for running commands against
   clusters: deploy applications, inspect and manage resources, and view

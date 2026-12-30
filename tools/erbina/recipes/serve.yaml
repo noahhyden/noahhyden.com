@@ -1,6 +1,6 @@
 id: serve
 kind: cli-tool
-title: "serve — static file serving and directory listing"
+title: "serve - static file serving and directory listing"
 description: >
   serve is a simple command-line tool for static file serving and
   directory listing, handy for previewing a build or a folder of files

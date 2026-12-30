@@ -1,6 +1,6 @@
 id: vector
 kind: cli-tool
-title: "vector — a high-performance observability data pipeline"
+title: "vector - a high-performance observability data pipeline"
 description: >
   Vector is a high-performance, end-to-end observability data pipeline
   that collects, transforms and routes logs, metrics and traces to many

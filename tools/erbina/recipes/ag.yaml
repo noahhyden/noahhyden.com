@@ -1,6 +1,6 @@
 id: ag
 kind: cli-tool
-title: "the_silver_searcher — a code-searching tool similar to ack, but faster (`ag`)"
+title: "the_silver_searcher - a code-searching tool similar to ack, but faster (`ag`)"
 description: >
   The Silver Searcher (ag) is a code-searching tool similar to ack but
   much faster, ignoring files matched by .gitignore and searching huge

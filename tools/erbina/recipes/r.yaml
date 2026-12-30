@@ -1,6 +1,6 @@
 id: r
 kind: cli-tool
-title: "r — a free software environment for statistical computing and graphics (`R`)"
+title: "r - a free software environment for statistical computing and graphics (`R`)"
 description: >
   R is a free software environment for statistical computing and graphics,
   providing a wide variety of statistical and graphical techniques from

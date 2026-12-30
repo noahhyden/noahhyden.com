@@ -1,6 +1,6 @@
 id: pre-commit
 kind: cli-tool
-title: "pre-commit — a framework for managing multi-language pre-commit hooks"
+title: "pre-commit - a framework for managing multi-language pre-commit hooks"
 description: >
   pre-commit is a framework for managing and maintaining multi-language
   pre-commit hooks, installing and running linters and formatters before

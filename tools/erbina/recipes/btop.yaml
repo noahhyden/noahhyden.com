@@ -1,6 +1,6 @@
 id: btop
 kind: cli-tool
-title: "btop — a monitor of resources"
+title: "btop - a monitor of resources"
 description: >
   btop is a resource monitor that shows usage and stats for processor,
   memory, disks, network and processes with a responsive, mouse-driven

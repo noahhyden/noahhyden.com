@@ -1,6 +1,6 @@
 id: zstd
 kind: cli-tool
-title: "zstd — Zstandard, a fast real-time compression algorithm"
+title: "zstd - Zstandard, a fast real-time compression algorithm"
 description: >
   Zstandard (zstd) is a fast lossless compression algorithm targeting
   real-time compression scenarios with a wide range of speed/ratio

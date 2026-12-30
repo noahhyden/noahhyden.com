@@ -1,6 +1,6 @@
 id: mongosh
 kind: cli-tool
-title: "mongosh — the MongoDB Shell, a modern command-line interface for MongoDB"
+title: "mongosh - the MongoDB Shell, a modern command-line interface for MongoDB"
 description: >
   mongosh is the modern MongoDB Shell, a fully featured JavaScript and
   Node.js command-line environment for interacting with MongoDB

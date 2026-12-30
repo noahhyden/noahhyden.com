@@ -1,6 +1,6 @@
 id: lsd
 kind: cli-tool
-title: "lsd — the next-gen ls command"
+title: "lsd - the next-gen ls command"
 description: >
   lsd is a rewrite of ls with lots of added features like colors, icons,
   tree-view and more formatting options for a friendlier directory

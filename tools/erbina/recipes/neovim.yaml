@@ -1,6 +1,6 @@
 id: neovim
 kind: cli-tool
-title: "neovim — hyperextensible Vim-based text editor (`nvim`)"
+title: "neovim - hyperextensible Vim-based text editor (`nvim`)"
 description: >
   Neovim is a hyperextensible Vim-based text editor with a built-in LSP
   client, Lua scripting and an async plugin architecture, focused on

@@ -1,6 +1,6 @@
 id: mdbook
 kind: cli-tool
-title: "mdbook — create book-like documentation from markdown files"
+title: "mdbook - create book-like documentation from markdown files"
 description: >
   mdBook is a command-line tool to create modern online books and
   documentation from markdown files, used by the Rust project for much of

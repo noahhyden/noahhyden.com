@@ -1,6 +1,6 @@
 id: sqlite-utils
 kind: cli-tool
-title: "sqlite-utils — CLI tool and Python library for manipulating SQLite databases"
+title: "sqlite-utils - CLI tool and Python library for manipulating SQLite databases"
 description: >
   sqlite-utils is a CLI tool and Python library for creating and
   manipulating SQLite databases, importing CSV/JSON and running queries

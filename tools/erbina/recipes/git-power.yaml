@@ -1,7 +1,7 @@
-# erbina recipe — git-power, a profile (meta-recipe).
+# erbina recipe - git-power, a profile (meta-recipe).
 id: git-power
 kind: profile
-title: "git-power — a curated set of git power-tools"
+title: "git-power - a curated set of git power-tools"
 description: >
   Level up the git command line: gh (GitHub CLI), lazygit (terminal UI), delta
   (syntax-highlighting diffs), difftastic (structural diffs), git-lfs (large

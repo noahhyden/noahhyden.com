@@ -1,6 +1,6 @@
 id: macchina
 kind: cli-tool
-title: "macchina — a fast, minimal and customizable system information tool"
+title: "macchina - a fast, minimal and customizable system information tool"
 description: >
   macchina is a fast, minimal and customizable system information fetch
   tool written in Rust, a lightweight alternative to neofetch for terminal

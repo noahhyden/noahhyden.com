@@ -1,6 +1,6 @@
 id: doctoc
 kind: cli-tool
-title: "doctoc — generates a table of contents for markdown files"
+title: "doctoc - generates a table of contents for markdown files"
 description: >
   doctoc generates a table of contents for markdown files, automatically
   inserting anchor links so long READMEs and docs stay navigable.

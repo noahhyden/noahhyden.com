@@ -1,6 +1,6 @@
 id: tailscale
 kind: cli-tool
-title: "tailscale — the easiest, most secure way to use WireGuard and 2FA"
+title: "tailscale - the easiest, most secure way to use WireGuard and 2FA"
 description: >
   Tailscale is a zero-config mesh VPN built on WireGuard that connects
   your devices and servers into a private network with SSO and access

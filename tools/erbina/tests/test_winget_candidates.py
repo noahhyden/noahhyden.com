@@ -78,7 +78,7 @@ def test_norm(raw, expected):
     assert wc.norm(raw) == expected
 
 
-# rows_missing_winget — truthy check, not just key presence
+# rows_missing_winget - truthy check, not just key presence
 def test_rows_missing_winget_treats_empty_string_as_missing():
     tools = [
         {"id": "a", "winget": "Pub.A"},   # present -> excluded
@@ -108,7 +108,7 @@ def test_queries_return_empty_for_unknown(index):
     assert wc.by_id(index, "nope") == []
 
 
-# resolve — the confidence tiers
+# resolve - the confidence tiers
 def test_gh_id_exact_is_high_and_beats_a_moniker_false_positive(index):
     # `pastel`'s moniker hit is the WRONG tool (Japplis.Pastel, a Windows color picker); the gh-derived exact id must win as sharkdp.pastel HIGH.
     p = wc.resolve({"id": "pastel", "bin": "pastel", "gh": "sharkdp/pastel"}, index)
@@ -176,7 +176,7 @@ def test_gh_id_exact_requires_full_owner_and_repo(index):
     assert p["confidence"] == "medium"
 
 
-# resolve_all — threshold filtering and ordering
+# resolve_all - threshold filtering and ordering
 def test_resolve_all_respects_min_confidence(index):
     tools = [
         {"id": "pastel", "bin": "pastel", "gh": "sharkdp/pastel"},  # high
@@ -209,7 +209,7 @@ def test_resolve_all_id_filter(index):
     assert [p["id"] for p in got] == ["task"]
 
 
-# apply_keys — staging into recipe_data.py source text (pure)
+# apply_keys - staging into recipe_data.py source text (pure)
 SRC = """TOOLS = [
     {"id": "fd", "bin": "fd", "brew": "fd", "gh": "sharkdp/fd"},
     {"id": "fdupes", "bin": "fdupes", "brew": "fdupes"},
@@ -256,7 +256,7 @@ def test_apply_leaves_the_rest_of_the_file_byte_identical():
     assert new.count("\n") == commented.count("\n")
 
 
-# open_msix — extract Public/index.db out of a msix (zip)
+# open_msix - extract Public/index.db out of a msix (zip)
 def _make_msix(tmp_path: Path) -> Path:
     conn = build_conn([("Zellij.Zellij", "Zellij", None)], {"zellij": ["Zellij.Zellij"]})
     dbfile = tmp_path / "src.db"
@@ -277,7 +277,7 @@ def test_open_msix_extracts_and_queries(tmp_path):
         assert wc.by_command(conn, "zellij")[0][0] == "Zellij.Zellij"
 
 
-# main — end-to-end against a fixture msix + fixture recipe_data.py
+# main - end-to-end against a fixture msix + fixture recipe_data.py
 def _fixture_recipe_data(tmp_path: Path) -> Path:
     p = tmp_path / "recipe_data.py"
     p.write_text(

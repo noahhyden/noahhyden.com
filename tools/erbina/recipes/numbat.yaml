@@ -1,6 +1,6 @@
 id: numbat
 kind: cli-tool
-title: "numbat — a statically typed programming language for scientific computations with units"
+title: "numbat - a statically typed programming language for scientific computations with units"
 description: >
   Numbat is a statically typed programming language and interactive
   calculator for scientific computations with first-class physical units

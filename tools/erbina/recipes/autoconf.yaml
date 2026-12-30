@@ -1,6 +1,6 @@
 id: autoconf
 kind: cli-tool
-title: "autoconf — a tool for producing configure scripts for building software"
+title: "autoconf - a tool for producing configure scripts for building software"
 description: >
   GNU Autoconf is a tool for producing shell scripts that automatically
   configure software source code packages to adapt to many kinds of

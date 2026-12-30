@@ -1,6 +1,6 @@
 id: chafa
 kind: cli-tool
-title: "chafa — image-to-text converter for terminal graphics"
+title: "chafa - image-to-text converter for terminal graphics"
 description: >
   Chafa is a command-line utility that converts image data, including
   animated GIFs, into ANSI/Unicode character output that can be displayed

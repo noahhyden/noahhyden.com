@@ -1,6 +1,6 @@
 id: icdiff
 kind: cli-tool
-title: "icdiff — improved colored diff, side-by-side"
+title: "icdiff - improved colored diff, side-by-side"
 description: >
   icdiff produces improved, colored, side-by-side diffs that make it easy
   to see what changed between two files, with a git integration.

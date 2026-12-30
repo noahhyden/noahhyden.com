@@ -1,6 +1,6 @@
 id: zsh
 kind: cli-tool
-title: "zsh — the Z shell, an extended Bourne shell with many improvements"
+title: "zsh - the Z shell, an extended Bourne shell with many improvements"
 description: >
   Zsh is an extended Bourne shell with many improvements, including
   powerful completion, globbing and theming, and a large ecosystem

@@ -1,6 +1,6 @@
 id: automake
 kind: cli-tool
-title: "automake — a tool for automatically generating Makefile.in files"
+title: "automake - a tool for automatically generating Makefile.in files"
 description: >
   GNU Automake is a tool for automatically generating Makefile.in files
   compliant with the GNU Coding Standards, working together with Autoconf.

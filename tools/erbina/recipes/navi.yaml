@@ -1,6 +1,6 @@
 id: navi
 kind: cli-tool
-title: "navi — an interactive cheatsheet tool for the CLI"
+title: "navi - an interactive cheatsheet tool for the CLI"
 description: >
   navi is an interactive cheatsheet tool for the command line that lets
   you browse, compose and run commands from cheatsheets instead of

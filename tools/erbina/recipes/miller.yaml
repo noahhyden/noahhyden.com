@@ -1,6 +1,6 @@
 id: miller
 kind: cli-tool
-title: "miller — like awk, sed, cut, join and sort for CSV, TSV and JSON (`mlr`)"
+title: "miller - like awk, sed, cut, join and sort for CSV, TSV and JSON (`mlr`)"
 description: >
   Miller (mlr) is like awk, sed, cut, join and sort but for name-indexed
   data such as CSV, TSV and JSON, making record-oriented data processing

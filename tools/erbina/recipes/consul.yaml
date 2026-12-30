@@ -1,6 +1,6 @@
 id: consul
 kind: cli-tool
-title: "consul — service networking across any cloud"
+title: "consul - service networking across any cloud"
 description: >
   HashiCorp Consul provides service discovery, health checking, a KV store
   and a service mesh for connecting and securing services across any

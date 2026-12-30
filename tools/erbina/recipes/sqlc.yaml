@@ -1,6 +1,6 @@
 id: sqlc
 kind: cli-tool
-title: "sqlc — generate type-safe code from SQL"
+title: "sqlc - generate type-safe code from SQL"
 description: >
   sqlc generates fully type-safe, idiomatic code (Go and others) from your
   SQL queries and schema, so you write SQL and get compile-time-checked

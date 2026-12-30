@@ -50,7 +50,7 @@ _BODIES: dict[str, dict[str, Any]] = {
 def recipe(kind: str, rid: str, **overrides: Any) -> dict[str, Any]:
     """A minimal VALID recipe of `kind`; override any top-level key (e.g. detect={"command": FALSE} forces the install path)."""
     body = copy.deepcopy(_BODIES[kind])
-    return {"id": rid, "kind": kind, "title": f"{rid} — prototype {kind}", **body, **overrides}
+    return {"id": rid, "kind": kind, "title": f"{rid} - prototype {kind}", **body, **overrides}
 
 
 def cli_recipe(rid: str = "proto", **overrides: Any) -> dict[str, Any]:

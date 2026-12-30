@@ -1,6 +1,6 @@
 id: mediainfo
 kind: cli-tool
-title: "mediainfo — display technical and tag data for video and audio files"
+title: "mediainfo - display technical and tag data for video and audio files"
 description: >
   MediaInfo displays technical information and tags for video and audio
   files, reporting codecs, bitrates, durations and stream details from the

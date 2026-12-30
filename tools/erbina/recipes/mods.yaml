@@ -1,6 +1,6 @@
 id: mods
 kind: cli-tool
-title: "mods — AI on the command line"
+title: "mods - AI on the command line"
 description: >
   mods is a tool for adding AI to your command-line pipelines: pipe output
   into it and get an LLM response formatted as markdown, with model and

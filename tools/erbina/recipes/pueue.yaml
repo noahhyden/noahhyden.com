@@ -1,6 +1,6 @@
 id: pueue
 kind: cli-tool
-title: "pueue — a command-line task management tool for sequential and parallel execution"
+title: "pueue - a command-line task management tool for sequential and parallel execution"
 description: >
   Pueue is a command-line task management tool that lets you queue shell
   commands, run them sequentially or in parallel, and manage a background

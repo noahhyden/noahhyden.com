@@ -1,6 +1,6 @@
 id: vhs
 kind: cli-tool
-title: "vhs — your CLI home video recorder"
+title: "vhs - your CLI home video recorder"
 description: >
   VHS lets you write a simple script to generate terminal GIFs and videos,
   ideal for reproducible demos and documentation of CLI tools.

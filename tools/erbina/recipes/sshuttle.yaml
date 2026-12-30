@@ -1,6 +1,6 @@
 id: sshuttle
 kind: cli-tool
-title: "sshuttle — a transparent proxy server that works as a poor man's VPN over ssh"
+title: "sshuttle - a transparent proxy server that works as a poor man's VPN over ssh"
 description: >
   sshuttle is a transparent proxy server that works as a poor man's VPN,
   forwarding traffic over an existing SSH connection with no admin on the

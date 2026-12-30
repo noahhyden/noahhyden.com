@@ -1,6 +1,6 @@
 id: serverless
 kind: cli-tool
-title: "serverless — build and deploy serverless applications across cloud providers"
+title: "serverless - build and deploy serverless applications across cloud providers"
 description: >
   The Serverless Framework helps you build and deploy serverless
   applications and functions across AWS and other providers with a simple

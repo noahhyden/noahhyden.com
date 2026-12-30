@@ -1,6 +1,6 @@
 id: yadm
 kind: cli-tool
-title: "yadm — yet another dotfiles manager"
+title: "yadm - yet another dotfiles manager"
 description: >
   yadm (Yet Another Dotfiles Manager) wraps a bare git repository to
   manage dotfiles, adding alternate files, encryption and bootstrap hooks

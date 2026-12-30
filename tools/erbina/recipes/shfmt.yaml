@@ -1,6 +1,6 @@
 id: shfmt
 kind: cli-tool
-title: "shfmt — a shell parser, formatter, and interpreter"
+title: "shfmt - a shell parser, formatter, and interpreter"
 description: >
   shfmt is a shell parser and formatter (part of mvdan/sh) that formats
   POSIX sh, bash, and mksh scripts consistently, with an interpreter too.

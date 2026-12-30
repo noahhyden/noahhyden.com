@@ -1,6 +1,6 @@
 id: micro
 kind: cli-tool
-title: "micro — a modern and intuitive terminal-based text editor"
+title: "micro - a modern and intuitive terminal-based text editor"
 description: >
   micro is a modern and intuitive terminal-based text editor that aims to
   be easy to use with mouse support, sensible keybindings and a plugin

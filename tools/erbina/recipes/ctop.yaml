@@ -1,6 +1,6 @@
 id: ctop
 kind: cli-tool
-title: "ctop — top-like interface for container metrics"
+title: "ctop - top-like interface for container metrics"
 description: >
   ctop provides a concise, condensed, top-like overview of real-time
   metrics for multiple containers, with an expanded per-container view.

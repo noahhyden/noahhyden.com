@@ -1,6 +1,6 @@
 id: ollama
 kind: cli-tool
-title: "ollama — get up and running with large language models locally"
+title: "ollama - get up and running with large language models locally"
 description: >
   Ollama lets you get up and running with large language models locally,
   pulling and running models like Llama and Mistral with a single command.

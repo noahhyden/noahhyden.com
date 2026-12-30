@@ -1,6 +1,6 @@
 id: http-server
 kind: cli-tool
-title: "http-server — a simple, zero-configuration command-line HTTP server"
+title: "http-server - a simple, zero-configuration command-line HTTP server"
 description: >
   http-server is a simple, zero-configuration command-line static HTTP
   server, useful for serving a folder of files or a front-end build during

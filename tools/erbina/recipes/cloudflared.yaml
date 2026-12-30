@@ -1,6 +1,6 @@
 id: cloudflared
 kind: cli-tool
-title: "cloudflared — Cloudflare Tunnel client"
+title: "cloudflared - Cloudflare Tunnel client"
 description: >
   cloudflared is the Cloudflare Tunnel client that creates secure
   outbound-only connections between your origins and Cloudflare's edge,

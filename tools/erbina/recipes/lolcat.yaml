@@ -1,6 +1,6 @@
 id: lolcat
 kind: cli-tool
-title: "lolcat — rainbows and unicorns in your terminal"
+title: "lolcat - rainbows and unicorns in your terminal"
 description: >
   lolcat concatenates like cat but adds rainbow coloring to the output, a
   fun way to brighten up terminal text and ASCII art.

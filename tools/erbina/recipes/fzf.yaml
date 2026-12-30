@@ -1,6 +1,6 @@
 id: fzf
 kind: cli-tool
-title: "fzf — a command-line fuzzy finder"
+title: "fzf - a command-line fuzzy finder"
 description: >
   fzf is a general-purpose command-line fuzzy finder for files, history,
   processes and any list, with live preview.

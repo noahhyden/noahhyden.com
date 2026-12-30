@@ -1,16 +1,16 @@
-# erbina recipe — tokei, a cli-tool. Count lines of code, fast.
+# erbina recipe - tokei, a cli-tool. Count lines of code, fast.
 id: tokei
 kind: cli-tool
-title: "tokei — count your code, quickly"
+title: "tokei - count your code, quickly"
 description: >
   tokei quickly counts lines of code by language (code, comments, blanks) across
   a project. Installs the `tokei` binary. https://github.com/XAMPPRocky/tokei
 
-# 1. DETECT — already installed? `tokei --version` exits 0 when present.
+# 1. DETECT - already installed? `tokei --version` exits 0 when present.
 detect:
   command: "tokei --version"
 
-# 2. INSTALL — prefer brew; fall back to cargo (crate + binary are both `tokei`).
+# 2. INSTALL - prefer brew; fall back to cargo (crate + binary are both `tokei`).
 install:
   methods:
     - id: homebrew
@@ -20,16 +20,16 @@ install:
       when: "command -v cargo"
       run: "cargo install tokei"
 
-# 3. VERIFY — prove it actually runs.
+# 3. VERIFY - prove it actually runs.
 verify:
   - command: "tokei --version"
 
-# 4. VERSION — `tokei --version` prints "tokei 12.1.2"; tags look like "v12.1.2".
+# 4. VERSION - `tokei --version` prints "tokei 12.1.2"; tags look like "v12.1.2".
 version:
   current: "tokei --version"
   latest: { github: XAMPPRocky/tokei }
 
-# 5. UPDATE — brew upgrade, else re-run cargo install (upgrades in place).
+# 5. UPDATE - brew upgrade, else re-run cargo install (upgrades in place).
 update:
   methods:
     - id: homebrew

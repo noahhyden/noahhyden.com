@@ -1,4 +1,4 @@
-"""`requires:` prerequisites bootstrap first, tested end-to-end through the real `bootstrap` (ordering, idempotency, transitive + diamond, cycles, short-circuit); see AGENTS.d/141."""
+"""`requires:` prerequisites bootstrap first, tested end-to-end through the real `bootstrap` (ordering, idempotency, transitive + diamond, cycles, short-circuit); see AGENTS.d/a-test-recipe-runs-only-posix-shell-builtins."""
 from __future__ import annotations
 
 import pytest

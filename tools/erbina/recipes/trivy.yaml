@@ -1,6 +1,6 @@
 id: trivy
 kind: cli-tool
-title: "trivy — a comprehensive and versatile security scanner"
+title: "trivy - a comprehensive and versatile security scanner"
 description: >
   Trivy is a comprehensive security scanner that finds vulnerabilities,
   misconfigurations, secrets and SBOM issues in containers, filesystems

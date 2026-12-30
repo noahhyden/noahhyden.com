@@ -1,6 +1,6 @@
 id: gradle
 kind: cli-tool
-title: "gradle — an open-source build automation tool focused on flexibility and performance"
+title: "gradle - an open-source build automation tool focused on flexibility and performance"
 description: >
   Gradle is an open-source build automation tool focused on flexibility
   and performance, widely used for JVM projects and Android with a

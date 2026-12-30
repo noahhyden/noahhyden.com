@@ -1,6 +1,6 @@
 id: taplo
 kind: cli-tool
-title: "taplo — a versatile, feature-rich TOML toolkit"
+title: "taplo - a versatile, feature-rich TOML toolkit"
 description: >
   Taplo is a versatile, feature-rich TOML toolkit providing a formatter,
   linter and language server for validating and prettifying TOML files.

@@ -1,6 +1,6 @@
 id: tmux
 kind: cli-tool
-title: "tmux — a terminal multiplexer"
+title: "tmux - a terminal multiplexer"
 description: >
   tmux lets you switch easily between several programs in one terminal,
   detach them (they keep running in the background) and reattach to a

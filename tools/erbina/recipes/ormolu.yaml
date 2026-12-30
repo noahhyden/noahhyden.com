@@ -1,6 +1,6 @@
 id: ormolu
 kind: cli-tool
-title: "ormolu — a formatter for Haskell source code"
+title: "ormolu - a formatter for Haskell source code"
 description: >
   Ormolu is a formatter for Haskell source code that enforces one
   consistent style, with the goal of minimizing diffs and eliminating

@@ -1,6 +1,6 @@
 id: miniserve
 kind: cli-tool
-title: "miniserve — a small, self-contained static file server"
+title: "miniserve - a small, self-contained static file server"
 description: >
   miniserve is a small, self-contained cross-platform CLI tool that lets
   you serve files and directories over HTTP with a single command.

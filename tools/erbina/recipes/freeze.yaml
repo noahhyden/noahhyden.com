@@ -1,6 +1,6 @@
 id: freeze
 kind: cli-tool
-title: "freeze — generate images of code and terminal output"
+title: "freeze - generate images of code and terminal output"
 description: >
   Freeze generates images of code and terminal output, producing crisp
   PNG/SVG screenshots from files or piped input for docs and social posts.

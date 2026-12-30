@@ -1,6 +1,6 @@
 id: topgrade
 kind: cli-tool
-title: "topgrade — upgrade everything with one command"
+title: "topgrade - upgrade everything with one command"
 description: >
   topgrade detects which package managers and tools you use and runs their
   upgrade commands in sequence, keeping your whole system up to date from

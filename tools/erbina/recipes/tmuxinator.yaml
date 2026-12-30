@@ -1,6 +1,6 @@
 id: tmuxinator
 kind: cli-tool
-title: "tmuxinator — create and manage complex tmux sessions easily"
+title: "tmuxinator - create and manage complex tmux sessions easily"
 description: >
   tmuxinator lets you create and manage complex tmux sessions easily using
   YAML project files, launching a full window/pane layout with one

@@ -1,6 +1,6 @@
 id: nodemon
 kind: cli-tool
-title: "nodemon — monitor for changes and automatically restart your node app"
+title: "nodemon - monitor for changes and automatically restart your node app"
 description: >
   nodemon is a tool that helps develop Node.js applications by
   automatically restarting the process when file changes in the directory

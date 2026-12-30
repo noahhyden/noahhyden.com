@@ -1,18 +1,18 @@
-# erbina recipe — proof of concept #1
+# erbina recipe - proof of concept #1
 id: ataegina
 kind: cli-tool # cli-tool | mcp-server
-title: "ataegina — collision-free dev environments per git worktree"
+title: "ataegina - collision-free dev environments per git worktree"
 description: >
   Zero-dependency bash CLI that gives every git worktree a stable index N and
   derives non-colliding ports (5173+N / 8000+N), a per-worktree database, and
-  tracked dev processes from it — so parallel agents/branches never stomp each
+  tracked dev processes from it - so parallel agents/branches never stomp each
   other. https://github.com/noahhyden/ataegina-cli
 
-# 1. DETECT — runs FIRST. exit 0 ⇒ already installed ⇒ skip install.
+# 1. DETECT - runs FIRST. exit 0 ⇒ already installed ⇒ skip install.
 detect:
   command: "ataegina --version"
 
-# 2. INSTALL — only if detect failed. First method whose `when:` guard exits 0 wins.
+# 2. INSTALL - only if detect failed. First method whose `when:` guard exits 0 wins.
 install:
   methods:
     - id: homebrew

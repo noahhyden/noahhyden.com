@@ -1,6 +1,6 @@
 id: prisma
 kind: cli-tool
-title: "prisma — next-generation Node.js and TypeScript ORM"
+title: "prisma - next-generation Node.js and TypeScript ORM"
 description: >
   Prisma is a next-generation ORM for Node.js and TypeScript that provides
   a type-safe query builder, migrations and a schema-first workflow.

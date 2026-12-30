@@ -1,6 +1,6 @@
 id: vault
 kind: cli-tool
-title: "vault — manage secrets and protect sensitive data"
+title: "vault - manage secrets and protect sensitive data"
 description: >
   HashiCorp Vault secures, stores and tightly controls access to tokens,
   passwords, certificates and encryption keys, with dynamic secrets and

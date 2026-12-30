@@ -1,6 +1,6 @@
 id: goreleaser
 kind: cli-tool
-title: "goreleaser — deliver Go binaries as fast and easily as possible"
+title: "goreleaser - deliver Go binaries as fast and easily as possible"
 description: >
   GoReleaser builds, archives, packages and publishes Go project releases
   (binaries, checksums, Homebrew taps, Docker images) from a single YAML

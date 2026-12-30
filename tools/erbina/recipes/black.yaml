@@ -1,6 +1,6 @@
 id: black
 kind: cli-tool
-title: "black — the uncompromising Python code formatter"
+title: "black - the uncompromising Python code formatter"
 description: >
   Black is the uncompromising Python code formatter: by using it you agree
   to cede control over the minutiae of formatting for fast, consistent

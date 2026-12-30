@@ -1,6 +1,6 @@
 id: nmap
 kind: cli-tool
-title: "nmap — the network mapper, a utility for network discovery and security auditing"
+title: "nmap - the network mapper, a utility for network discovery and security auditing"
 description: >
   Nmap (Network Mapper) is a utility for network discovery and security
   auditing, probing hosts and services and fingerprinting operating

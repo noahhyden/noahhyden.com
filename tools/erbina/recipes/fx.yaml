@@ -1,6 +1,6 @@
 id: fx
 kind: cli-tool
-title: "fx — terminal JSON viewer and processor"
+title: "fx - terminal JSON viewer and processor"
 description: >
   fx is a terminal JSON viewer and processor with an interactive mode for
   exploring documents and a streaming mode for transforming them.

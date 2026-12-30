@@ -1,6 +1,6 @@
 id: kalker
 kind: cli-tool
-title: "kalker — a scientific calculator that supports math-like syntax"
+title: "kalker - a scientific calculator that supports math-like syntax"
 description: >
   kalker is a scientific calculator with support for math-like syntax,
   user-defined variables and functions, complex numbers, and unit

@@ -1,6 +1,6 @@
 id: dua
 kind: cli-tool
-title: "dua-cli — a tool to conveniently learn about disk usage"
+title: "dua-cli - a tool to conveniently learn about disk usage"
 description: >
   dua (Disk Usage Analyzer) is a fast tool to learn about the disk usage
   of directories, with an interactive mode to explore and delete.

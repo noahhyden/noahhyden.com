@@ -1,6 +1,6 @@
 id: seqkit
 kind: cli-tool
-title: "seqkit — a cross-platform and ultrafast toolkit for FASTA/Q file manipulation"
+title: "seqkit - a cross-platform and ultrafast toolkit for FASTA/Q file manipulation"
 description: >
   SeqKit is a cross-platform, ultrafast and practical toolkit for
   manipulating FASTA/FASTQ sequence files, widely used in bioinformatics

@@ -1,6 +1,6 @@
 id: broot
 kind: cli-tool
-title: "broot — a new way to see and navigate directory trees"
+title: "broot - a new way to see and navigate directory trees"
 description: >
   broot lets you get an overview of a directory, even a big one, then
   navigate, search, and act on files with a compact interactive tree.

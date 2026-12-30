@@ -1,6 +1,6 @@
 id: glow
 kind: cli-tool
-title: "glow — render markdown on the CLI, with style"
+title: "glow - render markdown on the CLI, with style"
 description: >
   Glow is a terminal-based markdown reader that renders documents with
   style, with a TUI file browser and support for local and remote files.

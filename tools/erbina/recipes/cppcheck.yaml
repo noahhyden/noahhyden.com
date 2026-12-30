@@ -1,6 +1,6 @@
 id: cppcheck
 kind: cli-tool
-title: "cppcheck — a static analysis tool for C/C++ code"
+title: "cppcheck - a static analysis tool for C/C++ code"
 description: >
   Cppcheck is a static analysis tool for C/C++ code that detects bugs and
   focuses on undefined behavior and dangerous coding constructs with few

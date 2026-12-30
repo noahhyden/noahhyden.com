@@ -1,6 +1,6 @@
 id: proselint
 kind: cli-tool
-title: "proselint — a linter for prose"
+title: "proselint - a linter for prose"
 description: >
   proselint is a linter for prose that checks writing for common style and
   usage errors, helping you produce clearer, more professional text.

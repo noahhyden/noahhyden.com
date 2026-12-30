@@ -1,6 +1,6 @@
 id: colima
 kind: cli-tool
-title: "colima — container runtimes on macOS (and Linux) with minimal setup"
+title: "colima - container runtimes on macOS (and Linux) with minimal setup"
 description: >
   Colima provides container runtimes on macOS and Linux with minimal
   setup, a lightweight, open alternative for running Docker and Kubernetes

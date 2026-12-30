@@ -1,6 +1,6 @@
 id: cdk
 kind: cli-tool
-title: "aws-cdk — define cloud infrastructure using familiar programming languages (`cdk`)"
+title: "aws-cdk - define cloud infrastructure using familiar programming languages (`cdk`)"
 description: >
   The AWS Cloud Development Kit (CDK) lets you define cloud infrastructure
   using familiar programming languages and provision it through

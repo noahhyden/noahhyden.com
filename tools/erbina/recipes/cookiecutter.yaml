@@ -1,6 +1,6 @@
 id: cookiecutter
 kind: cli-tool
-title: "cookiecutter — a command-line utility that creates projects from templates"
+title: "cookiecutter - a command-line utility that creates projects from templates"
 description: >
   Cookiecutter creates projects from cookiecutters (project templates),
   letting you scaffold consistent Python and non-Python projects from a

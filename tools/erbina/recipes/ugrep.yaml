@@ -1,6 +1,6 @@
 id: ugrep
 kind: cli-tool
-title: "ugrep — ultra-fast grep with interactive query UI"
+title: "ugrep - ultra-fast grep with interactive query UI"
 description: >
   ugrep is an ultra-fast, grep-compatible search tool with an interactive
   query UI, fuzzy search, and the ability to search inside archives and

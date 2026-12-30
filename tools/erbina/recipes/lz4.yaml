@@ -1,6 +1,6 @@
 id: lz4
 kind: cli-tool
-title: "lz4 — extremely fast lossless compression algorithm"
+title: "lz4 - extremely fast lossless compression algorithm"
 description: >
   LZ4 is an extremely fast lossless compression algorithm providing
   compression speed over 500 MB/s per core, with very fast decoding.

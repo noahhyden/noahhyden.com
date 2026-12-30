@@ -1,6 +1,6 @@
 id: yarn
 kind: cli-tool
-title: "yarn — fast, reliable and secure dependency management for JavaScript"
+title: "yarn - fast, reliable and secure dependency management for JavaScript"
 description: >
   Yarn is a package manager for JavaScript that provides fast, reliable
   and secure dependency management, an alternative to npm with workspaces

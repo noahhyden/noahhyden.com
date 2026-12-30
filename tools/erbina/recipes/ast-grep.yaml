@@ -1,6 +1,6 @@
 id: ast-grep
 kind: cli-tool
-title: "ast-grep — a fast and polyglot tool for code structural search, lint and rewriting"
+title: "ast-grep - a fast and polyglot tool for code structural search, lint and rewriting"
 description: >
   ast-grep is a fast, polyglot tool for code structural search, linting
   and rewriting based on abstract syntax trees, matching code patterns not

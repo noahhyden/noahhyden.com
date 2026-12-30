@@ -1,17 +1,17 @@
-# erbina recipe — uv, a cli-tool. An extremely fast Python package/project manager.
+# erbina recipe - uv, a cli-tool. An extremely fast Python package/project manager.
 id: uv
 kind: cli-tool
-title: "uv — an extremely fast Python package and project manager"
+title: "uv - an extremely fast Python package and project manager"
 description: >
   uv is a fast Python package/project manager and script runner (a drop-in for
   pip/pip-tools/virtualenv and more), from Astral. Installs the `uv` binary.
   https://github.com/astral-sh/uv
 
-# 1. DETECT — already installed? `uv --version` exits 0 when present.
+# 1. DETECT - already installed? `uv --version` exits 0 when present.
 detect:
   command: "uv --version"
 
-# 2. INSTALL — prefer brew; else the official standalone installer (no sudo).
+# 2. INSTALL - prefer brew; else the official standalone installer (no sudo).
 install:
   methods:
     - id: homebrew
@@ -24,11 +24,11 @@ install:
       when: "command -v curl"
       run: "curl -LsSf https://astral.sh/uv/install.sh | sh"
 
-# 3. VERIFY — prove it actually runs.
+# 3. VERIFY - prove it actually runs.
 verify:
   - command: "uv --version"
 
-# 4. VERSION — `uv --version` prints "uv 0.5.11 (<hash> <date>)"; tags are "0.5.11".
+# 4. VERSION - `uv --version` prints "uv 0.5.11 (<hash> <date>)"; tags are "0.5.11".
 version:
   current: "uv --version"
   latest: { github: astral-sh/uv }

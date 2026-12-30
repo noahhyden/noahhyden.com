@@ -1,6 +1,6 @@
 id: tsx
 kind: cli-tool
-title: "tsx — TypeScript execute: run TypeScript & ESM in Node.js"
+title: "tsx - TypeScript execute: run TypeScript & ESM in Node.js"
 description: >
   tsx is a fast, zero-config TypeScript and ESM runner for Node.js built
   on esbuild, running .ts files directly and watching for changes.

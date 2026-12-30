@@ -1,6 +1,6 @@
 id: cocoapods
 kind: cli-tool
-title: "cocoapods — the dependency manager for Swift and Objective-C Cocoa projects (`pod`)"
+title: "cocoapods - the dependency manager for Swift and Objective-C Cocoa projects (`pod`)"
 description: >
   CocoaPods is the dependency manager for Swift and Objective-C Cocoa
   projects, integrating third-party libraries into Xcode workspaces via a

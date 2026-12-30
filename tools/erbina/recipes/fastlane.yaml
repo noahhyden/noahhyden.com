@@ -1,6 +1,6 @@
 id: fastlane
 kind: cli-tool
-title: "fastlane — the easiest way to automate building and releasing iOS and Android apps"
+title: "fastlane - the easiest way to automate building and releasing iOS and Android apps"
 description: >
   fastlane is the easiest way to automate building and releasing iOS and
   Android apps, handling screenshots, code signing and store deployment.

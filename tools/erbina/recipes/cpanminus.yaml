@@ -1,6 +1,6 @@
 id: cpanminus
 kind: cli-tool
-title: "cpanminus — get, unpack, build and install modules from CPAN (`cpanm`)"
+title: "cpanminus - get, unpack, build and install modules from CPAN (`cpanm`)"
 description: >
   cpanminus (cpanm) is a script to get, unpack, build and install modules
   from CPAN with zero configuration, a lightweight alternative to the CPAN

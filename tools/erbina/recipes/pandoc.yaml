@@ -1,6 +1,6 @@
 id: pandoc
 kind: cli-tool
-title: "pandoc — a universal document converter"
+title: "pandoc - a universal document converter"
 description: >
   Pandoc is a universal document converter that can transform files among
   Markdown, HTML, LaTeX, DOCX, PDF and dozens of other markup formats.

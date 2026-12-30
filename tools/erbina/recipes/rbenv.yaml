@@ -1,6 +1,6 @@
 id: rbenv
 kind: cli-tool
-title: "rbenv — manage your app's Ruby environment"
+title: "rbenv - manage your app's Ruby environment"
 description: >
   rbenv lets you pick a Ruby version per application and keeps it
   consistent, using a lightweight shim approach without overriding shell

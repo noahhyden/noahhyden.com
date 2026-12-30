@@ -1,6 +1,6 @@
 id: kmon
 kind: cli-tool
-title: "kmon — Linux kernel manager and activity monitor"
+title: "kmon - Linux kernel manager and activity monitor"
 description: >
   kmon is a terminal-based Linux kernel manager and activity monitor for
   viewing, loading and unloading kernel modules and watching kernel

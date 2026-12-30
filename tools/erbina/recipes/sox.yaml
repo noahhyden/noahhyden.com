@@ -1,6 +1,6 @@
 id: sox
 kind: cli-tool
-title: "sox — the Swiss Army knife of sound processing programs"
+title: "sox - the Swiss Army knife of sound processing programs"
 description: >
   SoX (Sound eXchange) is the Swiss Army knife of sound processing
   programs, converting audio formats and applying a wide range of effects

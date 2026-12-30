@@ -1,6 +1,6 @@
 id: flyctl
 kind: cli-tool
-title: "flyctl — the command-line interface for Fly.io"
+title: "flyctl - the command-line interface for Fly.io"
 description: >
   flyctl is the command-line interface for Fly.io, used to launch, deploy,
   scale and manage applications running on the Fly.io global application

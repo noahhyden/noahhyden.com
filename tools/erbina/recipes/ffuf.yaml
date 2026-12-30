@@ -1,6 +1,6 @@
 id: ffuf
 kind: cli-tool
-title: "ffuf — fast web fuzzer written in Go"
+title: "ffuf - fast web fuzzer written in Go"
 description: >
   ffuf (Fuzz Faster U Fool) is a fast web fuzzer for content discovery,
   parameter fuzzing and virtual-host discovery, widely used in web

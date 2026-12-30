@@ -1,6 +1,6 @@
 id: vifm
 kind: cli-tool
-title: "vifm — a file manager with curses interface, providing Vi[m]-like environment"
+title: "vifm - a file manager with curses interface, providing Vi[m]-like environment"
 description: >
   vifm is a curses-based file manager that brings a Vi/Vim-like keybinding
   environment to file management, with two-panel navigation and a command

@@ -1,6 +1,6 @@
 id: helix
 kind: cli-tool
-title: "helix — a post-modern modal text editor"
+title: "helix - a post-modern modal text editor"
 description: >
   Helix is a post-modern modal text editor built in Rust, with tree-sitter
   syntax awareness, multiple selections, and LSP support out of the box.

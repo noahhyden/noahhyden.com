@@ -1,6 +1,6 @@
 id: cmake
 kind: cli-tool
-title: "cmake — a cross-platform family of tools designed to build, test and package software"
+title: "cmake - a cross-platform family of tools designed to build, test and package software"
 description: >
   CMake is a cross-platform family of tools designed to build, test and
   package software, generating native build files from a

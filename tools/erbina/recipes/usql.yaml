@@ -1,6 +1,6 @@
 id: usql
 kind: cli-tool
-title: "usql — a universal command-line interface for SQL databases"
+title: "usql - a universal command-line interface for SQL databases"
 description: >
   usql is a universal command-line interface for SQL databases: one
   psql-like client that connects to PostgreSQL, MySQL, SQLite, SQL Server,

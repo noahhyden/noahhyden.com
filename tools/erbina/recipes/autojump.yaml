@@ -1,6 +1,6 @@
 id: autojump
 kind: cli-tool
-title: "autojump — a faster way to navigate your filesystem"
+title: "autojump - a faster way to navigate your filesystem"
 description: >
   autojump is a faster way to navigate your filesystem: it maintains a
   database of the directories you use and lets you jump to them by a

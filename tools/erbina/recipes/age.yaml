@@ -1,6 +1,6 @@
 id: age
 kind: cli-tool
-title: "age — a simple, modern and secure encryption tool"
+title: "age - a simple, modern and secure encryption tool"
 description: >
   age is a simple, modern and secure file encryption tool and format, with
   small explicit keys, no config options, and UNIX-style composability.

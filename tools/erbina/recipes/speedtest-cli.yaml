@@ -1,6 +1,6 @@
 id: speedtest-cli
 kind: cli-tool
-title: "speedtest-cli — command line interface for testing internet bandwidth using speedtest.net"
+title: "speedtest-cli - command line interface for testing internet bandwidth using speedtest.net"
 description: >
   speedtest-cli is a command-line interface for testing internet bandwidth
   using speedtest.net, reporting download, upload and latency numbers.

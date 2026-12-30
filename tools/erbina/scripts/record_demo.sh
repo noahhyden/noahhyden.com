@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate docs/demo.gif — the README demo of Claude driving erbina.
+# Regenerate docs/demo.gif - the README demo of Claude driving erbina.
 #
 # erbina has no CLI, so the demo is a REAL interactive Claude Code session (see
 # docs/demo.tape). VHS records the TUI; this script then post-processes with

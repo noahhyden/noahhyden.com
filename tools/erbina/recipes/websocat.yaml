@@ -1,6 +1,6 @@
 id: websocat
 kind: cli-tool
-title: "websocat — netcat, curl and socat for WebSockets"
+title: "websocat - netcat, curl and socat for WebSockets"
 description: >
   websocat is a command-line client and server for WebSockets, filling the
   same niche as netcat, curl and socat but for the ws/wss protocol.

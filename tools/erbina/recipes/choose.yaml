@@ -1,6 +1,6 @@
 id: choose
 kind: cli-tool
-title: "choose — a human-friendly and fast alternative to cut and (sometimes) awk"
+title: "choose - a human-friendly and fast alternative to cut and (sometimes) awk"
 description: >
   choose is a human-friendly and fast alternative to cut (and sometimes
   awk) for selecting fields from lines by index or range with intuitive

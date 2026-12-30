@@ -1,6 +1,6 @@
 id: k3d
 kind: cli-tool
-title: "k3d — little helper to run k3s in Docker"
+title: "k3d - little helper to run k3s in Docker"
 description: >
   k3d is a lightweight wrapper to run k3s (a minimal Kubernetes
   distribution) in Docker, making it trivial to create local multi-node

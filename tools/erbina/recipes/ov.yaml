@@ -1,6 +1,6 @@
 id: ov
 kind: cli-tool
-title: "ov — a feature-rich terminal pager"
+title: "ov - a feature-rich terminal pager"
 description: >
   ov is a feature-rich terminal pager that can follow files, wrap or
   truncate lines, jump by section, and view CSV/JSON with column

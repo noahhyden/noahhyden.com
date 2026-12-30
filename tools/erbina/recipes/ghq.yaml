@@ -1,6 +1,6 @@
 id: ghq
 kind: cli-tool
-title: "ghq — manage remote repository clones"
+title: "ghq - manage remote repository clones"
 description: >
   ghq provides a way to organize remote repository clones under a
   consistent directory tree, cloning by URL and integrating well with fzf

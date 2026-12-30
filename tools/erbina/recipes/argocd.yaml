@@ -1,6 +1,6 @@
 id: argocd
 kind: cli-tool
-title: "argocd — the CLI for Argo CD, declarative GitOps continuous delivery for Kubernetes"
+title: "argocd - the CLI for Argo CD, declarative GitOps continuous delivery for Kubernetes"
 description: >
   The argocd CLI drives Argo CD, a declarative GitOps continuous-delivery
   tool for Kubernetes, managing apps, syncs and cluster/repo

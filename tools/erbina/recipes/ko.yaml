@@ -1,6 +1,6 @@
 id: ko
 kind: cli-tool
-title: "ko — build and deploy Go applications on Kubernetes"
+title: "ko - build and deploy Go applications on Kubernetes"
 description: >
   ko is a simple, fast container image builder for Go applications that
   builds images without a Dockerfile or Docker daemon and can deploy them

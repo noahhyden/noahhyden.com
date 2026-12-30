@@ -1,6 +1,6 @@
 id: firebase-tools
 kind: cli-tool
-title: "firebase-tools — the Firebase command-line interface (`firebase`)"
+title: "firebase-tools - the Firebase command-line interface (`firebase`)"
 description: >
   firebase-tools provides the Firebase CLI to test, manage and deploy
   Firebase projects, including Hosting, Functions, Firestore and

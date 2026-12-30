@@ -15,7 +15,7 @@ def test_norm():
     assert cc.norm("") == ""
 
 
-# is_linux_gapped / rows_needing_curl — the gap + idempotency filters
+# is_linux_gapped / rows_needing_curl - the gap + idempotency filters
 def test_is_linux_gapped_true_for_brew_winget_only():
     assert cc.is_linux_gapped({"id": "deno", "brew": "deno", "winget": "DenoLand.Deno"}) is True
 
@@ -36,7 +36,7 @@ def test_rows_needing_curl_excludes_non_gapped_and_already_curl():
     assert [t["id"] for t in cc.rows_needing_curl(tools)] == ["deno", "empty"]
 
 
-# corroborate — the confidence tiers (security-relevant)
+# corroborate - the confidence tiers (security-relevant)
 def test_raw_githubusercontent_matching_owner_repo_is_high():
     url = "https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh"
     assert cc.corroborate(url, "aquasecurity/trivy") == "high"
@@ -79,7 +79,7 @@ def test_registrable_label():
     assert cc._registrable_label("not a url") == ""
 
 
-# resolve — allowlist lookup + shell passthrough
+# resolve - allowlist lookup + shell passthrough
 def test_resolve_unknown_id_is_none():
     assert cc.resolve({"id": "totally-unlisted", "brew": "x"}) is None
 
@@ -105,7 +105,7 @@ def test_shipped_allowlist_entries_are_wellformed():
         assert set(entry) <= {"url", "shell"}, f"{rid}: unexpected keys {set(entry)}"
 
 
-# resolve_all — threshold filtering, gap filter, ordering
+# resolve_all - threshold filtering, gap filter, ordering
 def test_resolve_all_respects_gap_and_min_confidence(monkeypatch):
     monkeypatch.setattr(cc, "KNOWN_INSTALLERS", {
         "hi":   {"url": "https://hi.dev/install.sh"},          # domain label hi == repo -> high
@@ -134,7 +134,7 @@ def test_resolve_all_id_filter(monkeypatch):
     assert [p["id"] for p in got] == ["b"]
 
 
-# apply_keys — staging into recipe_data.py source text (pure)
+# apply_keys - staging into recipe_data.py source text (pure)
 SRC = """TOOLS = [
     {"id": "deno", "bin": "deno", "brew": "deno", "gh": "denoland/deno"},
     {"id": "denox", "bin": "denox", "brew": "denox"},
@@ -173,7 +173,7 @@ def test_apply_leaves_the_rest_of_the_file_byte_identical():
     assert new.count("\n") == commented.count("\n")
 
 
-# main — end-to-end against a fixture recipe_data.py
+# main - end-to-end against a fixture recipe_data.py
 def _fixture_recipe_data(tmp_path):
     p = tmp_path / "recipe_data.py"
     p.write_text(

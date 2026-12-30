@@ -1,6 +1,6 @@
 id: ruff
 kind: cli-tool
-title: "ruff — an extremely fast Python linter and formatter"
+title: "ruff - an extremely fast Python linter and formatter"
 description: >
   Ruff is an extremely fast Python linter and code formatter written in
   Rust, replacing Flake8, isort, and many plugins with a single tool.

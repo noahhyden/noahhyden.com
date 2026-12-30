@@ -1,7 +1,7 @@
-# erbina recipe — kubernetes, a profile (meta-recipe).
+# erbina recipe - kubernetes, a profile (meta-recipe).
 id: kubernetes
 kind: profile
-title: "kubernetes — a curated Kubernetes command-line toolkit"
+title: "kubernetes - a curated Kubernetes command-line toolkit"
 description: >
   A bundle of the CLIs you reach for working with Kubernetes clusters: kubectl
   (the core CLI), helm (package manager), k9s (cluster TUI), kustomize

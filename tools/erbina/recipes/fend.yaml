@@ -1,6 +1,6 @@
 id: fend
 kind: cli-tool
-title: "fend — an arbitrary-precision unit-aware calculator"
+title: "fend - an arbitrary-precision unit-aware calculator"
 description: >
   fend is an arbitrary-precision unit-aware calculator that supports mixed
   units, currencies, number bases and functions from an interactive or

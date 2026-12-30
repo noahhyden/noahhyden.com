@@ -1,6 +1,6 @@
 id: litecli
 kind: cli-tool
-title: "litecli — a command-line client for SQLite with auto-completion and syntax highlighting"
+title: "litecli - a command-line client for SQLite with auto-completion and syntax highlighting"
 description: >
   litecli is a command-line client for SQLite databases with
   auto-completion and syntax highlighting, part of the dbcli family of

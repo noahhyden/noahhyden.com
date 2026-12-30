@@ -1,6 +1,6 @@
 id: markdownlint-cli2
 kind: cli-tool
-title: "markdownlint-cli2 — a fast, flexible, configuration-based command-line interface for linting markdown"
+title: "markdownlint-cli2 - a fast, flexible, configuration-based command-line interface for linting markdown"
 description: >
   markdownlint-cli2 is a fast, flexible, configuration-based command-line
   interface for linting markdown files with the markdownlint library,

@@ -1,6 +1,6 @@
 id: parallel
 kind: cli-tool
-title: "parallel — GNU parallel, a shell tool for executing jobs in parallel"
+title: "parallel - GNU parallel, a shell tool for executing jobs in parallel"
 description: >
   GNU parallel is a shell tool for executing jobs in parallel using one or
   more computers, running the same command with different arguments

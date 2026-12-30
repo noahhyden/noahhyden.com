@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["fastmcp>=2.0", "pyyaml>=6.0", "packaging>=23"]
 # ///
-"""Lint recipes/ (or the given files) against SCHEMA.md; exits non-zero on the first problem found. See AGENTS.d/080."""
+"""Lint recipes/ (or the given files) against SCHEMA.md; exits non-zero on the first problem found. See AGENTS.d/the-linter-is-stricter-than-the-loader."""
 from __future__ import annotations
 
 import sys

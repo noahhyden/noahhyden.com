@@ -1,6 +1,6 @@
 id: hatch
 kind: cli-tool
-title: "hatch — a modern, extensible Python project manager"
+title: "hatch - a modern, extensible Python project manager"
 description: >
   Hatch is a modern, extensible Python project manager from the PyPA that
   handles environments, building and publishing packages, and project

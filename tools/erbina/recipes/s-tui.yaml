@@ -1,6 +1,6 @@
 id: s-tui
 kind: cli-tool
-title: "s-tui — a terminal UI for monitoring your computer's CPU temperature, frequency, power and utilization"
+title: "s-tui - a terminal UI for monitoring your computer's CPU temperature, frequency, power and utilization"
 description: >
   s-tui (Stress Terminal UI) is a terminal UI for monitoring your CPU's
   temperature, frequency, power and utilization, with an optional

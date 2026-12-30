@@ -1,6 +1,6 @@
 id: sass
 kind: cli-tool
-title: "sass — the reference implementation of Sass, written in Dart"
+title: "sass - the reference implementation of Sass, written in Dart"
 description: >
   Dart Sass is the primary implementation of Sass, compiling .scss and
   .sass stylesheets to CSS quickly from the command line.

@@ -1,6 +1,6 @@
 id: cspell
 kind: cli-tool
-title: "cspell — a spell checker for code"
+title: "cspell - a spell checker for code"
 description: >
   cspell is a spell checker for code that is fast enough to run in CI,
   understanding common code styles like camelCase and many programming

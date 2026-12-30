@@ -1,6 +1,6 @@
 id: grype
 kind: cli-tool
-title: "grype — a vulnerability scanner for container images and filesystems"
+title: "grype - a vulnerability scanner for container images and filesystems"
 description: >
   Grype is a vulnerability scanner for container images and filesystems,
   integrating with syft-generated SBOMs to report known CVEs in your

@@ -1,6 +1,6 @@
 id: julia
 kind: cli-tool
-title: "julia — a high-level, high-performance dynamic language for technical computing"
+title: "julia - a high-level, high-performance dynamic language for technical computing"
 description: >
   Julia is a high-level, high-performance dynamic programming language for
   technical computing, combining the ease of Python with the speed of C.

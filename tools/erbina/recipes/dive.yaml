@@ -1,6 +1,6 @@
 id: dive
 kind: cli-tool
-title: "dive — a tool for exploring a docker image and layer contents"
+title: "dive - a tool for exploring a docker image and layer contents"
 description: >
   dive is a tool for exploring each layer in a docker image, discovering
   wasted space and shrinking the size of your Docker/OCI images.

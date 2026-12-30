@@ -1,6 +1,6 @@
 id: npm-check-updates
 kind: cli-tool
-title: "npm-check-updates — upgrade your package.json dependencies to the latest versions (`ncu`)"
+title: "npm-check-updates - upgrade your package.json dependencies to the latest versions (`ncu`)"
 description: >
   npm-check-updates upgrades your package.json dependencies to the latest
   versions, ignoring the specified ranges, so you can update everything in

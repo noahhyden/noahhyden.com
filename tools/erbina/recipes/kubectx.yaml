@@ -1,6 +1,6 @@
 id: kubectx
 kind: cli-tool
-title: "kubectx — faster switching between Kubernetes contexts"
+title: "kubectx - faster switching between Kubernetes contexts"
 description: >
   kubectx is a tool to switch between Kubernetes contexts (and, with
   kubens, namespaces) faster and more comfortably than kubectl config

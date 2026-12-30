@@ -1,6 +1,6 @@
 id: streamlink
 kind: cli-tool
-title: "streamlink — a CLI utility that pipes video streams into a video player"
+title: "streamlink - a CLI utility that pipes video streams into a video player"
 description: >
   Streamlink is a command-line utility that extracts video streams from
   various services and pipes them into a video player of your choice.

@@ -1,6 +1,6 @@
 id: doxygen
 kind: cli-tool
-title: "doxygen — the de facto standard tool for generating documentation from annotated C++ sources"
+title: "doxygen - the de facto standard tool for generating documentation from annotated C++ sources"
 description: >
   Doxygen is the de facto standard tool for generating documentation from
   annotated C++, C, and other language sources, producing HTML and PDF

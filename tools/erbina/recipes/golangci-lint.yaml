@@ -1,6 +1,6 @@
 id: golangci-lint
 kind: cli-tool
-title: "golangci-lint — fast linters runner for Go"
+title: "golangci-lint - fast linters runner for Go"
 description: >
   golangci-lint is a fast Go linters runner that bundles dozens of
   linters, runs them in parallel, caches results, and integrates cleanly

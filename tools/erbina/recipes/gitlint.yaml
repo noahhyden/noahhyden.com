@@ -1,6 +1,6 @@
 id: gitlint
 kind: cli-tool
-title: "gitlint — a git commit message linter written in Python"
+title: "gitlint - a git commit message linter written in Python"
 description: >
   gitlint is a git commit message linter written in Python that checks
   messages against configurable rules, commonly used in a commit-msg hook.

@@ -1,6 +1,6 @@
 id: mask
 kind: cli-tool
-title: "mask — a CLI task runner defined by a simple markdown file"
+title: "mask - a CLI task runner defined by a simple markdown file"
 description: >
   mask is a CLI task runner defined by a simple markdown file, letting you
   document and run project commands from a readable maskfile.md.

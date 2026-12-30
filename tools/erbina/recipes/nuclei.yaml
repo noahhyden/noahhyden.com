@@ -1,6 +1,6 @@
 id: nuclei
 kind: cli-tool
-title: "nuclei — fast and customizable vulnerability scanner based on simple YAML templates"
+title: "nuclei - fast and customizable vulnerability scanner based on simple YAML templates"
 description: >
   Nuclei is a fast, customizable vulnerability scanner that uses a large
   community-driven library of YAML templates to detect issues across hosts

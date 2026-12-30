@@ -1,6 +1,6 @@
 id: shellcheck
 kind: cli-tool
-title: "shellcheck — a static analysis tool for shell scripts"
+title: "shellcheck - a static analysis tool for shell scripts"
 description: >
   ShellCheck is a static analysis tool that gives warnings and suggestions
   for bash/sh shell scripts, catching common bugs and portability issues.

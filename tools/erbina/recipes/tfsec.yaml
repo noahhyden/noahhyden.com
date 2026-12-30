@@ -1,6 +1,6 @@
 id: tfsec
 kind: cli-tool
-title: "tfsec — security scanner for your Terraform code"
+title: "tfsec - security scanner for your Terraform code"
 description: >
   tfsec is a static analysis security scanner for Terraform code that
   spots potential misconfigurations and cloud-security issues, now part of

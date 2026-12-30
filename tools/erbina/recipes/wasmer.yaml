@@ -1,6 +1,6 @@
 id: wasmer
 kind: cli-tool
-title: "wasmer — the leading WebAssembly runtime supporting WASI and Emscripten"
+title: "wasmer - the leading WebAssembly runtime supporting WASI and Emscripten"
 description: >
   Wasmer is a fast and secure WebAssembly runtime that enables running
   WASM everywhere, supporting WASI and Emscripten and embedding into many

@@ -1,6 +1,6 @@
 id: kopia
 kind: cli-tool
-title: "kopia — a fast and secure open-source backup/restore tool"
+title: "kopia - a fast and secure open-source backup/restore tool"
 description: >
   Kopia is a fast and secure open-source backup/restore tool that creates
   encrypted, deduplicated, compressed snapshots to cloud or local

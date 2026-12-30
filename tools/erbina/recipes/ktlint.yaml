@@ -1,6 +1,6 @@
 id: ktlint
 kind: cli-tool
-title: "ktlint — an anti-bikeshedding Kotlin linter with built-in formatter"
+title: "ktlint - an anti-bikeshedding Kotlin linter with built-in formatter"
 description: >
   ktlint is an anti-bikeshedding Kotlin linter with a built-in formatter
   that enforces the official Kotlin coding conventions with no

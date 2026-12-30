@@ -1,6 +1,6 @@
 id: eslint
 kind: cli-tool
-title: "eslint — find and fix problems in your JavaScript code"
+title: "eslint - find and fix problems in your JavaScript code"
 description: >
   ESLint statically analyzes your JavaScript and TypeScript code to
   quickly find and fix problems, with a large ecosystem of configurable

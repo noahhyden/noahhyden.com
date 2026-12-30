@@ -1,6 +1,6 @@
 id: tuc
 kind: cli-tool
-title: "tuc — cut with a lot of features (a hopefully better cut)"
+title: "tuc - cut with a lot of features (a hopefully better cut)"
 description: >
   tuc is a feature-rich replacement for cut, supporting negative indexes,
   range compression, field joining and cutting on regex, JSON and more.

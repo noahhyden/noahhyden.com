@@ -1,6 +1,6 @@
 id: ack
 kind: cli-tool
-title: "ack — a grep-like search tool optimized for source code"
+title: "ack - a grep-like search tool optimized for source code"
 description: >
   ack is a grep-like search tool optimized for searching source code,
   skipping version-control directories and offering file-type-aware

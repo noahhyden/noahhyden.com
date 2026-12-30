@@ -1,6 +1,6 @@
 id: popeye
 kind: cli-tool
-title: "popeye — a Kubernetes cluster resource sanitizer"
+title: "popeye - a Kubernetes cluster resource sanitizer"
 description: >
   Popeye is a utility that scans live Kubernetes clusters and reports
   potential issues with deployed resources and configurations, sanitizing

@@ -1,6 +1,6 @@
 id: fq
 kind: cli-tool
-title: "fq — jq for binary formats"
+title: "fq - jq for binary formats"
 description: >
   fq is a tool, language and decoders for working with binary data; think
   jq, hexdump and Wireshark combined, letting you query many binary

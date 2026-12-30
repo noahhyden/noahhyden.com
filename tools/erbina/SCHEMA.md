@@ -10,9 +10,9 @@ written.
 > Validate a recipe against this contract with `uv run --script lint_recipes.py`
 > (the same schema checks run at recipe load time, so `bootstrap` refuses a
 > malformed recipe rather than silently skipping a phase). The linter additionally
-> enforces **curated-registry policy** on top of this schema — a non-empty
+> enforces **curated-registry policy** on top of this schema - a non-empty
 > `title`/`description`, a `when:` guard on every install method, and an honest
-> `verify` (it must run the tool, not just inspect the filesystem) — so a recipe
+> `verify` (it must run the tool, not just inspect the filesystem) - so a recipe
 > PR fails fast; that policy is linter-only, not enforced at load time.
 
 ```yaml
@@ -21,7 +21,7 @@ kind: cli-tool             # cli-tool | mcp-server | profile
 title: <human title>
 description: <one paragraph; what it is and why>
 
-# REQUIRES — optional. Other recipe ids to bootstrap FIRST (idempotently), before
+# REQUIRES - optional. Other recipe ids to bootstrap FIRST (idempotently), before
 # this recipe's own detect/install. Prerequisites are resolved depth-first; a
 # prereq shared by several recipes is bootstrapped once per `bootstrap` call, a
 # cyclic prereq is skipped, and a prerequisite that fails aborts this recipe
@@ -29,7 +29,7 @@ description: <one paragraph; what it is and why>
 # that ships in the registry (the conformance suite enforces both).
 requires: [<recipe id>, ...]
 
-# 1. DETECT — the idempotency gate. Runs FIRST, every time.
+# 1. DETECT - the idempotency gate. Runs FIRST, every time.
 #    If `command` exits 0, the tool is already present and the
 #    install phase is skipped entirely.
 detect:
@@ -37,7 +37,7 @@ detect:
   needs_project_dir: false # optional; run the check inside project_dir (e.g. a
                            # project-scope mcp-server resolves by cwd)
 
-# 2. INSTALL — runs only when detect failed.
+# 2. INSTALL - runs only when detect failed.
 #    Methods are tried in order; the FIRST whose `when:` guard exits 0 is used.
 #    A guard lets a recipe prefer brew on a machine that has it and fall back to
 #    curl otherwise, without ever running a package manager that isn't installed.
@@ -50,7 +50,7 @@ install:
       when: "<guard command>"   # optional; absent ⇒ always eligible
       run: "<install command>"
 
-# 3. CONFIGURE — tool-specific wiring (optional).
+# 3. CONFIGURE - tool-specific wiring (optional).
 #    For kind: mcp-server this is where you `claude mcp add` at the chosen scope.
 #    `needs_project_dir: true` runs the step in the supplied project_dir and is
 #    skipped (not failed) when none is given. `optional: true` means a nonzero
@@ -61,14 +61,14 @@ configure:
       needs_project_dir: false   # optional
       optional: false            # optional
 
-# 4. VERIFY — proof of success. Every command must exit 0
+# 4. VERIFY - proof of success. Every command must exit 0
 #    or the bootstrap is reported failed, unless marked optional.
 verify:
   - command: "<command>"
     optional: false
     needs_project_dir: false   # optional; run the check inside project_dir
 
-# VERSION — optional. Powers `check_updates`: `current` prints the installed
+# VERSION - optional. Powers `check_updates`: `current` prints the installed
 # version, `latest` prints the newest available (from a registry / releases API).
 # erbina extracts the version token from each command's output and compares them,
 # so extra text around the number is fine. Only present when a tool can be
@@ -82,7 +82,7 @@ version:
   latest: { github: "owner/repo" }
   needs_project_dir: false   # optional; run both commands inside project_dir
 
-# UPDATE — optional. What the `update` tool runs to upgrade an already-installed
+# UPDATE - optional. What the `update` tool runs to upgrade an already-installed
 # tool: the same guarded/ordered method shape as install (first passing `when:`
 # wins). If omitted, `update` refuses the tool (no safe way to update it).
 update:
@@ -95,7 +95,7 @@ update:
 # Informational for cli-tool recipes.
 scope: user
 
-# CATEGORY — required. Queriability metadata surfaced by `search_recipes` so an
+# CATEGORY - required. Queriability metadata surfaced by `search_recipes` so an
 # agent can find a tool by category instead of scanning every description. It
 # must be one of the fixed taxonomy buckets; erbina never infers it.
 category: search          # one of the taxonomy buckets (see below)
@@ -123,7 +123,7 @@ narrow the set; an empty query with no filters returns everything in id order.
 
 ## Profiles (`kind: profile`)
 
-A **profile** is a meta-recipe that installs nothing itself — it just declares a
+A **profile** is a meta-recipe that installs nothing itself - it just declares a
 `requires:` list of other recipes and lets `bootstrap` resolve the whole bundle in
 one prompt. A profile has **only** `id` / `kind: profile` / `title` /
 `description` / `category` / `requires` (and an optional informational `scope`); any per-tool
@@ -133,7 +133,7 @@ lifecycle key (`detect`, `install`, `configure`, `verify`, `version`, `update`,
 ```yaml
 id: modern-unix
 kind: profile
-title: "modern-unix — a curated set of modern CLI replacements"
+title: "modern-unix - a curated set of modern CLI replacements"
 description: >
   Fast, friendly replacements for the classic Unix tools.
 requires: [ripgrep, fd, bat, eza, dust, zoxide]
@@ -145,11 +145,11 @@ skipped); a failing member aborts the profile.
 ## Version checks (`check_updates`)
 
 A recipe with a `version:` block opts into `check_updates`, which reports whether
-an installed tool has a newer version available (read-only — it never installs).
+an installed tool has a newer version available (read-only - it never installs).
 For each such recipe erbina:
 
 1. confirms the tool is installed (runs `detect`); if not, reports "not installed"
-   and stops — nothing to update;
+   and stops - nothing to update;
 2. runs `version.current` and `version.latest` and extracts a version token from
    each (e.g. `ataegina 0.1.0` → `0.1.0`, `v1.2.3 (build 4)` → `1.2.3`);
 3. compares them with [`packaging`](https://packaging.pypa.io) semantics (numeric,
@@ -166,7 +166,7 @@ still yields a useful answer without ever over-claiming:
 - **`latest`** must parse cleanly. A dev/vcs-suffixed `latest` is not a release
   erbina will offer as an update, so it yields `update_available: null`.
 
-If either side has no version token at all — or `latest` won't parse —
+If either side has no version token at all - or `latest` won't parse -
 `update_available` is `null`, with a `reason`. erbina never claims an update it
 can't justify.
 
@@ -174,7 +174,7 @@ can't justify.
 
 `update(recipe_id, dry_run)` upgrades an already-installed tool. It runs the
 recipe's `update:` methods (first passing `when:` guard wins), then **re-runs `verify`** as the
-safety net — if verify fails after the upgrade, the update is reported failed and
+safety net - if verify fails after the upgrade, the update is reported failed and
 the tool flagged as possibly broken. `dry_run: true` shows the exact command
 first (consent surface, like `bootstrap`). It refuses a tool that isn't installed
 yet (run `bootstrap` first), and refuses a **pinned** tool unless `force: true`.
@@ -198,7 +198,7 @@ behave differently on purpose:
 
 | phase | behavior with no `project_dir` |
 |---|---|
-| `configure` | the step is **skipped** (not failed) — nothing is wired |
+| `configure` | the step is **skipped** (not failed) - nothing is wired |
 | `detect` / `verify` | the command runs in the **current directory** instead |
 
 So a project-scoped recipe run without a `project_dir` will typically detect/
@@ -215,7 +215,7 @@ Any command string (`detect`, `install.methods[].run`, `configure.steps[].run`,
 | `${scope}` | the resolved `local` \| `project` \| `user` scope passed to `bootstrap` |
 | `${project_dir}` | the supplied `project_dir` (or `.` if none) |
 
-`${scope}` is what makes a `kind: mcp-server` recipe scope-aware — its
+`${scope}` is what makes a `kind: mcp-server` recipe scope-aware - its
 `configure` step is typically `claude mcp add <name> --scope ${scope} -- <cmd>`,
 so the same recipe wires into `local` / `project` / `user` depending on the
 `scope` argument. See [`recipes/fetch.yaml`](recipes/fetch.yaml) for a worked
@@ -226,14 +226,14 @@ target repo's `.mcp.json`.
 
 ## Why these four phases
 
-- **detect first** — the single most important defense against re-install
+- **detect first** - the single most important defense against re-install
   damage from a non-deterministic agent. Mirrors `brew`'s no-op-if-installed.
-- **guarded, ordered install** — express "prefer brew, else curl" declaratively
+- **guarded, ordered install** - express "prefer brew, else curl" declaratively
   so the agent never runs a package manager the machine lacks.
-- **verify by running, not by presence** — success means the tool *runs*
+- **verify by running, not by presence** - success means the tool *runs*
   (`ataegina --version` exits 0), not that a file was written. This is the part
   every existing installer skips, and the reason they feel unreliable.
-- **re-runnable** — because detect gates install and verify is side-effect-free,
+- **re-runnable** - because detect gates install and verify is side-effect-free,
   the whole recipe is safe to run again; config writes should themselves be
   check-then-write.
 
@@ -245,7 +245,7 @@ target repo's `.mcp.json`.
 | `project` | `<repo>/.mcp.json` | yes (git) | middle |
 | `user` | `~/.claude.json` → top-level `mcpServers` | no (private, all projects) | lowest |
 
-Highest scope wins outright — fields are **not** merged. `audit_scopes` reports
+Highest scope wins outright - fields are **not** merged. `audit_scopes` reports
 all three at once and flags any server name defined in more than one (the classic
 "why is my config being shadowed" trap).
 

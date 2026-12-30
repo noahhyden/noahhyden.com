@@ -1,6 +1,6 @@
 id: doctl
 kind: cli-tool
-title: "doctl — the official command-line interface for the DigitalOcean API"
+title: "doctl - the official command-line interface for the DigitalOcean API"
 description: >
   doctl is the official CLI for the DigitalOcean API, managing droplets,
   Kubernetes, databases, networking and more from your terminal.

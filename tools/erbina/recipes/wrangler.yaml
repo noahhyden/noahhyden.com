@@ -1,6 +1,6 @@
 id: wrangler
 kind: cli-tool
-title: "wrangler — the command-line interface for building Cloudflare Workers"
+title: "wrangler - the command-line interface for building Cloudflare Workers"
 description: >
   Wrangler is the CLI for building, previewing and deploying Cloudflare
   Workers and related edge services like Pages, KV, R2 and D1.

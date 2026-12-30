@@ -1,6 +1,6 @@
 id: qsv
 kind: cli-tool
-title: "qsv — a blazing-fast CSV data-wrangling toolkit"
+title: "qsv - a blazing-fast CSV data-wrangling toolkit"
 description: >
   qsv is a high-performance CSV data-wrangling toolkit (a supercharged
   fork of xsv) with dozens of commands for cleaning, transforming,

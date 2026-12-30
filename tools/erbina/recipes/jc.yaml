@@ -1,6 +1,6 @@
 id: jc
 kind: cli-tool
-title: "jc — convert the output of many CLI tools and file types to JSON"
+title: "jc - convert the output of many CLI tools and file types to JSON"
 description: >
   jc converts the output of dozens of common command-line tools and file
   types to JSON, making legacy tool output easy to process in scripts and

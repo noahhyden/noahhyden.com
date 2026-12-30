@@ -1,6 +1,6 @@
 id: hlint
 kind: cli-tool
-title: "hlint — a tool for suggesting possible improvements to Haskell code"
+title: "hlint - a tool for suggesting possible improvements to Haskell code"
 description: >
   HLint reads Haskell programs and suggests changes that hopefully make
   them easier to read, also detecting some errors and redundant code.

@@ -76,7 +76,7 @@ def test_bootstrap_rejects_dotdot_server_traversal():
     # ../server would reach server.py if traversal worked; _load_recipe collapses it to `server.yaml`, which does not exist -> "no recipe".
     msg = _tool_error("bootstrap", "../server")
     assert "no recipe" in msg.lower()
-    # It must not have LOADED server.py — no server source leaks into the reply.
+    # It must not have LOADED server.py - no server source leaks into the reply.
     assert "FastMCP" not in msg
     assert "import" not in msg
 

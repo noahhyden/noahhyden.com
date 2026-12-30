@@ -1,6 +1,6 @@
 id: hwatch
 kind: cli-tool
-title: "hwatch — a modern alternative to the watch command that records execution results"
+title: "hwatch - a modern alternative to the watch command that records execution results"
 description: >
   hwatch is a modern alternative to the watch command that records command
   execution results over time and lets you view the diff of historical

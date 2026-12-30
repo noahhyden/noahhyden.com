@@ -1,6 +1,6 @@
 id: watchexec
 kind: cli-tool
-title: "watchexec — run commands when files change"
+title: "watchexec - run commands when files change"
 description: >
   watchexec watches a path and runs a command whenever files change, with
   sensible gitignore handling and process-restart semantics.

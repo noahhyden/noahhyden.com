@@ -1,6 +1,6 @@
 id: degit
 kind: cli-tool
-title: "degit — straightforward project scaffolding"
+title: "degit - straightforward project scaffolding"
 description: >
   degit makes copies of git repositories without the history, a fast way
   to scaffold a new project from a template repository or subdirectory.

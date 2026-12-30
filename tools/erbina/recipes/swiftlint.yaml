@@ -1,6 +1,6 @@
 id: swiftlint
 kind: cli-tool
-title: "swiftlint — a tool to enforce Swift style and conventions"
+title: "swiftlint - a tool to enforce Swift style and conventions"
 description: >
   SwiftLint is a tool to enforce Swift style and conventions, loosely
   based on the Swift API design guidelines, with many configurable and

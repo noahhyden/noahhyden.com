@@ -1,6 +1,6 @@
 id: step
 kind: cli-tool
-title: "step — a zero-trust swiss-army knife for working with certificates and CAs"
+title: "step - a zero-trust swiss-army knife for working with certificates and CAs"
 description: >
   step is a zero-trust command-line tool for building, operating and
   automating public key infrastructure: create certificates, run a CA, and

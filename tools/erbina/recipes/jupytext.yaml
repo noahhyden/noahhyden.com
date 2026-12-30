@@ -1,6 +1,6 @@
 id: jupytext
 kind: cli-tool
-title: "jupytext — Jupyter notebooks as markdown documents, Julia, Python or R scripts"
+title: "jupytext - Jupyter notebooks as markdown documents, Julia, Python or R scripts"
 description: >
   Jupytext lets you edit Jupyter notebooks as markdown or scripts and keep
   them in sync, making notebooks diff-friendly and

@@ -1,6 +1,6 @@
 id: fish
 kind: cli-tool
-title: "fish — the friendly interactive shell"
+title: "fish - the friendly interactive shell"
 description: >
   fish is a smart and user-friendly command-line shell with
   autosuggestions, syntax highlighting and sane defaults, working great

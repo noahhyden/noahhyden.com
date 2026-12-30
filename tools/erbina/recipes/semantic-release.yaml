@@ -1,6 +1,6 @@
 id: semantic-release
 kind: cli-tool
-title: "semantic-release — fully automated version management and package publishing"
+title: "semantic-release - fully automated version management and package publishing"
 description: >
   semantic-release fully automates version management and package
   publishing, determining the next version from commit messages and

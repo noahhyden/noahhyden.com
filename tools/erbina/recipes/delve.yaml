@@ -1,6 +1,6 @@
 id: delve
 kind: cli-tool
-title: "delve — a debugger for the Go programming language (`dlv`)"
+title: "delve - a debugger for the Go programming language (`dlv`)"
 description: >
   Delve (dlv) is a debugger for the Go programming language, providing a
   simple, full-featured debugging experience with breakpoints, stepping

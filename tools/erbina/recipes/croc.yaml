@@ -1,6 +1,6 @@
 id: croc
 kind: cli-tool
-title: "croc — securely send files and folders from one computer to another"
+title: "croc - securely send files and folders from one computer to another"
 description: >
   croc lets any two computers securely and easily transfer files and
   folders using end-to-end encryption and a short human-readable code

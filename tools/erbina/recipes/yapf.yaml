@@ -1,6 +1,6 @@
 id: yapf
 kind: cli-tool
-title: "yapf — a formatter for Python files from Google"
+title: "yapf - a formatter for Python files from Google"
 description: >
   YAPF is a Python formatter from Google that reformats code to the best
   formatting that conforms to a configurable style, based on

@@ -1,6 +1,6 @@
 id: xplr
 kind: cli-tool
-title: "xplr — a hackable, minimal, fast TUI file explorer"
+title: "xplr - a hackable, minimal, fast TUI file explorer"
 description: >
   xplr is a hackable, minimal and fast TUI file explorer that is highly
   customizable through Lua and integrates cleanly into shell workflows.

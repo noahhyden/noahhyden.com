@@ -1,6 +1,6 @@
 id: opentofu
 kind: cli-tool
-title: "opentofu — an open-source Terraform-compatible infrastructure as code tool"
+title: "opentofu - an open-source Terraform-compatible infrastructure as code tool"
 description: >
   OpenTofu is an open-source, community-driven fork of Terraform for
   building infrastructure as code, compatible with existing Terraform

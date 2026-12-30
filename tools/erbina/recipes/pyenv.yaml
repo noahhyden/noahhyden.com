@@ -1,6 +1,6 @@
 id: pyenv
 kind: cli-tool
-title: "pyenv — simple Python version management"
+title: "pyenv - simple Python version management"
 description: >
   pyenv lets you easily switch between multiple versions of Python per
   user, shell or project, building versions from source and shimming the

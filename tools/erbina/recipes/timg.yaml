@@ -1,6 +1,6 @@
 id: timg
 kind: cli-tool
-title: "timg — a terminal image and video viewer"
+title: "timg - a terminal image and video viewer"
 description: >
   timg is a terminal image and video viewer that displays media using
   high-resolution block characters or the Kitty/iTerm graphics protocols.

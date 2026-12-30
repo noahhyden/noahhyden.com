@@ -1,6 +1,6 @@
 id: calcurse
 kind: cli-tool
-title: "calcurse — a text-based calendar and scheduling application"
+title: "calcurse - a text-based calendar and scheduling application"
 description: >
   calcurse is a text-based calendar and scheduling application for the
   terminal, combining an interactive interface with a command-line mode

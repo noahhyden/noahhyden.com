@@ -1,6 +1,6 @@
 id: poetry
 kind: cli-tool
-title: "poetry — Python packaging and dependency management made easy"
+title: "poetry - Python packaging and dependency management made easy"
 description: >
   Poetry is a tool for dependency management and packaging in Python,
   resolving and locking dependencies and building/publishing packages from

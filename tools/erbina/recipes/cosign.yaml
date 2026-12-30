@@ -1,6 +1,6 @@
 id: cosign
 kind: cli-tool
-title: "cosign — container signing, verification and storage in an OCI registry"
+title: "cosign - container signing, verification and storage in an OCI registry"
 description: >
   cosign (part of Sigstore) handles container signing, verification and
   storage of signatures in an OCI registry, a key building block for

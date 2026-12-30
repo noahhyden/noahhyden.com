@@ -1,6 +1,6 @@
 id: luarocks
 kind: cli-tool
-title: "luarocks — the package manager for Lua modules"
+title: "luarocks - the package manager for Lua modules"
 description: >
   LuaRocks is the package manager for Lua modules, letting you create and
   install Lua modules as self-contained packages called rocks.

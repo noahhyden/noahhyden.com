@@ -1,6 +1,6 @@
 id: kondo
 kind: cli-tool
-title: "kondo — cleans dependencies and build artifacts from your projects"
+title: "kondo - cleans dependencies and build artifacts from your projects"
 description: >
   kondo helps you reclaim disk space by finding and cleaning dependency
   and build-artifact directories (node_modules, target, build) across your

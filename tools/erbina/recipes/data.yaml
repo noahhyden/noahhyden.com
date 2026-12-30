@@ -1,7 +1,7 @@
-# erbina recipe — data, a profile (meta-recipe).
+# erbina recipe - data, a profile (meta-recipe).
 id: data
 kind: profile
-title: "data — a curated set of command-line data-wrangling tools"
+title: "data - a curated set of command-line data-wrangling tools"
 description: >
   A bundle for slicing data on the command line: jq (JSON), yq (YAML/XML), dasel
   (multi-format query), duckdb (in-process analytical SQL), miller (CSV/TSV/JSON

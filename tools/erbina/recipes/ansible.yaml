@@ -1,6 +1,6 @@
 id: ansible
 kind: cli-tool
-title: "ansible — a radically simple IT automation platform"
+title: "ansible - a radically simple IT automation platform"
 description: >
   Ansible is a radically simple IT automation platform for configuration
   management, application deployment and orchestration, using agentless

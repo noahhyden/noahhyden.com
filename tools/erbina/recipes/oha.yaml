@@ -1,6 +1,6 @@
 id: oha
 kind: cli-tool
-title: "oha — HTTP load generator with a realtime TUI"
+title: "oha - HTTP load generator with a realtime TUI"
 description: >
   oha is an HTTP load generator inspired by rakyll/hey, with a real-time
   terminal UI showing latency histograms, throughput and status-code

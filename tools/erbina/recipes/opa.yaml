@@ -1,6 +1,6 @@
 id: opa
 kind: cli-tool
-title: "opa — Open Policy Agent, general-purpose policy engine"
+title: "opa - Open Policy Agent, general-purpose policy engine"
 description: >
   The Open Policy Agent (OPA) is a general-purpose policy engine that
   unifies policy enforcement across the stack using the declarative Rego

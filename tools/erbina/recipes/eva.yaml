@@ -1,6 +1,6 @@
 id: eva
 kind: cli-tool
-title: "eva — a simple calculator REPL, similar to bc"
+title: "eva - a simple calculator REPL, similar to bc"
 description: >
   eva is a simple calculator REPL similar to bc, supporting standard math
   functions, previous-answer references and a friendly one-line evaluation

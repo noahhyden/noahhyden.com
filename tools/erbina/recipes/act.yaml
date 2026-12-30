@@ -1,6 +1,6 @@
 id: act
 kind: cli-tool
-title: "act — run your GitHub Actions locally"
+title: "act - run your GitHub Actions locally"
 description: >
   act lets you run your GitHub Actions locally using Docker, giving fast
   feedback on workflow changes without pushing and waiting on CI.

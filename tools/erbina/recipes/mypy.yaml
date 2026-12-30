@@ -1,6 +1,6 @@
 id: mypy
 kind: cli-tool
-title: "mypy — optional static typing for Python"
+title: "mypy - optional static typing for Python"
 description: >
   mypy is an optional static type checker for Python that combines dynamic
   typing with type annotations to catch errors before you run your code.

@@ -1,6 +1,6 @@
 id: spectral
 kind: cli-tool
-title: "spectral — a flexible JSON/YAML linter for OpenAPI, AsyncAPI and more"
+title: "spectral - a flexible JSON/YAML linter for OpenAPI, AsyncAPI and more"
 description: >
   Spectral is a flexible JSON/YAML linter with out-of-the-box support for
   OpenAPI and AsyncAPI, letting you enforce API design standards in CI.

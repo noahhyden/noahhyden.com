@@ -1,6 +1,6 @@
 id: mprocs
 kind: cli-tool
-title: "mprocs — run multiple commands in parallel with a TUI"
+title: "mprocs - run multiple commands in parallel with a TUI"
 description: >
   mprocs runs multiple commands in parallel and shows each process in its
   own pane in a TUI, a friendlier way to run a dev server, watcher and

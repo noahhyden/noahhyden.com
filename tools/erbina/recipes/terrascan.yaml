@@ -1,6 +1,6 @@
 id: terrascan
 kind: cli-tool
-title: "terrascan — detect compliance and security violations across infrastructure as code"
+title: "terrascan - detect compliance and security violations across infrastructure as code"
 description: >
   Terrascan detects compliance and security violations across
   infrastructure-as-code to mitigate risk before provisioning cloud-native

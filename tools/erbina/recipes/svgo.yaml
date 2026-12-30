@@ -1,6 +1,6 @@
 id: svgo
 kind: cli-tool
-title: "svgo — Node.js tool for optimizing SVG files"
+title: "svgo - Node.js tool for optimizing SVG files"
 description: >
   SVGO (SVG Optimizer) is a Node.js-based tool for optimizing SVG vector
   graphics files, removing redundant metadata and shrinking file size.

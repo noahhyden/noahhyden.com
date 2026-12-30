@@ -160,7 +160,7 @@ def main() -> int:
             skipped.append((spec, "install-error"))
             continue
         if not bins:
-            print("  no runnable binary produced — skip (library or install failed)")
+            print("  no runnable binary produced - skip (library or install failed)")
             skipped.append((spec, "no-binary"))
             continue
         # a package can ship several binaries; prefer the one matching the package name.
@@ -168,20 +168,20 @@ def main() -> int:
         binary = next((b for b in bins if slug(b) == base), bins[0])
         flag = probe_flag(binary)
         if flag is None:
-            print(f"  binary '{binary}' has no version/help flag that exits 0 — skip")
+            print(f"  binary '{binary}' has no version/help flag that exits 0 - skip")
             skipped.append((spec, "no-verify"))
             continue
         rid = slug(binary)
         # dedup by BOTH id and binary: a tool can exist under a different id.
         if rid in have or binary in have_bins:
-            print(f"  '{binary}' already covered by an existing recipe — skip")
+            print(f"  '{binary}' already covered by an existing recipe - skip")
             skipped.append((spec, "dup"))
             continue
         cmd = f"{binary} {flag}"
         extra = enrich(args.manager, spec)  # real desc/url from the registry API
         desc = (extra.get("desc") or meta.get("desc") or f"{binary} command-line tool").strip()
         meta["url"] = meta.get("url") or extra.get("url", "")
-        row = {"id": rid, "bin": binary, "title": f"{binary} — {desc[:70]}",
+        row = {"id": rid, "bin": binary, "title": f"{binary} - {desc[:70]}",
                "short": desc[:60], "desc": desc, "url": meta.get("url", ""),
                args.manager: spec, "detect": cmd, "verify": cmd}
         rows.append(row)

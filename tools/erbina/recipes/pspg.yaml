@@ -1,6 +1,6 @@
 id: pspg
 kind: cli-tool
-title: "pspg — a unix pager optimized for psql and other tabular output"
+title: "pspg - a unix pager optimized for psql and other tabular output"
 description: >
   pspg is a unix pager optimized for psql and other tabular data output,
   adding frozen headers, cursor navigation, sorting and themes to table

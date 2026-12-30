@@ -1,6 +1,6 @@
 id: csvkit
 kind: cli-tool
-title: "csvkit — a suite of command-line tools for converting to and working with CSV (`csvlook`)"
+title: "csvkit - a suite of command-line tools for converting to and working with CSV (`csvlook`)"
 description: >
   csvkit is a suite of command-line tools for converting to and working
   with CSV, the ubiquitous tabular data format; csvlook, csvcut and

@@ -1,6 +1,6 @@
 id: volta
 kind: cli-tool
-title: "volta — the hassle-free JavaScript tool manager"
+title: "volta - the hassle-free JavaScript tool manager"
 description: >
   Volta is a hassle-free JavaScript tool manager that pins node, npm and
   yarn versions per project so every contributor uses exactly the same

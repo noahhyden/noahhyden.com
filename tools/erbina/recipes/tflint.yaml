@@ -1,6 +1,6 @@
 id: tflint
 kind: cli-tool
-title: "tflint — a pluggable Terraform linter"
+title: "tflint - a pluggable Terraform linter"
 description: >
   TFLint is a pluggable linter for Terraform that finds possible errors,
   warns about deprecated syntax, and enforces best-practice conventions.

@@ -1,6 +1,6 @@
 id: prettier
 kind: cli-tool
-title: "prettier — an opinionated code formatter"
+title: "prettier - an opinionated code formatter"
 description: >
   Prettier is an opinionated code formatter that supports many languages
   and integrates with most editors, enforcing a consistent style

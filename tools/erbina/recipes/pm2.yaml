@@ -1,6 +1,6 @@
 id: pm2
 kind: cli-tool
-title: "pm2 — a production process manager for Node.js applications with a built-in load balancer"
+title: "pm2 - a production process manager for Node.js applications with a built-in load balancer"
 description: >
   PM2 is a production process manager for Node.js applications with a
   built-in load balancer, keeping apps alive, reloading them, and managing

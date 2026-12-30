@@ -1,6 +1,6 @@
 id: bandwhich
 kind: cli-tool
-title: "bandwhich — terminal bandwidth utilization tool"
+title: "bandwhich - terminal bandwidth utilization tool"
 description: >
   bandwhich is a CLI utility for displaying current network utilization by
   process, connection and remote host in a live terminal view.

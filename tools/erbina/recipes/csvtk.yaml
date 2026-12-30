@@ -1,6 +1,6 @@
 id: csvtk
 kind: cli-tool
-title: "csvtk — a cross-platform, efficient and practical CSV/TSV toolkit"
+title: "csvtk - a cross-platform, efficient and practical CSV/TSV toolkit"
 description: >
   csvtk is a cross-platform, efficient and practical CSV/TSV toolkit with
   many subcommands for filtering, joining, statistics and reshaping

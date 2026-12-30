@@ -1,6 +1,6 @@
 id: pyinstaller
 kind: cli-tool
-title: "pyinstaller — bundles a Python application and all its dependencies into a single package"
+title: "pyinstaller - bundles a Python application and all its dependencies into a single package"
 description: >
   PyInstaller bundles a Python application and all its dependencies into a
   single package so users can run the app without installing a Python

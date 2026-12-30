@@ -1,6 +1,6 @@
 id: pv
 kind: cli-tool
-title: "pv — pipe viewer, monitor the progress of data through a pipe"
+title: "pv - pipe viewer, monitor the progress of data through a pipe"
 description: >
   pv (Pipe Viewer) lets you monitor the progress of data through a
   pipeline, showing throughput, elapsed time, an ETA and a progress bar.

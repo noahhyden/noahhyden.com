@@ -1,6 +1,6 @@
 id: speedtest
 kind: cli-tool
-title: "speedtest — command-line internet bandwidth tester (speedtest.net)"
+title: "speedtest - command-line internet bandwidth tester (speedtest.net)"
 description: >
   speedtest-cli measures your internet bandwidth (download, upload, ping)
   from the command line using speedtest.net's servers.

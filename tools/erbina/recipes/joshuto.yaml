@@ -1,6 +1,6 @@
 id: joshuto
 kind: cli-tool
-title: "joshuto — a ranger-like terminal file manager written in Rust"
+title: "joshuto - a ranger-like terminal file manager written in Rust"
 description: >
   joshuto is a ranger-like terminal file manager written in Rust, with
   fast multi-column navigation, bulk operations and configurable

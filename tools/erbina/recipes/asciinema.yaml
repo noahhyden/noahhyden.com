@@ -1,6 +1,6 @@
 id: asciinema
 kind: cli-tool
-title: "asciinema — record and share terminal sessions"
+title: "asciinema - record and share terminal sessions"
 description: >
   asciinema is a free tool for recording terminal sessions and sharing
   them as lightweight, text-based recordings instead of heavy video files.

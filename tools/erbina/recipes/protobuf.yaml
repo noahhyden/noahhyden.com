@@ -1,6 +1,6 @@
 id: protobuf
 kind: cli-tool
-title: "protobuf — Protocol Buffers, Google's data interchange format (`protoc`)"
+title: "protobuf - Protocol Buffers, Google's data interchange format (`protoc`)"
 description: >
   Protocol Buffers is Google's language-neutral, extensible mechanism for
   serializing structured data; protoc compiles .proto files into code.

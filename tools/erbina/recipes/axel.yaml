@@ -1,6 +1,6 @@
 id: axel
 kind: cli-tool
-title: "axel — a light command-line download accelerator"
+title: "axel - a light command-line download accelerator"
 description: >
   axel is a light command-line download accelerator that speeds up
   downloads by opening multiple connections and fetching different parts

@@ -1,6 +1,6 @@
 id: jaq
 kind: cli-tool
-title: "jaq — a jq clone focused on correctness, speed and simplicity"
+title: "jaq - a jq clone focused on correctness, speed and simplicity"
 description: >
   jaq is a clone of the jq JSON processor written in Rust, focused on
   correctness, speed and simplicity while staying largely compatible with

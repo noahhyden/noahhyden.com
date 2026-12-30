@@ -1,6 +1,6 @@
 id: git-filter-repo
 kind: cli-tool
-title: "git-filter-repo — quickly rewrite git repository history"
+title: "git-filter-repo - quickly rewrite git repository history"
 description: >
   git-filter-repo is a versatile tool for quickly and safely rewriting git
   repository history, the recommended replacement for git filter-branch

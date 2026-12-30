@@ -1,6 +1,6 @@
 id: htmlq
 kind: cli-tool
-title: "htmlq — like jq, but for HTML"
+title: "htmlq - like jq, but for HTML"
 description: >
   htmlq is like jq but for HTML: it uses CSS selectors to extract
   elements, attributes and text from HTML documents on the command line.

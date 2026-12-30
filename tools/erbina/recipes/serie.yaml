@@ -1,6 +1,6 @@
 id: serie
 kind: cli-tool
-title: "serie — a rich git commit graph in your terminal"
+title: "serie - a rich git commit graph in your terminal"
 description: >
   serie renders a rich, colorful git commit graph in your terminal,
   letting you browse history and commits interactively like a graphical

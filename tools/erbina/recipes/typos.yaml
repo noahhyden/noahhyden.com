@@ -1,6 +1,6 @@
 id: typos
 kind: cli-tool
-title: "typos — source code spell checker"
+title: "typos - source code spell checker"
 description: >
   typos is a source-code spell checker designed for low false positives so
   it is fast enough to run in CI and pre-commit across a whole repository.

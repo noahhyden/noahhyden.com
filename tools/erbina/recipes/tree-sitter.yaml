@@ -1,6 +1,6 @@
 id: tree-sitter
 kind: cli-tool
-title: "tree-sitter — an incremental parsing system for programming tools"
+title: "tree-sitter - an incremental parsing system for programming tools"
 description: >
   Tree-sitter is a parser generator tool and incremental parsing library
   that builds concrete syntax trees for source files and updates them

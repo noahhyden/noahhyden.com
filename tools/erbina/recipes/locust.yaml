@@ -1,6 +1,6 @@
 id: locust
 kind: cli-tool
-title: "locust — a modern load testing framework, define user behaviour with Python code"
+title: "locust - a modern load testing framework, define user behaviour with Python code"
 description: >
   Locust is an easy-to-use, scriptable and scalable load testing framework
   where you define user behavior with Python code and swarm your system

@@ -1,6 +1,6 @@
 id: aws-vault
 kind: cli-tool
-title: "aws-vault — a vault for securely storing and accessing AWS credentials"
+title: "aws-vault - a vault for securely storing and accessing AWS credentials"
 description: >
   aws-vault is a tool to securely store and access AWS credentials in a
   development environment, generating temporary credentials and keeping

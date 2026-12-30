@@ -1,16 +1,16 @@
-# erbina recipe — httpie, a cli-tool.
+# erbina recipe - httpie, a cli-tool.
 id: httpie
 kind: cli-tool
-title: "HTTPie — a human-friendly command-line HTTP client"
+title: "HTTPie - a human-friendly command-line HTTP client"
 description: >
   HTTPie is a modern, human-friendly HTTP client with intuitive syntax, JSON
   support, and colorized output. Installs the `http` binary. https://github.com/httpie/cli
 
-# 1. DETECT — already installed? `http --version` exits 0 when present.
+# 1. DETECT - already installed? `http --version` exits 0 when present.
 detect:
   command: "http --version"
 
-# 2. INSTALL — first guard to pass wins. Prefer brew; fall back to pipx.
+# 2. INSTALL - first guard to pass wins. Prefer brew; fall back to pipx.
 install:
   methods:
     - id: homebrew
@@ -20,16 +20,16 @@ install:
       when: "command -v pipx"
       run: "pipx install httpie"
 
-# 3. VERIFY — prove it actually runs.
+# 3. VERIFY - prove it actually runs.
 verify:
   - command: "http --version"
 
-# 4. VERSION — powers check_updates (installed `--version` vs the GitHub release tag).
+# 4. VERSION - powers check_updates (installed `--version` vs the GitHub release tag).
 version:
   current: "http --version"
   latest: { github: httpie/cli }
 
-# 5. UPDATE — how `update` upgrades it (brew, else re-run the pipx install).
+# 5. UPDATE - how `update` upgrades it (brew, else re-run the pipx install).
 update:
   methods:
     - id: homebrew

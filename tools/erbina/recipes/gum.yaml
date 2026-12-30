@@ -1,6 +1,6 @@
 id: gum
 kind: cli-tool
-title: "gum — a tool for glamorous shell scripts"
+title: "gum - a tool for glamorous shell scripts"
 description: >
   Gum provides highly configurable, ready-to-use interactive components
   (input, choose, filter, spin, confirm) for writing glamorous shell

@@ -1,6 +1,6 @@
 id: rubocop
 kind: cli-tool
-title: "rubocop — a Ruby static code analyzer and formatter, based on the community style guide"
+title: "rubocop - a Ruby static code analyzer and formatter, based on the community style guide"
 description: >
   RuboCop is a Ruby static code analyzer (linter) and formatter based on
   the community Ruby style guide, catching offenses and auto-correcting

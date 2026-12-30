@@ -1,6 +1,6 @@
 id: git-absorb
 kind: cli-tool
-title: "git-absorb — automatically absorb staged changes into your recent commits"
+title: "git-absorb - automatically absorb staged changes into your recent commits"
 description: >
   git-absorb automatically figures out which of your recent commits a
   staged change belongs to and creates the fixup commits for you,

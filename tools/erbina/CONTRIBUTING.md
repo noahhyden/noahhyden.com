@@ -2,7 +2,7 @@
 
 Thanks for taking a look. erbina is deliberately small: a single Python file
 (`server.py`) that is an MCP server, plus a folder of declarative recipes. It
-declares its own dependencies inline (PEP 723) and runs under [`uv`](https://docs.astral.sh/uv/) —
+declares its own dependencies inline (PEP 723) and runs under [`uv`](https://docs.astral.sh/uv/) -
 there is no venv to manage and no build step. Keep it that way.
 
 The most useful contribution is almost always **a new recipe**, not a change to
@@ -13,9 +13,9 @@ the server. Adding a recipe is just dropping one YAML file in `recipes/`.
 - **The server stays a single file with inline deps.** `server.py` carries its
   dependencies in its PEP 723 header (`# /// script ... # ///`) and is launched
   with `uv run --script`. Don't introduce a `pyproject.toml`, a lockfile, or a
-  packaging step — the whole point is that `claude mcp add erbina -- uv run …`
+  packaging step - the whole point is that `claude mcp add erbina -- uv run …`
   is the entire install.
-- **Consent before execution is the safety model — don't erode it.** erbina runs
+- **Consent before execution is the safety model - don't erode it.** erbina runs
   as a sibling process with real privileges, *not* inside Claude Code's Bash
   sandbox. Every code path that executes something must be reachable only after
   `bootstrap(dry_run=true)` could show it. Never add a tool
@@ -25,12 +25,12 @@ the server. Adding a recipe is just dropping one YAML file in `recipes/`.
   must not require server changes to work. If a recipe needs a new field, that
   field goes in [SCHEMA.md](SCHEMA.md) and is handled generically in the server,
   never special-cased per recipe.
-- **Keep `detect` cheap and `verify` honest.** `detect` is the idempotency gate —
+- **Keep `detect` cheap and `verify` honest.** `detect` is the idempotency gate -
   it must be fast and side-effect-free. `verify` must prove the tool *runs*
   (exit 0 from actually invoking it), not merely that a config line was written.
   That honesty is erbina's entire differentiation; don't weaken it.
 - **Claude Code only.** erbina targets Claude Code's `local` / `project` / `user`
-  scope model and its `claude mcp` CLI. Don't add other-client abstractions —
+  scope model and its `claude mcp` CLI. Don't add other-client abstractions -
   the narrow scope is intentional.
 
 ## Adding a recipe
@@ -44,7 +44,7 @@ the server. Adding a recipe is just dropping one YAML file in `recipes/`.
    detect/configure/verify steps if it targets `project` scope, so the entry
    lands in (and is read back from) the right `.mcp.json`.
 4. **Lint it before opening a PR:** `uv run --script lint_recipes.py`. This
-   validates every recipe against [SCHEMA.md](SCHEMA.md) — `id` matches the
+   validates every recipe against [SCHEMA.md](SCHEMA.md) - `id` matches the
    filename, `kind` is valid, `detect.command` / `install.methods` / `verify`
    are present and well-formed, an `mcp-server` recipe's configure step wires
    `${scope}`, and there are no typo'd `${...}` placeholders. It exits non-zero
@@ -56,7 +56,7 @@ the server. Adding a recipe is just dropping one YAML file in `recipes/`.
    (so a method only fires where its package manager exists), and an honest
    `verify` (it must RUN the tool, not just inspect the filesystem with
    `test`/`ls`/`cat`/…). Policy is
-   linter-only — the schema stays lenient for programmatic/test recipes — so if
+   linter-only - the schema stays lenient for programmatic/test recipes - so if
    you're contributing to `recipes/`, get a clean `lint_recipes.py` run first.
 5. Test it end-to-end (below) before opening a PR. Include the
    `bootstrap(dry_run=true)` plan and a real run in the PR description.
@@ -73,7 +73,7 @@ the server. Adding a recipe is just dropping one YAML file in `recipes/`.
 ## Testing
 
 There is a pytest suite in [`tests/`](tests/) that drives the server through an
-in-memory FastMCP client — no Claude Code, servers, or network required
+in-memory FastMCP client - no Claude Code, servers, or network required
 (subprocess and config reads are monkeypatched, and live `bootstrap`/`update`
 runs use shell builtins, so they're deterministic and side-effect-free). Run it
 (and the recipe linter) before opening a PR; CI runs the same on Linux + macOS:
@@ -91,7 +91,7 @@ formula or a dead install URL. The
 [`real-bootstrap`](.github/workflows/real-bootstrap.yml) workflow closes that gap:
 it bootstraps a curated subset of recipes *for real* (`scripts/smoke_bootstrap.py`)
 on runners that actually have brew / go / cargo / pipx. It runs weekly and on
-manual dispatch (never on a PR — real installs are slow and occasionally flaky),
+manual dispatch (never on a PR - real installs are slow and occasionally flaky),
 and fails loudly when a recipe rots. To smoke a recipe yourself on a machine with
 the right manager:
 
@@ -100,7 +100,7 @@ scripts/smoke_bootstrap.py <id> [<id> ...]        # bootstrap for real
 scripts/smoke_bootstrap.py --uninstall <id>       # then reverse it (clean machine)
 ```
 
-No test harness is installed — `uv --with` materializes the deps per run. To drive
+No test harness is installed - `uv --with` materializes the deps per run. To drive
 erbina by hand the way an agent does, reuse `call_tool` in
 [`tests/helpers.py`](tests/helpers.py) (in-memory client); for the real-install path
 use `scripts/smoke_bootstrap.py` above.
@@ -111,20 +111,20 @@ on any machine. For a real `bootstrap`, use a throwaway recipe target and a
 don't pollute your user-scope config. Always `claude mcp remove` anything a test
 wired in.
 
-> Scratch files matching `scratch_*.py` are git-ignored — use that prefix for
+> Scratch files matching `scratch_*.py` are git-ignored - use that prefix for
 > throwaway test scripts.
 
 ## Comments
 
 Explanation in code is capped at **one line**. A module, class or function gets a
-one-line docstring or none, and a run of standalone `#` comments is one line —
+one-line docstring or none, and a run of standalone `#` comments is one line -
 `check_one_line_comments.py` enforces this across `.py` and `.yaml`, and the repo
-sits at zero — there is no baseline to park a new one in. A run that genuinely
+sits at zero - there is no baseline to park a new one in. A run that genuinely
 needs a tooling pragma (`noqa`, a PEP 723 `/// script` header) is exempt, as is an
 `@mcp.tool` docstring, which is the description the model reads at call time.
 
 Anything longer belongs in a rule under [`.github/AGENTS.d/`](.github/AGENTS.d/):
 one `## heading` plus **one body line of at most 255 characters**, enforced by
-`check_agents_rule_length.py`. A rule states the trap and its consequence — the
+`check_agents_rule_length.py`. A rule states the trap and its consequence - the
 measurements and the rationale essay go in a doc or the PR description, not into
 an agent's always-loaded context.

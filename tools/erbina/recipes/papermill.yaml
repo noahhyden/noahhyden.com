@@ -1,6 +1,6 @@
 id: papermill
 kind: cli-tool
-title: "papermill — parameterize, execute and analyze Jupyter notebooks"
+title: "papermill - parameterize, execute and analyze Jupyter notebooks"
 description: >
   papermill is a tool for parameterizing, executing and analyzing Jupyter
   notebooks, enabling notebooks to be run as reusable, parameterized

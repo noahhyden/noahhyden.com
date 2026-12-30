@@ -1,6 +1,6 @@
 id: hugo
 kind: cli-tool
-title: "hugo — the world's fastest framework for building websites"
+title: "hugo - the world's fastest framework for building websites"
 description: >
   Hugo is a fast and flexible static site generator written in Go,
   building sites from markdown content and templates in a fraction of a

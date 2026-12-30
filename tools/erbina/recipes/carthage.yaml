@@ -1,6 +1,6 @@
 id: carthage
 kind: cli-tool
-title: "carthage — a simple, decentralized dependency manager for Cocoa"
+title: "carthage - a simple, decentralized dependency manager for Cocoa"
 description: >
   Carthage is a simple, decentralized dependency manager for Cocoa that
   builds your dependencies and provides you with binary frameworks without

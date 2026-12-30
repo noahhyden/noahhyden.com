@@ -1,6 +1,6 @@
 id: magic-wormhole
 kind: cli-tool
-title: "magic-wormhole — get things from one computer to another, safely"
+title: "magic-wormhole - get things from one computer to another, safely"
 description: >
   magic-wormhole lets you securely transfer files and directories (and
   short text) from one computer to another using a one-time,

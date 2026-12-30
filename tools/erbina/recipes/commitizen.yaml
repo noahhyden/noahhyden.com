@@ -1,6 +1,6 @@
 id: commitizen
 kind: cli-tool
-title: "commitizen — create committing rules, bump versions and generate changelogs (`cz`)"
+title: "commitizen - create committing rules, bump versions and generate changelogs (`cz`)"
 description: >
   Commitizen is a tool to define committing rules, create standardized
   commit messages, bump project versions and generate changelogs following

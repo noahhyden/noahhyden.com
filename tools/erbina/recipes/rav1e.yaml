@@ -1,6 +1,6 @@
 id: rav1e
 kind: cli-tool
-title: "rav1e — the fastest and safest AV1 encoder"
+title: "rav1e - the fastest and safest AV1 encoder"
 description: >
   rav1e is an AV1 video encoder written in Rust that aims to be the
   fastest and safest AV1 encoder, suitable for encoding video from the

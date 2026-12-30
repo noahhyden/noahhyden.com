@@ -1,6 +1,6 @@
 id: grpcurl
 kind: cli-tool
-title: "grpcurl — like cURL, but for gRPC"
+title: "grpcurl - like cURL, but for gRPC"
 description: >
   grpcurl is a command-line tool that lets you interact with gRPC servers,
   much like curl does for HTTP, including reflection-based service

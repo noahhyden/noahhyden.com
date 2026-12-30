@@ -1,6 +1,6 @@
 id: ipython
 kind: cli-tool
-title: "ipython — a powerful interactive Python shell"
+title: "ipython - a powerful interactive Python shell"
 description: >
   IPython provides a rich architecture for interactive computing with a
   powerful Python shell featuring introspection, tab-completion and magic

@@ -1,6 +1,6 @@
 id: tailwindcss
 kind: cli-tool
-title: "tailwindcss — a utility-first CSS framework CLI"
+title: "tailwindcss - a utility-first CSS framework CLI"
 description: >
   The Tailwind CSS CLI builds your utility-first stylesheets, scanning
   your templates for class names and generating an optimized CSS file.

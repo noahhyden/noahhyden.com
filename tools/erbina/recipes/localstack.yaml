@@ -1,6 +1,6 @@
 id: localstack
 kind: cli-tool
-title: "localstack — a fully functional local cloud stack emulating AWS"
+title: "localstack - a fully functional local cloud stack emulating AWS"
 description: >
   LocalStack is a cloud service emulator that runs in a single container,
   providing a fully functional local AWS cloud stack for development and

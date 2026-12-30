@@ -1,6 +1,6 @@
 id: lazydocker
 kind: cli-tool
-title: "lazydocker — a simple terminal UI for docker and docker-compose"
+title: "lazydocker - a simple terminal UI for docker and docker-compose"
 description: >
   lazydocker is a simple terminal UI for both docker and docker-compose,
   letting you inspect, log, restart and manage containers and images fast.

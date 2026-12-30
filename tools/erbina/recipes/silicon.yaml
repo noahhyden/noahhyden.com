@@ -1,6 +1,6 @@
 id: silicon
 kind: cli-tool
-title: "silicon — create beautiful images of your source code"
+title: "silicon - create beautiful images of your source code"
 description: >
   silicon renders your source code into beautiful images (like carbon, but
   offline), useful for sharing snippets on social media or in slides.

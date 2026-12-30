@@ -1,6 +1,6 @@
 id: mc
 kind: cli-tool
-title: "minio-client — a modern replacement for ls, cp, mirror and more for object storage (`mc`)"
+title: "minio-client - a modern replacement for ls, cp, mirror and more for object storage (`mc`)"
 description: >
   The MinIO Client (mc) provides a modern alternative to UNIX commands
   like ls, cat, cp, mirror and diff for filesystems and S3-compatible

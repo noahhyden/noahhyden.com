@@ -1,6 +1,6 @@
 id: gopass
 kind: cli-tool
-title: "gopass — the slightly more awesome standard unix password manager for teams"
+title: "gopass - the slightly more awesome standard unix password manager for teams"
 description: >
   gopass is a rewrite of the standard unix password manager pass with
   team-friendly features like multiple stores, secret sharing and rich

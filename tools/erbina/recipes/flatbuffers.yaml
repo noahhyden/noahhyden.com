@@ -1,6 +1,6 @@
 id: flatbuffers
 kind: cli-tool
-title: "flatbuffers — a cross-platform serialization library for memory-efficient data (`flatc`)"
+title: "flatbuffers - a cross-platform serialization library for memory-efficient data (`flatc`)"
 description: >
   FlatBuffers is an efficient cross-platform serialization library that
   accesses serialized data without parsing/unpacking; flatc compiles its

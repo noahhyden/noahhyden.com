@@ -1,6 +1,6 @@
 id: helmfile
 kind: cli-tool
-title: "helmfile — deploy Kubernetes Helm charts declaratively"
+title: "helmfile - deploy Kubernetes Helm charts declaratively"
 description: >
   helmfile lets you declaratively manage a collection of Helm chart
   releases as code, templating values and orchestrating installs/upgrades

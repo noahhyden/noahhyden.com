@@ -1,6 +1,6 @@
 id: redis
 kind: cli-tool
-title: "redis — an in-memory data store; ships the `redis-cli` client"
+title: "redis - an in-memory data store; ships the `redis-cli` client"
 description: >
   Redis is an in-memory data structure store used as a database, cache and
   message broker; the package ships the redis-cli client for talking to a

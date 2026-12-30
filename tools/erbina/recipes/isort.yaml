@@ -1,6 +1,6 @@
 id: isort
 kind: cli-tool
-title: "isort — a Python utility to sort imports alphabetically and automatically"
+title: "isort - a Python utility to sort imports alphabetically and automatically"
 description: >
   isort is a Python utility that sorts imports alphabetically and
   automatically separates them into sections and by type, keeping import

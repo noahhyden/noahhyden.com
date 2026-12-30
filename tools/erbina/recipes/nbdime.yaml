@@ -1,6 +1,6 @@
 id: nbdime
 kind: cli-tool
-title: "nbdime — tools for diffing and merging of Jupyter notebooks"
+title: "nbdime - tools for diffing and merging of Jupyter notebooks"
 description: >
   nbdime provides tools for diffing and merging Jupyter notebooks in a
   content-aware way, ignoring irrelevant metadata for cleaner reviews.

@@ -1,6 +1,6 @@
 id: dog
 kind: cli-tool
-title: "dog — a command-line DNS client"
+title: "dog - a command-line DNS client"
 description: >
   dog is a command-line DNS client, like dig, with colorful output,
   support for the DNS-over-TLS and DNS-over-HTTPS protocols, and JSON

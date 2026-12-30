@@ -1,6 +1,6 @@
 id: k6
 kind: cli-tool
-title: "k6 — a modern load testing tool for engineering teams"
+title: "k6 - a modern load testing tool for engineering teams"
 description: >
   Grafana k6 is a modern load-testing tool that lets engineering teams
   write performance tests as JavaScript and run them from the CLI or in

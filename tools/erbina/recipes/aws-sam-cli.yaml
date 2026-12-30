@@ -1,6 +1,6 @@
 id: aws-sam-cli
 kind: cli-tool
-title: "aws-sam-cli — build and test serverless applications with the AWS Serverless Application Model (`sam`)"
+title: "aws-sam-cli - build and test serverless applications with the AWS Serverless Application Model (`sam`)"
 description: >
   The AWS SAM CLI (sam) is a tool for building, testing and deploying
   serverless applications defined with the AWS Serverless Application

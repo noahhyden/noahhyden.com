@@ -1,6 +1,6 @@
 id: sqlite
 kind: cli-tool
-title: "sqlite — a small, fast, self-contained SQL database engine (`sqlite3`)"
+title: "sqlite - a small, fast, self-contained SQL database engine (`sqlite3`)"
 description: >
   SQLite is a small, fast, self-contained, serverless SQL database engine;
   the sqlite3 CLI lets you create and query .db files directly from the

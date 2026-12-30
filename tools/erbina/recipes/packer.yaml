@@ -1,6 +1,6 @@
 id: packer
 kind: cli-tool
-title: "packer — build automated machine images"
+title: "packer - build automated machine images"
 description: >
   HashiCorp Packer automates the creation of identical machine images for
   multiple platforms (AMI, Docker, VMware) from a single source

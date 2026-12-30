@@ -1,6 +1,6 @@
 id: pdm
 kind: cli-tool
-title: "pdm — a modern Python package and dependency manager supporting the latest PEP standards"
+title: "pdm - a modern Python package and dependency manager supporting the latest PEP standards"
 description: >
   PDM is a modern Python package and dependency manager supporting the
   latest PEP standards, with PEP 582 support and a fast resolver, an

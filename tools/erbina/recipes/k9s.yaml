@@ -1,6 +1,6 @@
 id: k9s
 kind: cli-tool
-title: "k9s — Kubernetes CLI to manage your clusters in style"
+title: "k9s - Kubernetes CLI to manage your clusters in style"
 description: >
   K9s provides a terminal UI to interact with your Kubernetes clusters,
   making it easier to navigate, observe and manage deployed applications.

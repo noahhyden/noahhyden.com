@@ -1,6 +1,6 @@
 id: yazi
 kind: cli-tool
-title: "yazi — blazing-fast terminal file manager"
+title: "yazi - blazing-fast terminal file manager"
 description: >
   Yazi is a blazing-fast terminal file manager written in Rust with async
   I/O, image previews, and a plugin system for an efficient file-browsing

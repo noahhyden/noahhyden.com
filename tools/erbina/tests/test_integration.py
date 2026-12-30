@@ -38,7 +38,7 @@ def _recipe(*, version="1.0.0", ok=True, update_to=None):
     r = {
         "id": "erbtool",
         "kind": "cli-tool",
-        "title": "erbtool — integration-test fixture tool",
+        "title": "erbtool - integration-test fixture tool",
         "description": "A throwaway tool installed into a temp PATH dir to exercise the real pipeline.",
         "detect": {"command": "command -v erbtool"},
         "install": {"methods": [{"id": "script", "when": "command -v chmod", "run": _write_script(version, ok)}]},
@@ -122,7 +122,7 @@ def _mcp_recipe(name="fixsrv", runner="npx -y fixsrv-server"):
         "id": name,
         "kind": "mcp-server",
         "category": "mcp-server",
-        "title": f"{name} — mcp-server fixture",
+        "title": f"{name} - mcp-server fixture",
         "description": "a stub mcp-server recipe for end-to-end wiring tests",
         "detect": {"command": f"claude mcp get {name}", "needs_project_dir": True},
         "install": {"methods": [{"id": "rt", "when": "command -v claude", "run": "command -v claude"}]},

@@ -1,13 +1,13 @@
-# erbina recipe — fd, a cli-tool. Fast, user-friendly alternative to `find`.
+# erbina recipe - fd, a cli-tool. Fast, user-friendly alternative to `find`.
 id: fd
 kind: cli-tool
-title: "fd — a fast, friendly alternative to find"
+title: "fd - a fast, friendly alternative to find"
 description: >
   fd is a simple, fast, and ergonomic alternative to `find`, with sensible
   defaults and gitignore awareness. Installs the `fd` binary.
   https://github.com/sharkdp/fd
 
-# 1. DETECT — already installed? `fd --version` exits 0 when present.
+# 1. DETECT - already installed? `fd --version` exits 0 when present.
 detect:
   command: "fd --version"
 
@@ -24,7 +24,7 @@ install:
       when: "command -v cargo"
       run: "cargo install fd-find"
 
-# 3. VERIFY — prove it actually runs.
+# 3. VERIFY - prove it actually runs.
 verify:
   - command: "fd --version"
 
@@ -32,7 +32,7 @@ version:
   current: "fd --version"
   latest: { github: sharkdp/fd }
 
-# 5. UPDATE — brew upgrade, else re-run the cargo install (upgrades in place).
+# 5. UPDATE - brew upgrade, else re-run the cargo install (upgrades in place).
 update:
   methods:
     - id: homebrew

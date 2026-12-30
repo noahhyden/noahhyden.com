@@ -1,6 +1,6 @@
 id: gitmoji
 kind: cli-tool
-title: "gitmoji-cli — an interactive command-line tool for using emojis on commits (`gitmoji`)"
+title: "gitmoji-cli - an interactive command-line tool for using emojis on commits (`gitmoji`)"
 description: >
   gitmoji-cli is an interactive command-line tool for using emojis on git
   commits, helping you follow the gitmoji convention for expressive commit

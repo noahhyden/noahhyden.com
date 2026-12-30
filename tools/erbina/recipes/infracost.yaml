@@ -1,6 +1,6 @@
 id: infracost
 kind: cli-tool
-title: "infracost — cloud cost estimates for Terraform in pull requests"
+title: "infracost - cloud cost estimates for Terraform in pull requests"
 description: >
   Infracost shows cloud cost estimates for Terraform, so engineers can see
   the price impact of infrastructure changes right in their pull requests.

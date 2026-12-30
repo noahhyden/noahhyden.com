@@ -1,6 +1,6 @@
 id: mkcert
 kind: cli-tool
-title: "mkcert — a simple tool for making locally-trusted development certificates"
+title: "mkcert - a simple tool for making locally-trusted development certificates"
 description: >
   mkcert is a simple zero-config tool to make locally-trusted development
   certificates, installing a local CA into the system and browser trust

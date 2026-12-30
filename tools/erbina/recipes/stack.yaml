@@ -1,6 +1,6 @@
 id: stack
 kind: cli-tool
-title: "stack — the Haskell Tool Stack, a cross-platform build tool for Haskell projects"
+title: "stack - the Haskell Tool Stack, a cross-platform build tool for Haskell projects"
 description: >
   Stack is a cross-platform build tool for Haskell that manages GHC
   versions and dependencies, giving reproducible builds without global

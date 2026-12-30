@@ -1,6 +1,6 @@
 id: crystal
 kind: cli-tool
-title: "crystal — a language for humans and computers, with Ruby-like syntax and native speed"
+title: "crystal - a language for humans and computers, with Ruby-like syntax and native speed"
 description: >
   Crystal is a programming language with Ruby-inspired syntax that
   compiles to efficient native code with static type checking and a

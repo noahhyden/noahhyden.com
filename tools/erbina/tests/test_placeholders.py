@@ -6,7 +6,7 @@ import pytest
 import server
 
 
-# _check_placeholders — what gets flagged
+# _check_placeholders - what gets flagged
 @pytest.mark.parametrize("text", [
     "echo ${scope}",
     "cd ${project_dir}",

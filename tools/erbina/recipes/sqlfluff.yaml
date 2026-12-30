@@ -1,6 +1,6 @@
 id: sqlfluff
 kind: cli-tool
-title: "sqlfluff — a modular SQL linter and auto-formatter with support for multiple dialects"
+title: "sqlfluff - a modular SQL linter and auto-formatter with support for multiple dialects"
 description: >
   SQLFluff is a modular SQL linter and auto-formatter with support for
   many dialects and templating engines like dbt and Jinja, built for CI

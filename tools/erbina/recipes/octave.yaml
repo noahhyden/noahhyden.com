@@ -1,6 +1,6 @@
 id: octave
 kind: cli-tool
-title: "octave — a high-level language primarily intended for numerical computations"
+title: "octave - a high-level language primarily intended for numerical computations"
 description: >
   GNU Octave is a high-level language primarily intended for numerical
   computations, largely compatible with MATLAB, with a powerful

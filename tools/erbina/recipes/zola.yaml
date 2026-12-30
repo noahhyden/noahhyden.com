@@ -1,6 +1,6 @@
 id: zola
 kind: cli-tool
-title: "zola — a fast static site generator in a single binary with everything built-in"
+title: "zola - a fast static site generator in a single binary with everything built-in"
 description: >
   Zola is a fast static site generator in a single binary with everything
   built in: Sass compilation, syntax highlighting, and a flexible

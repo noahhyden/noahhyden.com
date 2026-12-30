@@ -1,6 +1,6 @@
 id: ranger
 kind: cli-tool
-title: "ranger — a VIM-inspired file manager for the console"
+title: "ranger - a VIM-inspired file manager for the console"
 description: >
   ranger is a VIM-inspired file manager for the console with a minimalist
   curses interface, directory preview and quick keyboard navigation.

@@ -1,6 +1,6 @@
 id: tesseract
 kind: cli-tool
-title: "tesseract — an optical character recognition (OCR) engine"
+title: "tesseract - an optical character recognition (OCR) engine"
 description: >
   Tesseract is an open-source OCR engine that recognizes text in images
   across many languages, callable from the command line to extract text.

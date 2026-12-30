@@ -1,6 +1,6 @@
 id: radon
 kind: cli-tool
-title: "radon — various code metrics for Python code"
+title: "radon - various code metrics for Python code"
 description: >
   Radon is a Python tool that computes various code metrics, including
   cyclomatic complexity, raw metrics and maintainability index, for whole

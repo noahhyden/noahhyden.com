@@ -1,6 +1,6 @@
 id: mycli
 kind: cli-tool
-title: "mycli — a command line client for MySQL with auto-completion and syntax highlighting"
+title: "mycli - a command line client for MySQL with auto-completion and syntax highlighting"
 description: >
   mycli is a command-line client for MySQL and MariaDB with
   auto-completion and syntax highlighting, a friendlier replacement for

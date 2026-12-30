@@ -1,6 +1,6 @@
 id: ghostscript
 kind: cli-tool
-title: "ghostscript — an interpreter for PostScript and PDF (`gs`)"
+title: "ghostscript - an interpreter for PostScript and PDF (`gs`)"
 description: >
   Ghostscript is an interpreter for the PostScript language and PDF files;
   the gs command renders, converts and manipulates these documents.

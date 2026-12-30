@@ -1,6 +1,6 @@
 id: syft
 kind: cli-tool
-title: "syft — generate a software bill of materials from container images and filesystems"
+title: "syft - generate a software bill of materials from container images and filesystems"
 description: >
   Syft generates a Software Bill of Materials (SBOM) from container images
   and filesystems, cataloging packages across many ecosystems for

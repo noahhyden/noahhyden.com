@@ -1,6 +1,6 @@
 id: rich-cli
 kind: cli-tool
-title: "rich-cli — a command-line toolbox for fancy output (`rich`)"
+title: "rich-cli - a command-line toolbox for fancy output (`rich`)"
 description: >
   rich-cli is a command-line toolbox built on the Rich library for
   rendering syntax-highlighted code, markdown, tables, JSON and more with

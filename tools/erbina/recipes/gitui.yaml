@@ -1,6 +1,6 @@
 id: gitui
 kind: cli-tool
-title: "gitui — blazing-fast terminal UI for git"
+title: "gitui - blazing-fast terminal UI for git"
 description: >
   GitUI provides a fast, keyboard-driven terminal interface to git, an
   ergonomic alternative to the git CLI for staging, committing and

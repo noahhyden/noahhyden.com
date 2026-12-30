@@ -1,6 +1,6 @@
 id: ali
 kind: cli-tool
-title: "ali — generate HTTP load and plot the results in real-time"
+title: "ali - generate HTTP load and plot the results in real-time"
 description: >
   ali is a load-testing tool capable of generating HTTP requests and
   plotting the latency and throughput results in a real-time terminal

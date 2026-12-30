@@ -1,6 +1,6 @@
 id: stern
 kind: cli-tool
-title: "stern — multi pod and container log tailing for Kubernetes"
+title: "stern - multi pod and container log tailing for Kubernetes"
 description: >
   stern lets you tail multiple pods and containers in Kubernetes at once,
   color-coding output by pod so you can follow logs across a whole

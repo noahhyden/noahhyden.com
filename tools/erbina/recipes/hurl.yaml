@@ -1,6 +1,6 @@
 id: hurl
 kind: cli-tool
-title: "hurl — run and test HTTP requests with plain text"
+title: "hurl - run and test HTTP requests with plain text"
 description: >
   Hurl runs and tests HTTP requests defined in a simple plain-text format,
   chaining requests, capturing values and asserting on responses, ideal

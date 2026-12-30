@@ -1,6 +1,6 @@
 id: zig
 kind: cli-tool
-title: "zig — a general-purpose programming language and toolchain for maintaining robust software"
+title: "zig - a general-purpose programming language and toolchain for maintaining robust software"
 description: >
   Zig is a general-purpose programming language and toolchain for
   maintaining robust, optimal and reusable software, with manual memory

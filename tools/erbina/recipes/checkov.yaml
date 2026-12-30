@@ -1,6 +1,6 @@
 id: checkov
 kind: cli-tool
-title: "checkov — prevent cloud misconfigurations by scanning infrastructure as code"
+title: "checkov - prevent cloud misconfigurations by scanning infrastructure as code"
 description: >
   Checkov scans infrastructure-as-code (Terraform, CloudFormation,
   Kubernetes, and more) to find misconfigurations before they are deployed

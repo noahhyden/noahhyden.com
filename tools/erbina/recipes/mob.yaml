@@ -1,6 +1,6 @@
 id: mob
 kind: cli-tool
-title: "mob — a fast way to switch between roles when doing remote mob programming"
+title: "mob - a fast way to switch between roles when doing remote mob programming"
 description: >
   mob is a command-line tool that makes it fast and smooth to hand over
   control between people during remote pair and mob programming sessions

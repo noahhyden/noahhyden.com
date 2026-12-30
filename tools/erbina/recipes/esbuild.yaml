@@ -1,6 +1,6 @@
 id: esbuild
 kind: cli-tool
-title: "esbuild — an extremely fast JavaScript bundler and minifier"
+title: "esbuild - an extremely fast JavaScript bundler and minifier"
 description: >
   esbuild is an extremely fast JavaScript and TypeScript bundler and
   minifier written in Go, orders of magnitude faster than most JS-based

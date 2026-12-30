@@ -1,6 +1,6 @@
 id: bc
 kind: cli-tool
-title: "bc — an arbitrary-precision calculator language"
+title: "bc - an arbitrary-precision calculator language"
 description: >
   bc is an arbitrary-precision calculator language with syntax similar to
   C, usable interactively or in scripts for math beyond shell arithmetic.

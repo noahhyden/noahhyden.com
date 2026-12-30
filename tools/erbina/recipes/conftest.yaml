@@ -1,6 +1,6 @@
 id: conftest
 kind: cli-tool
-title: "conftest — write tests against structured configuration data using OPA/Rego"
+title: "conftest - write tests against structured configuration data using OPA/Rego"
 description: >
   conftest helps you write tests against structured configuration data
   (Kubernetes, Terraform, JSON, YAML) using the Rego policy language from

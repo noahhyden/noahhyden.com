@@ -1,6 +1,6 @@
 id: trunk
 kind: cli-tool
-title: "trunk — build, bundle and ship your Rust WASM application to the web"
+title: "trunk - build, bundle and ship your Rust WASM application to the web"
 description: >
   Trunk is a WASM web application bundler for Rust that builds, bundles
   and ships your app with zero-config asset pipelines and a built-in dev

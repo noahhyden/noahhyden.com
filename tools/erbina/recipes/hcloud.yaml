@@ -1,6 +1,6 @@
 id: hcloud
 kind: cli-tool
-title: "hcloud — a command-line interface for Hetzner Cloud"
+title: "hcloud - a command-line interface for Hetzner Cloud"
 description: >
   hcloud is the official command-line interface for Hetzner Cloud,
   managing servers, volumes, networks, firewalls and other resources.

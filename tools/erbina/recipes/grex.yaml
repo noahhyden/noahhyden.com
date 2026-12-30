@@ -1,6 +1,6 @@
 id: grex
 kind: cli-tool
-title: "grex — generate regular expressions from user-provided examples"
+title: "grex - generate regular expressions from user-provided examples"
 description: >
   grex is a library and command-line tool that generates regular
   expressions matching a set of user-provided test cases, a fast way to

@@ -1,6 +1,6 @@
 id: wasm-pack
 kind: cli-tool
-title: "wasm-pack — build, test and publish Rust-generated WebAssembly"
+title: "wasm-pack - build, test and publish Rust-generated WebAssembly"
 description: >
   wasm-pack helps you build, test and publish Rust-generated WebAssembly,
   wiring Rust crates into the JavaScript/npm ecosystem for the web.

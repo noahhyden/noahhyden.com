@@ -1,6 +1,6 @@
 id: stylua
 kind: cli-tool
-title: "stylua — an opinionated Lua code formatter"
+title: "stylua - an opinionated Lua code formatter"
 description: >
   StyLua is an opinionated code formatter for Lua, supporting Lua 5.1
   through 5.4 and Luau, producing consistent formatting for Neovim configs

@@ -1,6 +1,6 @@
 id: twine
 kind: cli-tool
-title: "twine — a utility for publishing Python packages on PyPI"
+title: "twine - a utility for publishing Python packages on PyPI"
 description: >
   Twine is a utility for securely publishing Python packages to PyPI,
   uploading built distributions over HTTPS with verified metadata.

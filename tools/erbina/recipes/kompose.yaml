@@ -1,6 +1,6 @@
 id: kompose
 kind: cli-tool
-title: "kompose — go from Docker Compose to Kubernetes"
+title: "kompose - go from Docker Compose to Kubernetes"
 description: >
   Kompose is a tool to help users who are familiar with docker-compose
   move to Kubernetes by translating a Compose file into Kubernetes

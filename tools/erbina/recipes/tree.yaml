@@ -1,6 +1,6 @@
 id: tree
 kind: cli-tool
-title: "tree — a recursive directory listing command"
+title: "tree - a recursive directory listing command"
 description: >
   tree is a recursive directory listing program that produces a
   depth-indented listing of files, a quick way to visualize a directory

@@ -1,6 +1,6 @@
 id: playwright
 kind: cli-tool
-title: "playwright — reliable end-to-end testing for modern web apps"
+title: "playwright - reliable end-to-end testing for modern web apps"
 description: >
   Playwright enables reliable end-to-end testing for modern web apps
   across Chromium, Firefox and WebKit with a single API and auto-waiting.

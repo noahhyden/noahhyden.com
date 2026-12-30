@@ -1,6 +1,6 @@
 id: zellij
 kind: cli-tool
-title: "zellij — a terminal workspace and multiplexer"
+title: "zellij - a terminal workspace and multiplexer"
 description: >
   Zellij is a terminal workspace with batteries included: panes, tabs,
   layouts, and a plugin system, aimed at both new and power users.

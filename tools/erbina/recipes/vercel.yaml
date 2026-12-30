@@ -1,6 +1,6 @@
 id: vercel
 kind: cli-tool
-title: "vercel — the command-line interface for Vercel"
+title: "vercel - the command-line interface for Vercel"
 description: >
   The Vercel CLI lets you deploy and manage projects on the Vercel
   platform from your terminal, including preview deployments and
