@@ -7,6 +7,10 @@ Written records and repository standards.
 ## 1. What is here
 
 <!-- BEGIN GENERATED:inventory -->
+`docs/` has **0** immediate subdirectories and **2** tracked files of its own.
+
+- `directory-readme-standard.md`
+- `directory-readme.yml`
 <!-- END GENERATED:inventory -->
 
 **What belongs here.** Documents about the repository as a whole: decision records in the ADR log and the standards that checks follow. Documentation for one project stays with that project.
@@ -16,14 +20,18 @@ Written records and repository standards.
 It keeps repository-wide records in one place, apart from any single project.
 
 <!-- BEGIN GENERATED:provenance -->
+Not recorded here. Provenance is filled in from git history once this directory is on `main`.
 <!-- END GENERATED:provenance -->
 
 ## 3. Decisions
 
 <!-- BEGIN GENERATED:decisions -->
+No ADR names this directory in its `Affects` line. The log is [`docs/architecture/adr/`](/docs/architecture/adr/).
 <!-- END GENERATED:decisions -->
 
 ## Backlinks
 
 <!-- BEGIN GENERATED:backlinks -->
+- Up: [repository root](/README.md)
+- Standard this file follows: [`docs/directory-readme-standard.md`](/docs/directory-readme-standard.md)
 <!-- END GENERATED:backlinks -->

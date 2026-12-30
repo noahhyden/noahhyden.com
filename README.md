@@ -7,6 +7,20 @@ The source of [noahhyden.com](https://noahhyden.com) and the monorepo for Noah H
 ## 1. What is here
 
 <!-- BEGIN GENERATED:inventory -->
+The repository has **5** immediate subdirectories and **4** tracked files of its own.
+
+| Subdirectory | Own README | Purpose |
+|---|---|---|
+| `.github/` | exempt | - |
+| `AGENTS.d/` | exempt | - |
+| `apps/` | yes | Things that are deployed or run, one directory each |
+| `docs/` | yes | Written records and repository standards |
+| `site/` | not yet | - |
+
+- `.gitignore`
+- `.nojekyll`
+- `CLAUDE.md`
+- `CNAME`
 <!-- END GENERATED:inventory -->
 
 **What belongs here.** The tree is organised by kind of thing:
@@ -36,14 +50,21 @@ The output is written to apps/site/dist. Details are in [`apps/site/README.md`](
 One repository holds the site and the projects, so they share one set of conventions, checks and CI.
 
 <!-- BEGIN GENERATED:provenance -->
+The repository first appears **at this path** on **2026-06-22**, authored by **noahhyden**, in commit `ed43df8b9777`.
+
+Derived from git history. This is the first time the path appeared, so a rename reads as new.
 <!-- END GENERATED:provenance -->
 
 ## 3. Decisions
 
 <!-- BEGIN GENERATED:decisions -->
+No ADR names this directory in its `Affects` line. The log is [`docs/architecture/adr/`](/docs/architecture/adr/).
 <!-- END GENERATED:decisions -->
 
 ## Backlinks
 
 <!-- BEGIN GENERATED:backlinks -->
+- Up: this is the repository root.
+- Down: [`apps/`](/apps/README.md), [`docs/`](/docs/README.md)
+- Standard this file follows: [`docs/directory-readme-standard.md`](/docs/directory-readme-standard.md)
 <!-- END GENERATED:backlinks -->
