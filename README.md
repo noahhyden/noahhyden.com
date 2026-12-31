@@ -7,7 +7,7 @@ The source of [noahhyden.com](https://noahhyden.com) and the monorepo for Noah H
 ## 1. What is here
 
 <!-- BEGIN GENERATED:inventory -->
-The repository has **4** immediate subdirectories and **5** tracked files of its own.
+The repository has **7** immediate subdirectories and **5** tracked files of its own.
 
 | Subdirectory | Own README | Purpose |
 |---|---|---|
@@ -15,6 +15,9 @@ The repository has **4** immediate subdirectories and **5** tracked files of its
 | `AGENTS.d/` | exempt | - |
 | `apps/` | yes | Things with a URL, one directory each |
 | `docs/` | yes | Written records and repository standards |
+| `experiments/` | yes | Work kept as a record, with no users and no releases |
+| `packages/` | yes | Libraries that more than one thing imports, or that are published |
+| `tools/` | yes | Programs a person installs and runs on their own machine, one directory each |
 
 - `.gitignore`
 - `.pre-commit-config.yaml`
@@ -67,6 +70,6 @@ Derived from git history. This is the first time the path appeared, so a rename 
 
 <!-- BEGIN GENERATED:backlinks -->
 - Up: this is the repository root.
-- Down: [`apps/`](/apps/README.md), [`docs/`](/docs/README.md)
+- Down: [`apps/`](/apps/README.md), [`docs/`](/docs/README.md), [`experiments/`](/experiments/README.md), [`packages/`](/packages/README.md), [`tools/`](/tools/README.md)
 - Standard this file follows: [`docs/directory-readme-standard.md`](/docs/directory-readme-standard.md)
 <!-- END GENERATED:backlinks -->
