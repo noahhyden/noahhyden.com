@@ -7,6 +7,28 @@ An experiment: can several small, locally-run language models, working together 
 ## 1. What is here
 
 <!-- BEGIN GENERATED:inventory -->
+`experiments/proof-swarm/` has **7** immediate subdirectories and **10** tracked files of its own.
+
+| Subdirectory | Own README | Purpose |
+|---|---|---|
+| `AGENTS.d/` | exempt | - |
+| `docs/` | not yet | - |
+| `formal/` | not yet | - |
+| `problems/` | not yet | - |
+| `proofswarm/` | not yet | - |
+| `scripts/` | not yet | - |
+| `tests/` | not yet | - |
+
+- `.gitignore`
+- `CLAUDE.md`
+- `LICENSE`
+- `Makefile`
+- `ataegina.config.sh`
+- `baseline.py`
+- `pyproject.toml`
+- `ruff.toml`
+- `run.py`
+- `uv.lock`
 <!-- END GENERATED:inventory -->
 
 **What belongs here.** The experiment's code, problems, tests and formal statements. It is deliberately small and readable: every prompt sent to a model is plain Python you can read and change.
@@ -125,14 +147,20 @@ you can actually trust."
 It is a learning sandbox for comparing one model against several in different roles.
 
 <!-- BEGIN GENERATED:provenance -->
+`experiments/proof-swarm/` first appears **at this path** on **2026-07-21**, authored by **noahhyden**, in commit `f050b2d5890f`.
+
+Derived from git history. This is the first time the path appeared, so a rename reads as new.
 <!-- END GENERATED:provenance -->
 
 ## 3. Decisions
 
 <!-- BEGIN GENERATED:decisions -->
+No ADR names this directory in its `Affects` line. The log is [`docs/architecture/adr/`](/docs/architecture/adr/).
 <!-- END GENERATED:decisions -->
 
 ## Backlinks
 
 <!-- BEGIN GENERATED:backlinks -->
+- Up: [`experiments/`](/experiments/README.md)
+- Standard this file follows: [`docs/directory-readme-standard.md`](/docs/directory-readme-standard.md)
 <!-- END GENERATED:backlinks -->
